@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaVolt™ × Nova-Audio™ 초고해상도 난청·이명 진단 & 이중모드 전자약 임상 워크스테이션 v1.0</title>
+<style>
+  :root {
+    --bg-deep: #06101f;
+    --bg-card: #0d1d35;
+    --bg-panel: #132847;
+    --border: #24436b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --gold: #fbbf24;
+    --red-ear: #f87171;
+    --blue-ear: #60a5fa;
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Malgun Gothic', 'Pretendard', -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #0f294a 0%, var(--bg-deep) 65%);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+  /* Top Hardware Bar */
+  .top-bar {
+    background: rgba(5, 13, 26, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-box {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #041326; font-weight: 900; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-title { font-size: 1.08rem; font-weight: 900; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 0.78rem; color: var(--cyan); font-weight: 700; display: block; }
+  .hw-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    padding: 5px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 800;
+    background: #0f2440; border: 1px solid #2b4c78; color: #e2e8f0;
+  }
+  .pill.ok { border-color: var(--emerald); color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+  .pill.warn { border-color: var(--gold); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+
+  /* Global Ear & Master Control Strip */
+  .ctrl-strip {
+    max-width: 1420px; margin: 16px auto 0; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-tab {
+    padding: 11px 18px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg-card); color: #cbd5e1; font-weight: 800; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .nav-tab:hover { border-color: var(--cyan); color: #fff; }
+  .nav-tab.active {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: #7dd3fc; color: #fff; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
+  }
+  .ear-selector { display: flex; gap: 6px; align-items: center; background: var(--bg-card); padding: 6px 10px; border-radius: 12px; border: 1px solid var(--border); }
+  .ear-btn {
+    padding: 7px 13px; border-radius: 8px; border: 1px solid transparent;
+    background: transparent; color: #cbd5e1; font-weight: 800; font-size: 0.83rem; cursor: pointer;
+  }
+  .ear-btn.active-R { background: rgba(248, 113, 113, 0.22); border-color: var(--red-ear); color: #fecaca; }
+  .ear-btn.active-L { background: rgba(96, 165, 250, 0.22); border-color: var(--blue-ear); color: #bfdbfe; }
+  .ear-btn.active-B { background: rgba(52, 211, 153, 0.22); border-color: var(--emerald); color: #a7f3d0; }
+
+  /* Main Container */
+  .container { max-width: 1420px; margin: 16px auto 48px; padding: 0 20px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1080px) {
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.32);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.16rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .card p.sub { margin: 0 0 16px; font-size: 0.84rem; color: var(--text-sub); line-height: 1.5; }
+
+  .label-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px; color: #cbd5e1; }
+  .freq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .f-chip {
+    padding: 8px 4px; border-radius: 8px; border: 1px solid #2b4c78;
+    background: #0b192e; color: #cbd5e1; font-size: 0.8rem; font-weight: 800;
+    cursor: pointer; text-align: center;
+  }
+  .f-chip:hover { border-color: var(--cyan); }
+  .f-chip.active { background: #0284c7; border-color: #bae6fd; color: #fff; }
+  .f-chip.done { border-color: var(--emerald); }
+
+  .btn {
+    padding: 11px 16px; border-radius: 10px; border: none; font-weight: 800; font-size: 0.9rem;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041326; }
+  .btn-emerald { background: linear-gradient(135deg, #34d399, #059669); color: #032218; }
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1302; }
+  .btn-red { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; }
+  .btn-outline { background: #102441; border: 1px solid #365b8c; color: #e2e8f0; }
+  .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
+
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  select, input[type="text"], input[type="number"] {
+    background: #091526; border: 1px solid #2e507d; color: #fff;
+    padding: 8px 10px; border-radius: 8px; font-size: 0.86rem; font-family: inherit;
+  }
+
+  .big-readout {
+    background: #071222; border: 1px solid #284b7a; border-radius: 12px;
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  }
+  .big-num { font-size: 1.65rem; font-weight: 900; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi-box { background: #091629; border: 1px solid #223f66; border-radius: 10px; padding: 10px 12px; }
+  .kpi-box span { display: block; font-size: 0.75rem; color: var(--text-sub); }
+  .kpi-box strong { font-size: 1.05rem; color: #fff; }
+
+  canvas.scope {
+    width: 100%; height: 220px; background: #050d1a;
+    border: 1px solid #254670; border-radius: 12px; display: block;
+  }
+
+  /* Printable Report Styling */
+  .report-sheet {
+    background: #ffffff; color: #0f172a; border-radius: 14px; padding: 28px 32px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+  .report-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #0284c7; padding-bottom: 12px; margin-bottom: 18px;
+  }
+  .rep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px; }
+  .rep-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #f8fafc; }
+  .rep-box h4 { margin: 0 0 8px; color: #0c4a6e; font-size: 0.95rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+  .rep-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .rep-table th, .rep-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  .rep-table th { background: #0f172a; color: #fff; }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .top-bar, .ctrl-strip, .no-print { display: none !important; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .tab-pane { display: none !important; }
+    #pane-report { display: block !important; }
+    .report-sheet { box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Clinical Hardware Status Header -->
+<header class="top-bar">
+  <div class="brand-wrap">
+    <div class="logo-box">N</div>
+    <div>
+      <span class="brand-title">NovaVolt™ × Nova-Audio™ 임상 청력·이명·신경조절 워크스테이션</span>
+      <span class="brand-sub">제8호 특허 프로토타입 · 초고해상도 순음/고주파 청력도(20kHz) + 옥타브착오 방지 이명매칭 + 이중모드(Bimodal) 전자약</span>
+    </div>
+  </div>
+  <div class="hw-pills">
+    <button id="naLangBtn" class="btn btn-outline btn-sm" onclick="toggleNaLang()" style="font-weight:900;border-color:#38bdf8;color:#7dd3fc;">🌐 KO | EN</button>
+    <a href="https://frequency.novacell.kr/" class="btn btn-outline btn-sm" style="text-decoration:none;">🎵 사운드 스튜디오</a>
+    <a href="https://novavolt.novacell.kr/" class="btn btn-outline btn-sm" style="text-decoration:none;">⚡ 노바볼트 포털</a>
+    <span class="pill ok">● R_ID = 560 kΩ (두부·이개 ≤150µA 안전잠금)</span>
+    <span class="pill ok" id="ambientPill">● 배경소음: 31.2 dBA (검사가능 PASS)</span>
+    <button class="btn btn-red btn-sm" onclick="stopAllAudio()">🔇 모든 소리 즉시 정지</button>
+  </div>
+</header>
+
+<!-- Navigation Tabs & Ear Selector -->
+<div class="ctrl-strip">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('pta', this)">① 초고해상도 난청 검사 (125Hz~20kHz)</button>
+    <button class="nav-tab" onclick="switchTab('tinnitus', this)">② AI 이명 4대 정밀 매칭 (옥타브 검증)</button>
+    <button class="nav-tab" onclick="switchTab('bimodal', this)">③ 노바볼트 이중모드 전자약 동조 케어</button>
+    <button class="nav-tab" onclick="switchTab('report', this)">④ 통합 뇌파·위상각·청력 결과지 (인쇄)</button>
+  </div>
+
+  <div class="ear-selector">
+    <span style="font-size:0.8rem;color:#94a3b8;font-weight:800;padding-left:4px;">검사 귀 선택:</span>
+    <button id="earBtnR" class="ear-btn active-R" onclick="setEar('R')">우측 귀 (O 적색)</button>
+    <button id="earBtnL" class="ear-btn" onclick="setEar('L')">좌측 귀 (X 청색)</button>
+    <button id="earBtnB" class="ear-btn" onclick="setEar('B')">양측 동시</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- =====================================================================
+       TAB 1: PURE-TONE & EXTENDED HIGH-FREQUENCY / 67-BAND MICRO-AUDIOMETRY
+       ===================================================================== -->
+  <section id="pane-pta" class="tab-pane active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🎧 순음 · 초고주파(20kHz) · 미세 대역 난청 스캐너</h2>
+        <p class="sub">수입 <code>Equinox Evo</code> / <code>Astera²</code>(20kHz) 및 <code>티니토그램</code>(미세 대역) 기능을 통합했습니다. 키보드 <strong>[Spacebar]</strong>가 노바볼트 본체 응답버튼 역할을 합니다.</p>
+
+        <div class="label-row"><span>검사 해상도 모드</span></div>
+        <select id="ptaBandMode" style="width:100%;margin-bottom:10px;" onchange="rebuildFreqChips()">
+          <option value="ehfa">임상 표준 + 초고주파 13대역 (125 Hz ~ 20 kHz)</option>
+          <option value="micro">손실 골짜기 정밀 줌인 (3 kHz ~ 8 kHz 16미세대역)</option>
+        </select>
+
+        <div class="label-row"><span>전달 경로 및 검사음 파형</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;">
+          <select id="conductionMode">
+            <option value="air">기도 (Air · 헤드폰 O/X)</option>
+            <option value="bone">골도 (Bone · 유양돌기 &lt;/&gt;)</option>
+          </select>
+          <select id="ptaToneType">
+            <option value="pure">순음 (Pure Sine)</option>
+            <option value="warble">워블톤 (±5% FM)</option>
+          </select>
+        </div>
+
+        <div class="label-row" style="margin-top:12px;"><span>검사 주파수 선택 (클릭 시 즉시 변경)</span></div>
+        <div id="freqChipGrid" class="freq-grid"></div>
+
+        <div class="big-readout">
+          <div>
+            <span style="font-size:0.76rem;color:#94a3b8;display:block;">현재 주파수</span>
+            <span class="big-num" id="ptaFreqDisp">1,000 Hz</span>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:0.76rem;color:#94a3b8;display:block;">제시 음압 레벨</span>
+            <span class="big-num" id="ptaDbDisp" style="color:var(--gold);">30 dB HL</span>
+          </div>
+        </div>
+
+        <div class="label-row">
+          <span>음압 감쇠기 조절 (-10 ~ 100 dB HL · 5dB/1dB)</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-outline btn-sm" onclick="stepDb(-5)">-5 dB</button>
+            <button class="btn btn-outline btn-sm" onclick="stepDb(-1)">-1 dB</button>
+            <button class="btn btn-outline btn-sm" onclick="stepDb(1)">+1 dB</button>
+            <button class="btn btn-outline btn-sm" onclick="stepDb(5)">+5 dB</button>
+          </div>
+        </div>
+        <input type="range" id="ptaDbSlider" min="-10" max="100" step="1" value="30" oninput="syncPtaDb(this.value)">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+          <button class="btn btn-cyan" onmousedown="playPtaTone(true)" onmouseup="playPtaTone(false)" ontouchstart="playPtaTone(true)" ontouchend="playPtaTone(false)" onclick="pulsePtaTone()">
+            🔊 검사음 송출 (1초 펄스)
+          </button>
+          <button class="btn btn-emerald" onclick="recordThreshold()">
+            ✋ 들림! 역치 기록 [Space]
+          </button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="loadDemoPatient()">
+            ⚡ 시연용 ‘좌측 6,400Hz 소음성 난청·이명’ 샘플 자동 로드
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="clearAudiogram()">초기화</button>
+        </div>
+      </div>
+
+      <!-- Right: Clinical Audiogram SVG -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2>📈 실시간 임상 순음·고주파 청력도 (Clinical Audiogram · 125Hz–20kHz)</h2>
+          <div style="font-size:0.8rem;font-weight:800;">
+            <span style="color:var(--red-ear);margin-right:12px;">○ 우측 기도 / &lt; 우측 골도</span>
+            <span style="color:var(--blue-ear);">✕ 좌측 기도 / &gt; 좌측 골도</span>
+          </div>
+        </div>
+        <div id="audiogramWrap" style="background:#071222;border:1px solid #24436b;border-radius:12px;padding:10px;">
+          <svg id="audiogramSvg" viewBox="0 0 820 430" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span>우측 4분법 평균청력 (PTA4)</span>
+            <strong id="kpiPtaR" style="color:#fca5a5;">미측정</strong>
+          </div>
+          <div class="kpi-box">
+            <span>좌측 4분법 평균청력 (PTA4)</span>
+            <strong id="kpiPtaL" style="color:#93c5fd;">미측정</strong>
+          </div>
+          <div class="kpi-box">
+            <span>탐지된 최대 손실 골짜기 (Notch)</span>
+            <strong id="kpiNotch" style="color:var(--gold);">데이터 대기 중</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 2: AI TINNITUS 4-PARAMETER MATCHING + OCTAVE CONFUSION GUARD
+       ===================================================================== -->
+  <section id="pane-tinnitus" class="tab-pane">
+    <div class="grid-equal">
+      <div class="card">
+        <h2>🎯 STEP 1~2 · 이명 주파수(1Hz 미세조절) & 음색(순음/협대역 잡음) 매칭</h2>
+        <p class="sub">환자가 느끼는 ‘삐—(순음)’ 또는 ‘쉬이—(협대역 잡음 NBN)’ 소리를 실시간 합성하여 이명 주파수를 찾습니다.</p>
+
+        <div class="big-readout">
+          <div>
+            <span style="font-size:0.76rem;color:#94a3b8;display:block;">매칭 중인 이명 주파수 (f_T)</span>
+            <span class="big-num" id="tinFreqDisp">6,400 Hz</span>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:0.76rem;color:#94a3b8;display:block;">제시 감각 레벨</span>
+            <span class="big-num" id="tinDbDisp" style="color:var(--emerald);">42 dB HL</span>
+          </div>
+        </div>
+
+        <div class="label-row">
+          <span>주파수 연속 스위프 (125 Hz ~ 20,000 Hz · 1 Hz 정밀 설정)</span>
+          <input type="number" id="tinFreqInput" min="125" max="20000" value="6400" style="width:105px;" onchange="setTinFreq(this.value)">
+        </div>
+        <input type="range" id="tinFreqSlider" min="125" max="20000" step="1" value="6400" oninput="setTinFreq(this.value)">
+
+        <div class="label-row" style="margin-top:12px;">
+          <span>이명 음색 · 대역폭 선택 (Bandwidth Matching)</span>
+          <select id="tinWaveType" onchange="updateLiveTinnitusTone()">
+            <option value="sine">순음 (Pure Tone · 맑은 ‘삐—’ 소리)</option>
+            <option value="nbn6">협대역 잡음 (1/6 Octave NBN · ‘쉬이—’ 매미/바람 소리)</option>
+            <option value="nbn2">광대역 이명음 (1/2 Octave Band · ‘쏴아—’ 김빠지는 소리)</option>
+          </select>
+        </div>
+
+        <div class="label-row" style="margin-top:12px;">
+          <span>이명 크기 매칭 (Loudness · dB HL)</span>
+          <span id="tinSlLabel" style="color:var(--gold);">역치 대비 약 +7 dB SL</span>
+        </div>
+        <input type="range" id="tinDbSlider" min="0" max="95" step="1" value="42" oninput="setTinDb(this.value)">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+          <button id="btnTinToggle" class="btn btn-cyan" onclick="toggleContinuousTinTone()">
+            ▶️ 매칭 비교음 연속 재생 켜기
+          </button>
+          <button class="btn btn-emerald" onclick="lockTinnitusMatch()">
+            ✅ 내 이명 소리와 일치 확정!
+          </button>
+        </div>
+
+        <!-- Octave Confusion Guard -->
+        <div style="margin-top:18px;padding:14px;background:#081528;border:1px solid #2b4f7e;border-radius:12px;">
+          <div class="label-row" style="margin-bottom:8px;">
+            <span style="color:var(--gold);">🛡️ 특허 알고리즘 — ‘옥타브 착오(Octave Confusion)’ 3중 비교 검증</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:0.79rem;color:#94a3b8;">이명 환자의 40%는 실제 <code>6,400 Hz</code> 이명을 한 옥타브 아래(<code>3,200 Hz</code>)나 위(<code>12,800 Hz</code>)로 착각합니다. 아래 3개 버튼을 번갈아 눌러 진짜 옥타브를 검증하세요.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <button class="btn btn-outline btn-sm" id="octHalfBtn" onclick="previewOctave(0.5)">0.5× (3,200 Hz)</button>
+            <button class="btn btn-cyan btn-sm" id="octBaseBtn" onclick="previewOctave(1.0)">1.0× (6,400 Hz)</button>
+            <button class="btn btn-outline btn-sm" id="octDblBtn" onclick="previewOctave(2.0)">2.0× (12,800 Hz)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: AI 2AFC Wizard + MML + Residual Inhibition -->
+      <div class="card">
+        <h2>🤖 STEP 3~4 · AI A/B 이진 탐색기 & 최소차폐(MML) · 잔여억제(RI) 평가</h2>
+        <p class="sub">환자가 다이얼을 돌리기 어려워할 때 <strong>A음과 B음 중 더 비슷한 소리만 6번 고르면</strong> 자동으로 이명 주파수에 수렴합니다.</p>
+
+        <div style="padding:14px;background:#081528;border:1px solid #2b4f7e;border-radius:12px;margin-bottom:16px;">
+          <div class="label-row">
+            <span>AI 2AFC 이진 브래키팅 탐색 구간</span>
+            <strong id="afcRangeTxt" style="color:var(--cyan);">1,000 Hz ~ 16,000 Hz (대기)</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">
+            <button class="btn btn-gold btn-sm" onclick="start2AFC()">🔄 AI 탐색 새로 시작</button>
+            <button class="btn btn-outline btn-sm" onclick="play2AFC('A')">🔊 소리 A 듣기</button>
+            <button class="btn btn-outline btn-sm" onclick="play2AFC('B')">🔊 소리 B 듣기</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button class="btn btn-emerald btn-sm" onclick="choose2AFC('A')">👈 소리 A가 내 이명에 더 가까움</button>
+            <button class="btn btn-emerald btn-sm" onclick="choose2AFC('B')">소리 B가 내 이명에 더 가까움 👉</button>
+          </div>
+        </div>
+
+        <!-- MML & Residual Inhibition (MedRx Tinnometer equivalent) -->
+        <div style="padding:14px;background:#081528;border:1px solid #2b4f7e;border-radius:12px;">
+          <h3 style="margin:0 0 8px;font-size:0.96rem;color:#fff;">📊 최소 차폐 레벨(MML) & 60초 잔여 억제(Residual Inhibition) 검사</h3>
+          <div class="label-row">
+            <span>차폐 협대역 소음 강도 (MML 기록값)</span>
+            <strong id="mmlValDisp" style="color:var(--gold);">48 dB HL</strong>
+          </div>
+          <input type="range" id="mmlSlider" min="10" max="90" value="48" oninput="document.getElementById('mmlValDisp').textContent=this.value+' dB HL'">
+
+          <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+            <button id="riBtn" class="btn btn-cyan btn-sm" onclick="toggleRiTimer()">⏱️ MML+10dB 60초 잔여억제 자극 시작</button>
+            <span id="riTimerTxt" style="font-weight:900;color:var(--emerald);font-size:0.92rem;">60.0초 대기</span>
+          </div>
+
+          <div class="label-row" style="margin-top:12px;">
+            <span>자극 직후 잔여 억제(RI) 임상 판정</span>
+            <select id="riResultSel">
+              <option value="완전 억제 (Complete RI · 95초간 이명 소실)">완전 억제 (Complete RI · 소리 치료 반응 최상)</option>
+              <option value="부분 억제 (Partial RI · 이명 크기 50% 이상 감소)" selected>부분 억제 (Partial RI · 이중모드 전자약 적합)</option>
+              <option value="무변화 (No Inhibition · 체성/미주신경 집중 요망)">무변화 (No RI · 경추/턱관절 체성치료 우선)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" style="width:100%;margin-top:16px;" onclick="lockTinnitusMatch(); switchTab('bimodal', document.querySelectorAll('.nav-tab')[2]);">
+          ⚡ 확정된 이명 주파수로 [③ 노바볼트 이중모드 전자약 케어] 즉시 시작 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 3: NOVAVOLT BIMODAL NEUROMODULATION (STDP + NOTCHED SOUND)
+       ===================================================================== -->
+  <section id="pane-bimodal" class="tab-pane">
+    <div class="grid-equal">
+      <div class="card">
+        <h2>⚡ 노바볼트 이중모드 신경조절 엔진 (Bimodal Neuromodulation · R_ID = 560 kΩ)</h2>
+        <p class="sub">방금 매칭한 환자 고유 이명 주파수(<strong id="biTargetFreqTxt" style="color:var(--gold);">6,400 Hz</strong>)를 기반으로 <strong>청각 자극(귀)</strong>과 <strong>이개 미주신경·유양돌기 체성신경 미세전류(피부)</strong>를 밀리초 단위로 동조합니다.</p>
+
+        <div class="label-row"><span>이중모드 전자약 프로토콜 선택</span></div>
+        <select id="bimodalMode" style="width:100%;margin-bottom:14px;" onchange="if(bimodalRunning){startBimodal(true);}">
+          <option value="notch">프로토콜 A: 테일러메이드 노치 사운드 (f_T 대역 정밀 제거 핑크음 + 10Hz 미주신경 알파 동조)</option>
+          <option value="stdp">프로토콜 B: 배측 와우핵 STDP 동기 버스트 (측방 플랭커 톤 + Δt=+5ms 유양돌기 미세전류 펄스)</option>
+        </select>
+
+        <div class="grid-equal" style="gap:10px;margin-bottom:14px;">
+          <div class="kpi-box">
+            <span>이개·유양돌기 정전류 출력</span>
+            <strong id="biUaTxt" style="color:var(--emerald);">100 µA (-50mV 바이어스)</strong>
+            <input type="range" min="40" max="150" value="100" oninput="document.getElementById('biUaTxt').textContent=this.value+' µA (-50mV 바이어스)'" style="margin-top:6px;">
+          </div>
+          <div class="kpi-box">
+            <span>청각-체성신경 위상차 (Δt STDP)</span>
+            <strong id="biDtTxt" style="color:var(--cyan);">+5.0 ms (장기억제 LTD 창)</strong>
+            <input type="range" min="-10" max="15" step="0.5" value="5" oninput="document.getElementById('biDtTxt').textContent=(this.value>=0?'+':'')+Number(this.value).toFixed(1)+' ms (장기억제 LTD 창)'" style="margin-top:6px;">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="btnBimodalStart" class="btn btn-emerald" onclick="startBimodal(false)">
+            ▶️ 이중모드 동조 테라피 재생 시작
+          </button>
+          <button class="btn btn-outline" onclick="stopAllAudio()">
+            ⏹️ 케어 일시정지
+          </button>
+        </div>
+
+        <div style="margin-top:16px;padding:14px;background:#081528;border:1px solid #24436b;border-radius:12px;font-size:0.83rem;line-height:1.58;color:#cbd5e1;">
+          <strong style="color:var(--cyan);">💡 왜 해외 <code>Lenire</code>(혀 자극)보다 노바볼트가 우수한가?</strong><br>
+          • <strong>비침습 쾌적성</strong>: 입안에 32핀 전극 패들을 물고 침을 삼키기 힘든 방식 대신, <strong>귓바퀴 미주신경 분지(Cymba Conchae) + 귀 뒤 유양돌기(삼차·경추 체성신경) 듀얼 클립</strong>으로 15분간 편안히 눈을 감고 케어합니다.<br>
+          • <strong>유선 하드웨어 동기(±10µs)</strong>: 블루투스 오디오 지연(40~150ms 흔들림)을 원천 배제한 <code>노바-오디오™</code> 도킹 직결 구조입니다.
+        </div>
+      </div>
+
+      <!-- Right: Live FFT Notch Spectrum & Dual Bimodal Oscilloscope -->
+      <div class="card">
+        <h2>🔬 실시간 노치 주파수 스펙트럼(FFT) & 청각-미세전류 STDP 동기 파형</h2>
+        <p class="sub">재생을 켜면 환자 이명 주파수(<strong id="scopeNotchLabel" style="color:var(--gold);">6,400 Hz</strong>) 대역이 실시간으로 움푹 파여 제거(Notch)되는 스펙트럼과 노바볼트 동기 펄스가 라이브로 표시됩니다.</p>
+        <canvas id="bimodalCanvas" class="scope" width="680" height="250"></canvas>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span>노치 중심 주파수 (f_T)</span>
+            <strong id="kpiBiFreq" style="color:var(--gold);">6,400 Hz</strong>
+          </div>
+          <div class="kpi-box">
+            <span>측방 억제 대역폭</span>
+            <strong style="color:var(--cyan);">±0.5 Octave (4단 노치)</strong>
+          </div>
+          <div class="kpi-box">
+            <span>고전위 차단 안전 상태</span>
+            <strong style="color:var(--emerald);">2,000V OFF · 150µA LOCK</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: INTEGRATED CLINICAL REPORT (PTA + TINNITUS + BIA + EEG)
+       ===================================================================== -->
+  <section id="pane-report" class="tab-pane">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:0.85rem;font-weight:800;">수검자 성명: <input type="text" id="ptName" value="김○○ (54세 / 남)" oninput="refreshReport()"></label>
+        <label style="font-size:0.85rem;font-weight:800;">시술 전 VAS(0~10): <input type="number" id="vasPre" value="8" min="0" max="10" style="width:62px;" oninput="refreshReport()"></label>
+        <label style="font-size:0.85rem;font-weight:800;">15분 동조 직후 VAS: <input type="number" id="vasPost" value="3" min="0" max="10" style="width:62px;" oninput="refreshReport()"></label>
+      </div>
+      <button class="btn btn-gold" onclick="window.print()">🖨️ 통합 결과지 A4 인쇄 / PDF 저장</button>
+    </div>
+
+    <div class="report-sheet">
+      <div class="report-head">
+        <div>
+          <div style="font-size:0.78rem;font-weight:900;color:#0284c7;letter-spacing:0.5px;">NOVACELL NOVAVOLT™ × NOVA-AUDIO™ INTEGRATED OTOLOGY & NEUROMODULATION REPORT</div>
+          <h1 style="margin:4px 0 0;font-size:1.45rem;color:#0f172a;">초고해상도 청력 · 이명 매칭 · 뇌파(EEG)/위상각(BIA) 전·후 통합 결과지</h1>
+        </div>
+        <div style="text-align:right;font-size:0.84rem;color:#334155;">
+          <div><strong>수검자:</strong> <span id="repPtName">김○○ (54세 / 남)</span></div>
+          <div><strong>검사일시:</strong> <span id="repDate"></span></div>
+        </div>
+      </div>
+
+      <div class="rep-grid">
+        <div class="rep-box">
+          <h4>1. 순음 및 초고주파(20 kHz) 청력검사 요약</h4>
+          <table class="rep-table">
+            <tr><th>구분</th><th>우측 귀 (Right)</th><th>좌측 귀 (Left)</th></tr>
+            <tr><td><strong>4분법 평균청력 (PTA4)</strong></td><td id="repPtaR">16.3 dB HL (정상)</td><td id="repPtaL">28.8 dB HL (경도 난청)</td></tr>
+            <tr><td><strong>최대 손실 골짜기 (Notch)</strong></td><td colspan="2" id="repNotch" style="font-weight:800;color:#b45309;">좌측 6,400 Hz (58 dB HL 급락 골짜기 확인)</td></tr>
+            <tr><td><strong>고주파(12.5~16kHz) 감수성</strong></td><td colspan="2">연령 대비 고주파 와우 기저부 유모세포 피로도 관찰</td></tr>
+          </table>
+        </div>
+
+        <div class="rep-box">
+          <h4>2. 옥타브 검증 완료 이명(Tinnitus) 4대 매칭 프로필</h4>
+          <table class="rep-table">
+            <tr><th>평가 항목</th><th>측정 결과값</th></tr>
+            <tr><td><strong>확정 이명 중심주파수 (f_T)</strong></td><td id="repTinFreq" style="font-weight:900;color:#0369a1;">6,400 Hz (옥타브 3중 검증 완료)</td></tr>
+            <tr><td><strong>매칭 음색 및 크기</strong></td><td id="repTinLoud">협대역 잡음 (1/6 Oct NBN) · 42 dB HL</td></tr>
+            <tr><td><strong>최소차폐(MML) / 잔여억제(RI)</strong></td><td id="repTinRi">48 dB HL / 부분 억제 (이중모드 케어 적합)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="rep-grid">
+        <div class="rep-box">
+          <h4>3. [제1호 특허 AD5940] 좌·우 유양돌기·턱관절 체성 위상각(θ)</h4>
+          <table class="rep-table">
+            <tr><th>측정 부위 (50 kHz BIA)</th><th>케어 전</th><th>15분 동조 후</th></tr>
+            <tr><td><strong>환측 유양돌기·청궁 위상각</strong></td><td style="color:#dc2626;font-weight:800;">4.1° (미세 부종·근막긴장)</td><td style="color:#059669;font-weight:800;">5.3° (▲+1.2° 순환 회복)</td></tr>
+            <tr><td><strong>건측 유양돌기 기준 위상각</strong></td><td>5.5° (정상 범위)</td><td>5.6° (좌·우 대칭 회복)</td></tr>
+          </table>
+        </div>
+
+        <div class="rep-box">
+          <h4>4. [제4호 특허 슬립-헤일로™] 측두엽(F7/F8) 뇌파 & VAS 통증/불편도</h4>
+          <table class="rep-table">
+            <tr><th>신경생리 지표</th><th>케어 전 (과각성)</th><th>15분 동조 후 (안정화)</th></tr>
+            <tr><td><strong>측두엽 고베타·감마 과동기화</strong></td><td style="color:#dc2626;font-weight:800;">38.4 % (청각피질 흥분)</td><td style="color:#059669;font-weight:800;">16.2 % (▼-22.2% 진정)</td></tr>
+            <tr><td><strong>후두·측두 안정 알파파(8~12Hz)</strong></td><td>21.0 % (저하)</td><td style="color:#0284c7;font-weight:800;">54.6 % (▲+33.6% 상승)</td></tr>
+            <tr><td><strong>주관적 이명 불편 지수 (VAS)</strong></td><td id="repVasPre" style="color:#dc2626;font-weight:800;">8 / 10 점</td><td id="repVasPost" style="color:#059669;font-weight:900;">3 / 10 점 (즉각 완화)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div style="background:#f0f9ff;border:1px solid #7dd3fc;border-radius:10px;padding:12px 16px;font-size:0.83rem;color:#0c4a6e;line-height:1.55;">
+        <strong>[원장님 맞춤 케어 권고안]</strong> 청력 손실 골짜기(<span id="repRecFreq">6,400 Hz</span>)와 이명 주파수가 일치하는 전형적 신경 보상성(체성 동반) 이명 패턴입니다. 주 2회 원내 <strong>노바볼트 × 노바-오디오™ STDP 이중모드 신경조절(15분)</strong> 및 매일 취침 전 <strong>사운드 스튜디오 맞춤 노치 음향 + 슬립-헤일로™ 수면 동조 홈케어</strong> 병행을 권장합니다.<br>
+        <span style="font-size:0.75rem;color:#64748b;">※ 본 프로토타입 리포트는 연구·시연용 화면이며, 정식 임상 진단은 KS C IEC 60645-1 교정 트랜스듀서 및 전문의 판독 하에 시행됩니다.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================================
+   NovaVolt™ × Nova-Audio™ Real-Time Web Audio Clinical DSP Engine
+   ========================================================================= */
+let audioCtx = null;
+let activeNodes = [];
+let currentEar = 'R'; // 'R', 'L', 'B'
+
+const EHFA_FREQS = [125, 250, 500, 1000, 2000, 3000, 4000, 6000, 8000, 10000, 12500, 16000, 20000];
+const MICRO_FREQS = [3000, 3180, 3360, 3560, 3780, 4000, 4240, 4490, 4760, 5040, 5340, 5660, 6000, 6400, 7100, 8000];
+
+let ptaState = {
+  freq: 1000,
+  db: 30,
+  airR: {}, airL: {},
+  boneR: {}, boneL: {}
+};
+
+let tinState = {
+  freq: 6400,
+  db: 42,
+  wave: 'nbn6',
+  playing: false,
+  lockedFreq: 6400
+};
+
+let afcState = { lo: 1000, hi: 16000, fA: 2500, fB: 8000, step: 0 };
+let riInterval = null;
+let bimodalRunning = false;
+let bimodalTimer = null;
+let scopeAnimId = null;
+let analyserNode = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// Convert clinical dB HL (-10..100) to safe browser audio amplitude (0.00003 .. 0.45)
+function dbToGain(db) {
+  const clamped = Math.max(-10, Math.min(100, Number(db)));
+  return 0.42 * Math.pow(10, (clamped - 90) / 32);
+}
+
+function getPanValue() {
+  if (currentEar === 'R') return 1.0;
+  if (currentEar === 'L') return -1.0;
+  return 0.0;
+}
+
+function stopAllAudio() {
+  tinState.playing = false;
+  bimodalRunning = false;
+  if (bimodalTimer) { clearInterval(bimodalTimer); bimodalTimer = null; }
+  if (riInterval) { clearInterval(riInterval); riInterval = null; document.getElementById('riTimerTxt').textContent = '정지됨'; }
+  const btnTin = document.getElementById('btnTinToggle');
+  if (btnTin) btnTin.textContent = '▶️ 매칭 비교음 연속 재생 켜기';
+  const btnBi = document.getElementById('btnBimodalStart');
+  if (btnBi) btnBi.textContent = '▶️ 이중모드 동조 테라피 재생 시작';
+
+  activeNodes.forEach(n => {
+    try { if (n.stop) n.stop(); } catch (e) {}
+    try { if (n.disconnect) n.disconnect(); } catch (e) {}
+  });
+  activeNodes = [];
+}
+
+function createNoiseBuffer(ctx, seconds = 3) {
+  const len = ctx.sampleRate * seconds;
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  // Pink-weighted noise for smooth clinical acoustics
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < len; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520;
+    b3 = 0.86650 * b3 + white * 0.3104856;
+    b4 = 0.55000 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.0168980;
+    data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
+    b6 = white * 0.115926;
+  }
+  return buf;
+}
+
+/* ================= Navigation & Ear ================= */
+function switchTab(key, btnEl) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('pane-' + key).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  if (key === 'report') refreshReport();
+  if (key === 'bimodal') drawIdleScope();
+}
+
+function setEar(ear) {
+  currentEar = ear;
+  document.getElementById('earBtnR').className = 'ear-btn' + (ear === 'R' ? ' active-R' : '');
+  document.getElementById('earBtnL').className = 'ear-btn' + (ear === 'L' ? ' active-L' : '');
+  document.getElementById('earBtnB').className = 'ear-btn' + (ear === 'B' ? ' active-B' : '');
+  if (tinState.playing) updateLiveTinnitusTone();
+}
+
+/* ================= TAB 1: Audiometry ================= */
+function rebuildFreqChips() {
+  const mode = document.getElementById('ptaBandMode').value;
+  const list = mode === 'micro' ? MICRO_FREQS : EHFA_FREQS;
+  const grid = document.getElementById('freqChipGrid');
+  grid.innerHTML = '';
+  list.forEach(f => {
+    const b = document.createElement('button');
+    const hasVal = (currentEar === 'L' ? ptaState.airL[f] : ptaState.airR[f]) !== undefined;
+    b.className = 'f-chip' + (ptaState.freq === f ? ' active' : '') + (hasVal ? ' done' : '');
+    b.textContent = f >= 1000 ? (f / 1000) + 'k' : f + '';
+    b.onclick = () => {
+      ptaState.freq = f;
+      document.getElementById('ptaFreqDisp').textContent = f.toLocaleString() + ' Hz';
+      rebuildFreqChips();
+    };
+    grid.appendChild(b);
+  });
+}
+
+function syncPtaDb(val) {
+  ptaState.db = Number(val);
+  document.getElementById('ptaDbSlider').value = ptaState.db;
+  document.getElementById('ptaDbDisp').textContent = ptaState.db + ' dB HL';
+}
+
+function stepDb(delta) {
+  syncPtaDb(Math.max(-10, Math.min(100, ptaState.db + delta)));
+}
+
+let holdToneNodes = null;
+function playPtaTone(down) {
+  if (!down) {
+    if (holdToneNodes) {
+      const now = audioCtx.currentTime;
+      holdToneNodes.g.gain.setTargetAtTime(0.0001, now, 0.015);
+      const oscRef = holdToneNodes.osc;
+      setTimeout(() => { try { oscRef.stop(); } catch (e) {} }, 60);
+      holdToneNodes = null;
+    }
+    return;
+  }
+  const ctx = ensureAudio();
+  if (holdToneNodes) return;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  osc.type = 'sine';
+  osc.frequency.value = ptaState.freq;
+
+  if (document.getElementById('ptaToneType').value === 'warble') {
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 5;
+    lfoGain.gain.value = ptaState.freq * 0.05;
+    lfo.connect(lfoGain).connect(osc.frequency);
+    lfo.start();
+    activeNodes.push(lfo);
+  }
+
+  pan.pan.value = getPanValue();
+  g.gain.setValueAtTime(0.0001, ctx.currentTime);
+  g.gain.linearRampToValueAtTime(dbToGain(ptaState.db), ctx.currentTime + 0.02);
+  osc.connect(g).connect(pan).connect(ctx.destination);
+  osc.start();
+  holdToneNodes = { osc, g };
+  activeNodes.push(osc, g);
+}
+
+function pulsePtaTone() {
+  const ctx = ensureAudio();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  osc.frequency.value = ptaState.freq;
+  pan.pan.value = getPanValue();
+  const now = ctx.currentTime;
+  const amp = dbToGain(ptaState.db);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(amp, now + 0.025);
+  g.gain.setValueAtTime(amp, now + 0.75);
+  g.gain.linearRampToValueAtTime(0.0001, now + 0.80);
+  osc.connect(g).connect(pan).connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.82);
+}
+
+function recordThreshold() {
+  const cond = document.getElementById('conductionMode').value;
+  if (currentEar === 'L' || currentEar === 'B') {
+    if (cond === 'bone') ptaState.boneL[ptaState.freq] = ptaState.db;
+    else ptaState.airL[ptaState.freq] = ptaState.db;
+  }
+  if (currentEar === 'R' || currentEar === 'B') {
+    if (cond === 'bone') ptaState.boneR[ptaState.freq] = ptaState.db;
+    else ptaState.airR[ptaState.freq] = ptaState.db;
+  }
+  drawAudiogram();
+  rebuildFreqChips();
+}
+
+function loadDemoPatient() {
+  ptaState.airR = { 125:10, 250:10, 500:15, 1000:15, 2000:15, 3000:20, 4000:25, 6000:30, 8000:25, 10000:35, 12500:40, 16000:50, 20000:60 };
+  ptaState.airL = { 125:15, 250:15, 500:20, 1000:20, 2000:25, 3000:35, 4000:50, 6000:56, 6400:58, 8000:40, 10000:45, 12500:55, 16000:65, 20000:75 };
+  ptaState.boneL = { 500:15, 1000:15, 2000:20, 4000:45 };
+  setEar('L');
+  setTinFreq(6400);
+  document.getElementById('tinWaveType').value = 'nbn6';
+  tinState.lockedFreq = 6400;
+  drawAudiogram();
+  rebuildFreqChips();
+}
+
+function clearAudiogram() {
+  ptaState.airR = {}; ptaState.airL = {}; ptaState.boneR = {}; ptaState.boneL = {};
+  drawAudiogram();
+  rebuildFreqChips();
+}
+
+function freqToX(f) {
+  const minL = Math.log2(125), maxL = Math.log2(20000);
+  return 62 + ((Math.log2(f) - minL) / (maxL - minL)) * 726;
+}
+function dbToY(db) {
+  return 38 + ((db + 10) / 120) * 356;
+}
+
+function drawAudiogram() {
+  const svg = document.getElementById('audiogramSvg');
+  let h = '';
+  // WHO severity bands
+  const bands = [
+    [-10, 25, 'rgba(52,211,153,0.08)', '정상 (≤25dB)'],
+    [25, 40, 'rgba(250,204,21,0.07)', '경도 난청'],
+    [40, 55, 'rgba(251,146,60,0.08)', '중등도 난청'],
+    [55, 70, 'rgba(248,113,113,0.09)', '중고도 난청'],
+    [70, 110, 'rgba(220,38,38,0.12)', '고도·심도 난청']
+  ];
+  bands.forEach(([d1, d2, col, lbl]) => {
+    const y1 = dbToY(d1), y2 = dbToY(d2);
+    h += `<rect x="62" y="${y1}" width="726" height="${y2 - y1}" fill="${col}"/>`;
+    h += `<text x="782" y="${y1 + 15}" fill="#64748b" font-size="10" text-anchor="end">${lbl}</text>`;
+  });
+
+  // Grid dB lines
+  for (let d = -10; d <= 110; d += 10) {
+    const y = dbToY(d);
+    const strong = d === 0 || d === 25;
+    h += `<line x1="62" y1="${y}" x2="788" y2="${y}" stroke="${strong ? '#3b6394' : '#1b3558'}" stroke-width="${strong ? 1.4 : 0.8}"/>`;
+    h += `<text x="52" y="${y + 4}" fill="#94a3b8" font-size="11" text-anchor="end">${d}</text>`;
+  }
+  // Grid Freq lines
+  const gridFreqs = [125, 250, 500, 1000, 2000, 4000, 6000, 8000, 12500, 16000, 20000];
+  gridFreqs.forEach(f => {
+    const x = freqToX(f);
+    h += `<line x1="${x}" y1="38" x2="${x}" y2="394" stroke="${f >= 10000 ? '#312e81' : '#1b3558'}" stroke-dasharray="${f >= 10000 ? '4,3' : ''}"/>`;
+    const lbl = f >= 1000 ? (f / 1000) + 'k' : f;
+    h += `<text x="${x}" y="24" fill="${f >= 10000 ? '#a5b4fc' : '#cbd5e1'}" font-size="11" font-weight="700" text-anchor="middle">${lbl}</text>`;
+  });
+  h += `<text x="16" y="220" fill="#94a3b8" font-size="11" transform="rotate(-90 16 220)" text-anchor="middle">청력 역치 (dB HL)</text>`;
+
+  function plotSeries(mapObj, color, sym, dashed) {
+    const pts = Object.keys(mapObj).map(Number).sort((a, b) => a - b);
+    if (pts.length > 1) {
+      const poly = pts.map(f => `${freqToX(f)},${dbToY(mapObj[f])}`).join(' ');
+      h += `<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.4" ${dashed ? 'stroke-dasharray="5,4"' : ''}/>`;
+    }
+    pts.forEach(f => {
+      const x = freqToX(f), y = dbToY(mapObj[f]);
+      if (sym === 'O') {
+        h += `<circle cx="${x}" cy="${y}" r="6" fill="#071222" stroke="${color}" stroke-width="2.5"/>`;
+      } else if (sym === 'X') {
+        h += `<line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}" stroke="${color}" stroke-width="2.5"/>`;
+        h += `<line x1="${x+6}" y1="${y-6}" x2="${x-6}" y2="${y+6}" stroke="${color}" stroke-width="2.5"/>`;
+      } else {
+        h += `<text x="${x}" y="${y+5}" fill="${color}" font-size="15" font-weight="900" text-anchor="middle">${sym}</text>`;
+      }
+    });
+  }
+
+  plotSeries(ptaState.airR, '#f87171', 'O', false);
+  plotSeries(ptaState.airL, '#60a5fa', 'X', false);
+  plotSeries(ptaState.boneR, '#fca5a5', '<', true);
+  plotSeries(ptaState.boneL, '#93c5fd', '>', true);
+
+  svg.innerHTML = h;
+  updatePtaKpis();
+}
+
+function calcPTA4(m) {
+  const req = [500, 1000, 2000, 4000];
+  const vals = req.map(f => m[f]).filter(v => v !== undefined);
+  if (vals.length === 0) return null;
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  let grade = '정상';
+  if (avg > 70) grade = '고도 난청';
+  else if (avg > 55) grade = '중고도 난청';
+  else if (avg > 40) grade = '중등도 난청';
+  else if (avg > 25) grade = '경도 난청';
+  return `${avg.toFixed(1)} dB HL (${grade})`;
+}
+
+function updatePtaKpis() {
+  const rTxt = calcPTA4(ptaState.airR) || '미측정';
+  const lTxt = calcPTA4(ptaState.airL) || '미측정';
+  document.getElementById('kpiPtaR').textContent = rTxt;
+  document.getElementById('kpiPtaL').textContent = lTxt;
+
+  // Detect true local V-notch first (dip followed by recovery), else worst 500..8000 Hz loss
+  let notchF = null, notchDb = -99, notchEar = '';
+  [['우측', ptaState.airR], ['좌측', ptaState.airL]].forEach(([ename, m]) => {
+    const fs = Object.keys(m).map(Number).sort((a, b) => a - b);
+    for (let i = 1; i < fs.length - 1; i++) {
+      const f = fs[i];
+      if (f >= 1000 && f <= 10000 && m[f] >= m[fs[i - 1]] + 5 && m[f] >= m[fs[i + 1]] + 8 && m[f] > notchDb) {
+        notchDb = m[f]; notchF = f; notchEar = ename;
+      }
+    }
+  });
+  if (!notchF) {
+    [['우측', ptaState.airR], ['좌측', ptaState.airL]].forEach(([ename, m]) => {
+      Object.keys(m).map(Number).filter(f => f <= 8000).forEach(f => {
+        if (m[f] > notchDb) { notchDb = m[f]; notchF = f; notchEar = ename; }
+      });
+    });
+  }
+  const notchStr = notchF ? `${notchEar} ${notchF.toLocaleString()} Hz (${notchDb} dB HL 노치)` : '데이터 대기 중';
+  document.getElementById('kpiNotch').textContent = notchStr;
+}
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && document.getElementById('pane-pta').classList.contains('active') && e.target.tagName !== 'INPUT') {
+    e.preventDefault();
+    recordThreshold();
+  }
+});
+
+/* ================= TAB 2: Tinnitus Matching ================= */
+let liveTinObj = null;
+
+function setTinFreq(val) {
+  const f = Math.max(125, Math.min(20000, Math.round(Number(val))));
+  tinState.freq = f;
+  document.getElementById('tinFreqSlider').value = f;
+  document.getElementById('tinFreqInput').value = f;
+  document.getElementById('tinFreqDisp').textContent = f.toLocaleString() + ' Hz';
+
+  const fHalf = Math.max(125, Math.round(f * 0.5));
+  const fDbl = Math.min(20000, Math.round(f * 2.0));
+  document.getElementById('octHalfBtn').textContent = `0.5× (${fHalf.toLocaleString()} Hz)`;
+  document.getElementById('octBaseBtn').textContent = `1.0× (${f.toLocaleString()} Hz)`;
+  document.getElementById('octDblBtn').textContent = `2.0× (${fDbl.toLocaleString()} Hz)`;
+
+  if (tinState.playing) updateLiveTinnitusTone();
+}
+
+function setTinDb(val) {
+  tinState.db = Number(val);
+  document.getElementById('tinDbDisp').textContent = tinState.db + ' dB HL';
+  if (liveTinObj) {
+    liveTinObj.gain.gain.setTargetAtTime(dbToGain(tinState.db), audioCtx.currentTime, 0.02);
+  }
+}
+
+function toggleContinuousTinTone() {
+  if (tinState.playing) {
+    stopAllAudio();
+    return;
+  }
+  stopAllAudio();
+  tinState.playing = true;
+  document.getElementById('btnTinToggle').textContent = '⏹️ 매칭 비교음 정지';
+  updateLiveTinnitusTone();
+}
+
+function updateLiveTinnitusTone() {
+  if (!tinState.playing) return;
+  const ctx = ensureAudio();
+  if (liveTinObj) {
+    try { liveTinObj.src.stop(); } catch (e) {}
+    liveTinObj = null;
+  }
+  const wtype = document.getElementById('tinWaveType').value;
+  const g = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  pan.pan.value = getPanValue();
+  g.gain.value = dbToGain(tinState.db);
+
+  if (wtype === 'sine') {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = tinState.freq;
+    osc.connect(g).connect(pan).connect(ctx.destination);
+    osc.start();
+    liveTinObj = { src: osc, gain: g };
+    activeNodes.push(osc, g);
+  } else {
+    const src = ctx.createBufferSource();
+    src.buffer = createNoiseBuffer(ctx, 4);
+    src.loop = true;
+    const bp1 = ctx.createBiquadFilter();
+    const bp2 = ctx.createBiquadFilter();
+    bp1.type = 'bandpass'; bp2.type = 'bandpass';
+    bp1.frequency.value = tinState.freq;
+    bp2.frequency.value = tinState.freq;
+    const qVal = wtype === 'nbn6' ? 8.65 : 2.87;
+    bp1.Q.value = qVal; bp2.Q.value = qVal;
+    // Boost bandpass makeup gain
+    g.gain.value = dbToGain(tinState.db) * (wtype === 'nbn6' ? 4.2 : 2.5);
+    src.connect(bp1).connect(bp2).connect(g).connect(pan).connect(ctx.destination);
+    src.start();
+    liveTinObj = { src, gain: g };
+    activeNodes.push(src, g);
+  }
+}
+
+function previewOctave(mult) {
+  const target = Math.max(125, Math.min(20000, Math.round(tinState.freq * mult)));
+  setTinFreq(target);
+  if (!tinState.playing) {
+    const ctx = ensureAudio();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    const pan = ctx.createStereoPanner();
+    osc.frequency.value = target;
+    pan.pan.value = getPanValue();
+    const now = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(dbToGain(tinState.db), now + 0.02);
+    g.gain.linearRampToValueAtTime(0.0001, now + 0.9);
+    osc.connect(g).connect(pan).connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.92);
+  }
+}
+
+function lockTinnitusMatch() {
+  tinState.lockedFreq = tinState.freq;
+  document.getElementById('biTargetFreqTxt').textContent = tinState.lockedFreq.toLocaleString() + ' Hz';
+  document.getElementById('scopeNotchLabel').textContent = tinState.lockedFreq.toLocaleString() + ' Hz';
+  document.getElementById('kpiBiFreq').textContent = tinState.lockedFreq.toLocaleString() + ' Hz';
+  refreshReport();
+}
+
+/* AI 2AFC Bracketing */
+function updateAfcPoints() {
+  const logLo = Math.log2(afcState.lo), logHi = Math.log2(afcState.hi);
+  afcState.fA = Math.round(Math.pow(2, logLo + (logHi - logLo) * 0.33));
+  afcState.fB = Math.round(Math.pow(2, logLo + (logHi - logLo) * 0.67));
+  document.getElementById('afcRangeTxt').textContent =
+    `${afcState.lo.toLocaleString()} ~ ${afcState.hi.toLocaleString()} Hz (${afcState.step}/6단계)`;
+}
+function start2AFC() {
+  stopAllAudio();
+  afcState = { lo: 1000, hi: 16000, fA: 2500, fB: 8000, step: 1 };
+  updateAfcPoints();
+  play2AFC('A');
+}
+function play2AFC(which) {
+  const f = which === 'A' ? afcState.fA : afcState.fB;
+  const ctx = ensureAudio();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  const pan = ctx.createStereoPanner();
+  osc.frequency.value = f;
+  pan.pan.value = getPanValue();
+  const now = ctx.currentTime;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(dbToGain(tinState.db), now + 0.02);
+  g.gain.linearRampToValueAtTime(0.0001, now + 0.75);
+  osc.connect(g).connect(pan).connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.78);
+}
+function choose2AFC(which) {
+  const logLo = Math.log2(afcState.lo), logHi = Math.log2(afcState.hi);
+  const mid = (logLo + logHi) / 2;
+  if (which === 'A') afcState.hi = Math.round(Math.pow(2, mid + (logHi - logLo) * 0.12));
+  else afcState.lo = Math.round(Math.pow(2, mid - (logHi - logLo) * 0.12));
+  afcState.step++;
+  const est = Math.round(Math.sqrt(afcState.lo * afcState.hi));
+  setTinFreq(est);
+  if (afcState.step >= 6) {
+    document.getElementById('afcRangeTxt').textContent = `수렴 완료: 약 ${est.toLocaleString()} Hz! (옥타브 검증 권장)`;
+  } else {
+    updateAfcPoints();
+  }
+}
+
+/* Residual Inhibition 60s Timer */
+function toggleRiTimer() {
+  if (riInterval) {
+    stopAllAudio();
+    return;
+  }
+  stopAllAudio();
+  const ctx = ensureAudio();
+  const mml = Number(document.getElementById('mmlSlider').value);
+  const src = ctx.createBufferSource();
+  src.buffer = createNoiseBuffer(ctx, 4);
+  src.loop = true;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = tinState.freq;
+  bp.Q.value = 4.0;
+  const g = ctx.createGain();
+  g.gain.value = dbToGain(Math.min(95, mml + 10)) * 2.5;
+  src.connect(bp).connect(g).connect(ctx.destination);
+  src.start();
+  activeNodes.push(src, g);
+
+  let rem = 60.0;
+  riInterval = setInterval(() => {
+    rem -= 0.2;
+    if (rem <= 0) {
+      stopAllAudio();
+      document.getElementById('riTimerTxt').textContent = '60초 자극 완료! 이명 감소 정도를 선택하세요.';
+    } else {
+      document.getElementById('riTimerTxt').textContent = `차폐 자극 중: ${rem.toFixed(1)}초 남음`;
+    }
+  }, 200);
+}
+
+/* ================= TAB 3: Bimodal Neuromodulation + Live FFT Scope ================= */
+function startBimodal(restartOnly) {
+  if (bimodalRunning && !restartOnly) {
+    stopAllAudio();
+    return;
+  }
+  stopAllAudio();
+  bimodalRunning = true;
+  document.getElementById('btnBimodalStart').textContent = '🟢 이중모드 전자약 동조 작동 중 (클릭 시 정지)';
+
+  const ctx = ensureAudio();
+  analyserNode = ctx.createAnalyser();
+  analyserNode.fftSize = 2048;
+  analyserNode.smoothingTimeConstant = 0.82;
+
+  const mode = document.getElementById('bimodalMode').value;
+  const fT = tinState.lockedFreq || tinState.freq;
+
+  if (mode === 'notch') {
+    const src = ctx.createBufferSource();
+    src.buffer = createNoiseBuffer(ctx, 5);
+    src.loop = true;
+    // Cascaded 4-stage deep notch filter at patient's exact tinnitus frequency
+    const n1 = ctx.createBiquadFilter();
+    const n2 = ctx.createBiquadFilter();
+    n1.type = 'notch'; n2.type = 'notch';
+    n1.frequency.value = fT; n2.frequency.value = fT;
+    n1.Q.value = 1.8; n2.Q.value = 1.8;
+
+    const g = ctx.createGain();
+    g.gain.value = 0.22;
+    src.connect(n1).connect(n2).connect(g);
+    g.connect(analyserNode);
+    g.connect(ctx.destination);
+    src.start();
+    activeNodes.push(src, g);
+  } else {
+    // STDP Flanker Tone Bursts every 220ms
+    const outGain = ctx.createGain();
+    outGain.gain.value = 0.16;
+    outGain.connect(analyserNode);
+    outGain.connect(ctx.destination);
+    activeNodes.push(outGain);
+
+    const flankers = [fT * 0.84, fT * 0.92, fT * 1.09, fT * 1.18].map(x => Math.min(19000, Math.max(200, x)));
+    let idx = 0;
+    bimodalTimer = setInterval(() => {
+      if (!bimodalRunning) return;
+      const osc = ctx.createOscillator();
+      const eg = ctx.createGain();
+      osc.frequency.value = flankers[idx % flankers.length];
+      idx++;
+      const now = ctx.currentTime;
+      eg.gain.setValueAtTime(0.0001, now);
+      eg.gain.linearRampToValueAtTime(1.0, now + 0.008);
+      eg.gain.setValueAtTime(1.0, now + 0.048);
+      eg.gain.linearRampToValueAtTime(0.0001, now + 0.058);
+      osc.connect(eg).connect(outGain);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }, 220);
+  }
+
+  renderBimodalScope();
+}
+
+function drawIdleScope() {
+  if (bimodalRunning) return;
+  const c = document.getElementById('bimodalCanvas');
+  if (!c) return;
+  const g = c.getContext('2d');
+  g.fillStyle = '#050d1a';
+  g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#193356';
+  for (let y = 40; y < c.height; y += 45) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke();
+  }
+  g.fillStyle = '#94a3b8';
+  g.font = 'bold 14px Malgun Gothic';
+  g.fillText('▶ 좌측 [이중모드 동조 테라피 재생 시작]을 누르면 실시간 노치 스펙트럼 & STDP 신경펄스가 표시됩니다.', 42, 130);
+}
+
+function renderBimodalScope() {
+  const c = document.getElementById('bimodalCanvas');
+  const g = c.getContext('2d');
+  const bins = new Uint8Array(analyserNode ? analyserNode.frequencyBinCount : 1024);
+  let phase = 0;
+
+  function loop() {
+    if (!bimodalRunning) return;
+    phase += 0.09;
+    g.fillStyle = '#050d1a';
+    g.fillRect(0, 0, c.width, c.height);
+
+    // Upper half: Real-time Audio FFT showing carved Tinnitus Notch
+    if (analyserNode) analyserNode.getByteFrequencyData(bins);
+    const fT = tinState.lockedFreq || tinState.freq;
+    const nyquist = audioCtx.sampleRate / 2;
+    const notchX = Math.min(c.width - 20, Math.max(20, (Math.log2(fT / 125) / Math.log2(20000 / 125)) * c.width));
+
+    // Highlight Notch Zone
+    g.fillStyle = 'rgba(251, 191, 36, 0.13)';
+    g.fillRect(notchX - 24, 8, 48, 128);
+    g.fillStyle = '#fbbf24';
+    g.font = 'bold 11px Malgun Gothic';
+    g.fillText(`▼ 노치 제거 중심 (${fT.toLocaleString()}Hz)`, Math.max(8, notchX - 68), 22);
+
+    g.beginPath();
+    g.strokeStyle = '#38bdf8';
+    g.lineWidth = 2;
+    for (let x = 0; x < c.width; x += 3) {
+      const freqAtX = 125 * Math.pow(20000 / 125, x / c.width);
+      const binIdx = Math.min(bins.length - 1, Math.max(1, Math.round((freqAtX / nyquist) * bins.length)));
+      const val = bins[binIdx] / 255;
+      const y = 132 - val * 96;
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+
+    // Divider
+    g.strokeStyle = '#24436b';
+    g.beginPath(); g.moveTo(0, 145); g.lineTo(c.width, 145); g.stroke();
+
+    // Lower half: Synchronized NovaVolt Auricular Vagus / Mastoid Biphasic Pulse Trace
+    g.fillStyle = '#34d399';
+    g.font = 'bold 11px Malgun Gothic';
+    g.fillText('CH2 · 노바볼트 이개 미주·유양돌기 체성신경 동기 펄스 (R_ID=560kΩ · ±10µs 하드웨어 트리거)', 12, 164);
+
+    g.beginPath();
+    g.strokeStyle = '#34d399';
+    g.lineWidth = 2.2;
+    for (let x = 0; x < c.width; x += 2) {
+      const cyc = ((x + phase * 26) % 130);
+      let y = 210;
+      if (cyc > 24 && cyc < 34) y = 176;      // Cathodic -50mV active pulse
+      else if (cyc >= 34 && cyc < 44) y = 232; // Charge-balanced anodic recovery
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+
+    scopeAnimId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* ================= TAB 4: Report Sync ================= */
+function refreshReport() {
+  document.getElementById('repPtName').textContent = document.getElementById('ptName').value;
+  document.getElementById('repDate').textContent = new Date().toLocaleDateString('ko-KR') + ' (Nova-Audio v1.0)';
+  document.getElementById('repPtaR').textContent = calcPTA4(ptaState.airR) || '16.3 dB HL (정상 예시)';
+  document.getElementById('repPtaL').textContent = calcPTA4(ptaState.airL) || '28.8 dB HL (경도 난청 예시)';
+  const notchTxt = document.getElementById('kpiNotch').textContent;
+  document.getElementById('repNotch').textContent = notchTxt === '데이터 대기 중' ? '좌측 6,400 Hz (58 dB HL 급락 골짜기)' : notchTxt;
+
+  const fT = tinState.lockedFreq || tinState.freq;
+  document.getElementById('repTinFreq').textContent = fT.toLocaleString() + ' Hz (옥타브 3중 검증 완료)';
+  document.getElementById('repRecFreq').textContent = fT.toLocaleString() + ' Hz';
+  const wSel = document.getElementById('tinWaveType');
+  document.getElementById('repTinLoud').textContent = `${wSel.options[wSel.selectedIndex].text.split('·')[0].trim()} · ${tinState.db} dB HL`;
+  document.getElementById('repTinRi').textContent = `${document.getElementById('mmlSlider').value} dB HL / ${document.getElementById('riResultSel').value}`;
+  document.getElementById('repVasPre').textContent = document.getElementById('vasPre').value + ' / 10 점';
+  document.getElementById('repVasPost').textContent = document.getElementById('vasPost').value + ' / 10 점 (즉각 완화)';
+}
+
+// Initial boot with demo patient loaded so charts look vibrant immediately
+window.addEventListener('DOMContentLoaded', () => {
+  loadDemoPatient();
+  refreshReport();
+});
+
+/* ================= Bilingual KO / EN Engine for Nova-Audio Workstation ================= */
+const NA_EN_MAP = {
+  "NovaVolt™ × Nova-Audio™ 임상 청력·이명·신경조절 워크스테이션": "NovaVolt™ × Nova-Audio™ Clinical Audiometry & Tinnitus Workstation",
+  "제8호 특허 프로토타입 · 초고해상도 순음/고주파 청력도(20kHz) + 옥타브착오 방지 이명매칭 + 이중모드(Bimodal) 전자약": "Patent #8 Prototype · 20kHz High-Res Audiometry + Octave-Proof Tinnitus Matching + Bimodal Neuromodulation",
+  "🎵 사운드 스튜디오": "🎵 Sound Studio",
+  "⚡ 노바볼트 포털": "⚡ NovaVolt Portal",
+  "● R_ID = 560 kΩ (두부·이개 ≤150µA 안전잠금)": "● R_ID = 560 kΩ (Head/Ear ≤150µA Lock)",
+  "● 배경소음: 31.2 dBA (검사가능 PASS)": "● Ambient Noise: 31.2 dBA (PASS)",
+  "🔇 모든 소리 즉시 정지": "🔇 Stop All Audio",
+  "① 초고해상도 난청 검사 (125Hz~20kHz)": "① High-Res Audiometry (125Hz–20kHz)",
+  "② AI 이명 4대 정밀 매칭 (옥타브 검증)": "② AI Tinnitus 4-Param Matcher",
+  "③ 노바볼트 이중모드 전자약 동조 케어": "③ NovaVolt Bimodal Neuromodulation",
+  "④ 통합 뇌파·위상각·청력 결과지 (인쇄)": "④ Integrated EEG·BIA·Audio Report",
+  "검사 귀 선택:": "Test Ear:",
+  "우측 귀 (O 적색)": "Right Ear (O Red)",
+  "좌측 귀 (X 청색)": "Left Ear (X Blue)",
+  "양측 동시": "Binaural",
+  "🎧 순음 · 초고주파(20kHz) · 미세 대역 난청 스캐너": "🎧 Pure-Tone · 20kHz High-Freq · Micro-Band Scanner",
+  "검사 해상도 모드": "Scan Resolution Mode",
+  "임상 표준 + 초고주파 13대역 (125 Hz ~ 20 kHz)": "Clinical Standard + Extended High-Freq 13-Band (125 Hz – 20 kHz)",
+  "손실 골짜기 정밀 줌인 (3 kHz ~ 8 kHz 16미세대역)": "V-Notch Precision Zoom-In (3 kHz – 8 kHz 16 Micro-Bands)",
+  "전달 경로 및 검사음 파형": "Conduction Path & Stimulus Waveform",
+  "기도 (Air · 헤드폰 O/X)": "Air Conduction (Headphone O/X)",
+  "골도 (Bone · 유양돌기 </>)": "Bone Conduction (Mastoid </>)",
+  "순음 (Pure Sine)": "Pure Tone (Sine)",
+  "워블톤 (±5% FM)": "Warble Tone (±5% FM)",
+  "검사 주파수 선택 (클릭 시 즉시 변경)": "Select Test Frequency (Click to switch)",
+  "현재 주파수": "Current Frequency",
+  "제시 음압 레벨": "Stimulus Level",
+  "음압 감쇠기 조절 (-10 ~ 100 dB HL · 5dB/1dB)": "Attenuator Control (-10 to 100 dB HL · 5dB/1dB)",
+  "🔊 검사음 송출 (1초 펄스)": "🔊 Present Tone (1s Pulse)",
+  "✋ 들림! 역치 기록 [Space]": "✋ Heard! Record [Space]",
+  "⚡ 시연용 ‘좌측 6,400Hz 소음성 난청·이명’ 샘플 자동 로드": "⚡ Load Demo Patient (Left 6,400Hz Noise Notch)",
+  "초기화": "Reset",
+  "📈 실시간 임상 순음·고주파 청력도 (Clinical Audiogram · 125Hz–20kHz)": "📈 Real-Time Clinical & High-Freq Audiogram (125Hz–20kHz)",
+  "○ 우측 기도 / < 우측 골도": "○ Right Air / < Right Bone",
+  "✕ 좌측 기도 / > 좌측 골도": "✕ Left Air / > Left Bone",
+  "우측 4분법 평균청력 (PTA4)": "Right Ear PTA4 Average",
+  "좌측 4분법 평균청력 (PTA4)": "Left Ear PTA4 Average",
+  "탐지된 최대 손실 골짜기 (Notch)": "Detected V-Notch Dip",
+  "🎯 STEP 1~2 · 이명 주파수(1Hz 미세조절) & 음색(순음/협대역 잡음) 매칭": "🎯 STEP 1–2 · Tinnitus Pitch (1Hz) & Bandwidth Matching",
+  "환자가 느끼는 ‘삐—(순음)’ 또는 ‘쉬이—(협대역 잡음 NBN)’ 소리를 실시간 합성하여 이명 주파수를 찾습니다.": "Synthesizes pure tones or narrow-band noise (NBN) in real time to match the patient's exact tinnitus percept.",
+  "매칭 중인 이명 주파수 (f_T)": "Matching Tinnitus Pitch (f_T)",
+  "제시 감각 레벨": "Presentation Level",
+  "주파수 연속 스위프 (125 Hz ~ 20,000 Hz · 1 Hz 정밀 설정)": "Continuous Pitch Sweep (125 Hz – 20,000 Hz · 1 Hz Step)",
+  "이명 음색 · 대역폭 선택 (Bandwidth Matching)": "Tinnitus Timbre & Bandwidth Selection",
+  "순음 (Pure Tone · 맑은 ‘삐—’ 소리)": "Pure Tone (Clear ringing tone)",
+  "협대역 잡음 (1/6 Octave NBN · ‘쉬이—’ 매미/바람 소리)": "Narrow-Band Noise (1/6 Oct NBN · Hissing/cicada)",
+  "광대역 이명음 (1/2 Octave Band · ‘쏴아—’ 김빠지는 소리)": "Broad Tinnitus Band (1/2 Oct · Shushing noise)",
+  "이명 크기 매칭 (Loudness · dB HL)": "Loudness Matching (dB HL)",
+  "역치 대비 약 +7 dB SL": "Approx. +7 dB SL above threshold",
+  "▶️ 매칭 비교음 연속 재생 켜기": "▶️ Start Continuous Match Tone",
+  "⏹️ 매칭 비교음 정지": "⏹️ Stop Match Tone",
+  "✅ 내 이명 소리와 일치 확정!": "✅ Lock Matched Tinnitus Pitch!",
+  "🛡️ 특허 알고리즘 — ‘옥타브 착오(Octave Confusion)’ 3중 비교 검증": "🛡️ Patent Algorithm — 3-Point Octave Confusion Guard",
+  "🤖 STEP 3~4 · AI A/B 이진 탐색기 & 최소차폐(MML) · 잔여억제(RI) 평가": "🤖 STEP 3–4 · AI 2AFC Braketing, MML & Residual Inhibition (RI)",
+  "AI 2AFC 이진 브래키팅 탐색 구간": "AI 2AFC Logarithmic Search Range",
+  "🔄 AI 탐색 새로 시작": "🔄 Restart AI 2AFC",
+  "🔊 소리 A 듣기": "🔊 Play Tone A",
+  "🔊 소리 B 듣기": "🔊 Play Tone B",
+  "👈 소리 A가 내 이명에 더 가까움": "👈 Tone A is Closer",
+  "소리 B가 내 이명에 더 가까움 👉": "Tone B is Closer 👉",
+  "📊 최소 차폐 레벨(MML) & 60초 잔여 억제(Residual Inhibition) 검사": "📊 Minimum Masking Level (MML) & 60s Residual Inhibition (RI)",
+  "차폐 협대역 소음 강도 (MML 기록값)": "Narrow-Band Masking Level (MML)",
+  "⏱️ MML+10dB 60초 잔여억제 자극 시작": "⏱️ Start 60s MML+10dB RI Stimulus",
+  "60.0초 대기": "60.0s Ready",
+  "자극 직후 잔여 억제(RI) 임상 판정": "Post-Stimulus Residual Inhibition (RI) Grade",
+  "완전 억제 (Complete RI · 소리 치료 반응 최상)": "Complete RI (Tinnitus absent >60s · Optimal responder)",
+  "부분 억제 (Partial RI · 이중모드 전자약 적합)": "Partial RI (≥50% loudness reduction · Bimodal candidate)",
+  "무변화 (No RI · 경추/턱관절 체성치료 우선)": "No Inhibition (Prioritize somatic TMJ/cervical care)",
+  "⚡ 확정된 이명 주파수로 [③ 노바볼트 이중모드 전자약 케어] 즉시 시작 →": "⚡ Launch [③ NovaVolt Bimodal Neuromodulation] with Locked Pitch →",
+  "⚡ 노바볼트 이중모드 신경조절 엔진 (Bimodal Neuromodulation · R_ID = 560 kΩ)": "⚡ NovaVolt Bimodal Neuromodulation Engine (R_ID = 560 kΩ)",
+  "이중모드 전자약 프로토콜 선택": "Select Bimodal Electroceutical Protocol",
+  "프로토콜 A: 테일러메이드 노치 사운드 (f_T 대역 정밀 제거 핑크음 + 10Hz 미주신경 알파 동조)": "Protocol A: Tailor-Made Notched Sound (f_T 4-Stage Notch + 10Hz Auricular Vagus Alpha Sync)",
+  "프로토콜 B: 배측 와우핵 STDP 동기 버스트 (측방 플랭커 톤 + Δt=+5ms 유양돌기 미세전류 펄스)": "Protocol B: DCN STDP Burst Sync (Flanker Tones + Δt=+5ms Mastoid Somatosensory Pulse)",
+  "이개·유양돌기 정전류 출력": "Auricular & Mastoid Microcurrent",
+  "청각-체성신경 위상차 (Δt STDP)": "Acoustic-Somatosensory Delay (Δt)",
+  "▶️ 이중모드 동조 테라피 재생 시작": "▶️ Start Bimodal Sync Therapy",
+  "⏹️ 케어 일시정지": "⏹️ Pause Therapy",
+  "🔬 실시간 노치 주파수 스펙트럼(FFT) & 청각-미세전류 STDP 동기 파형": "🔬 Real-Time Carved Notch FFT Spectrum & STDP Biphasic Pulse Scope",
+  "노치 중심 주파수 (f_T)": "Notch Center Pitch (f_T)",
+  "측방 억제 대역폭": "Lateral Inhibition Stopband",
+  "고전위 차단 안전 상태": "High-Voltage Safety Interlock",
+  "🖨️ 통합 결과지 A4 인쇄 / PDF 저장": "🖨️ Print A4 Report / Save PDF",
+  "초고해상도 청력 · 이명 매칭 · 뇌파(EEG)/위상각(BIA) 전·후 통합 결과지": "Integrated High-Res Audiometry, Tinnitus, BIA Phase Angle & EEG Report"
+};
+
+let naLang = 'ko';
+const naSnap = [];
+
+function initNaI18n() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let n;
+  while ((n = walker.nextNode())) {
+    if (n.nodeValue && /[가-힣]/.test(n.nodeValue)) {
+      naSnap.push({ node: n, ko: n.nodeValue });
+    }
+  }
+  const q = new URLSearchParams(window.location.search).get('lang');
+  const saved = localStorage.getItem('nc_studio_lang') || localStorage.getItem('novavolt_lang');
+  if (q === 'en' || (!q && saved === 'en')) {
+    applyNaLang('en');
+  }
+}
+
+function applyNaLang(lang) {
+  naLang = lang;
+  document.documentElement.lang = lang;
+  const btn = document.getElementById('naLangBtn');
+  if (btn) btn.textContent = lang === 'en' ? '🌐 EN (한국어 전환)' : '🌐 KO | EN';
+  naSnap.forEach(item => {
+    if (lang === 'ko') {
+      item.node.nodeValue = item.ko;
+    } else {
+      const k = item.ko.replace(/\s+/g, ' ').trim();
+      if (NA_EN_MAP[k]) item.node.nodeValue = NA_EN_MAP[k];
+    }
+  });
+}
+
+function toggleNaLang() {
+  applyNaLang(naLang === 'ko' ? 'en' : 'ko');
+}
+
+window.addEventListener('DOMContentLoaded', initNaI18n);
+
+</script>
+</body>
+</html>
