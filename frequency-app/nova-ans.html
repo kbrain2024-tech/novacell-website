@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaVolt™ × Nova-ANS Pro™ 자율신경·스트레스·발살바 정밀 진단 & 호기-동기 미주신경 전자약 워크스테이션 v1.0</title>
+<style>
+  :root {
+    --bg-deep: #050e1d;
+    --bg-card: #0c1c33;
+    --bg-panel: #122847;
+    --border: #23436b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --gold: #fbbf24;
+    --coral: #f87171;
+    --violet: #a78bfa;
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Malgun Gothic', 'Pretendard', -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #0f2b4d 0%, var(--bg-deep) 68%);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+  .top-bar {
+    background: rgba(4, 12, 24, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-box {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #34d399, #0284c7);
+    color: #041326; font-weight: 900; font-size: 1.15rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-title { font-size: 1.05rem; font-weight: 900; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 0.76rem; color: var(--emerald); font-weight: 700; display: block; }
+  .hw-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    padding: 5px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: #0e233e; border: 1px solid #2b4c78; color: #e2e8f0;
+  }
+  .pill.ok { border-color: var(--emerald); color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+  .pill.code { border-color: var(--gold); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+  .lang-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--cyan);
+    background: #0a2540; color: #7dd3fc; font-weight: 900; cursor: pointer; font-size: 0.78rem;
+  }
+
+  .ctrl-strip {
+    max-width: 1440px; margin: 14px auto 0; padding: 0 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-tab {
+    padding: 10px 16px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--bg-card); color: #cbd5e1; font-weight: 800; font-size: 0.87rem;
+    cursor: pointer; transition: 0.18s;
+  }
+  .nav-tab:hover { border-color: var(--cyan); color: #fff; }
+  .nav-tab.active {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    border-color: #6ee7b7; color: #fff; box-shadow: 0 4px 16px rgba(52, 211, 153, 0.25);
+  }
+  .preset-bar {
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    background: var(--bg-card); padding: 6px 10px; border-radius: 11px; border: 1px solid var(--border);
+  }
+  .preset-bar span { font-size: 0.76rem; color: var(--gold); font-weight: 800; margin-right: 4px; }
+  .p-btn {
+    padding: 6px 10px; border-radius: 7px; border: 1px solid #2b4c78;
+    background: #09182c; color: #cbd5e1; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+  .p-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); color: #fff; }
+
+  .container { max-width: 1440px; margin: 14px auto 48px; padding: 0 18px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .grid-main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 1100px) {
+    .grid-main, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.34);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 1.08rem; color: #fff; }
+  .sub-desc { margin: 0 0 14px; font-size: 0.82rem; color: var(--text-sub); line-height: 1.45; }
+
+  canvas {
+    width: 100%; background: #050d1a; border: 1px solid #1e3a5f;
+    border-radius: 12px; display: block;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .kpi-box {
+    background: #081528; border: 1px solid #1f3b61; border-radius: 11px; padding: 11px 13px;
+  }
+  .kpi-lbl { font-size: 0.74rem; color: #94a3b8; font-weight: 700; }
+  .kpi-val { font-size: 1.25rem; font-weight: 900; margin-top: 3px; color: var(--cyan); }
+  .kpi-note { font-size: 0.72rem; color: #a7f3d0; margin-top: 2px; }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn {
+    padding: 10px 16px; border-radius: 10px; border: none; font-weight: 800;
+    font-size: 0.84rem; cursor: pointer; font-family: inherit; transition: 0.16s;
+  }
+  .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #041f18; }
+  .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #04182b; }
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1303; }
+  .btn-outline { background: #0b1e36; border: 1px solid #38bdf8; color: #bae6fd; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+  .gauge-bar {
+    height: 22px; background: #071222; border-radius: 999px; border: 1px solid #284b77;
+    overflow: hidden; position: relative; margin: 10px 0;
+  }
+  .gauge-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981, #fbbf24);
+    transition: width 0.08s linear;
+  }
+  .gauge-target {
+    position: absolute; left: 50%; width: 14%; top: 0; bottom: 0;
+    border-left: 2px dashed #fde68a; border-right: 2px dashed #fde68a;
+    background: rgba(251, 191, 36, 0.14);
+  }
+
+  table.rep-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+  table.rep-tbl th { background: #09192f; color: #fde68a; padding: 8px 10px; border: 1px solid #24436b; text-align: left; }
+  table.rep-tbl td { padding: 8px 10px; border: 1px solid #1e385b; color: #e2e8f0; }
+
+  .slider-row { margin: 12px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 5px; }
+  input[type=range] { width: 100%; accent-color: #34d399; }
+
+  @media print {
+    body { background: #fff; color: #0f172a; }
+    .top-bar, .ctrl-strip, .no-print { display: none !important; }
+    .card { background: #fff; border: 1.5px solid #cbd5e1; box-shadow: none; color: #0f172a; }
+    .card h2, table.rep-tbl td { color: #0f172a; }
+    table.rep-tbl th { background: #f1f5f9; color: #0f172a; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand-wrap">
+    <div class="logo-box">N</div>
+    <div>
+      <span class="brand-title" data-i18n="hdrTitle">NovaVolt™ × Nova-ANS Pro™ 통합 자율신경·스트레스 임상 워크스테이션</span>
+      <span class="brand-sub" data-i18n="hdrSub">제9호 발명특허 아키텍처 · 뇌파(EEG) + 심전도(ECG) + 무커프 연속혈압(PTT) + 40mmHg 발살바 + 교감발한(AC-SSR) + 호기동기 미주신경(RAVNS)</span>
+    </div>
+  </div>
+  <div class="hw-pills">
+    <span class="pill ok" data-i18n="pillRid">● R_ID = 430 kΩ (심장·두부 ≤150µA 잠금)</span>
+    <span class="pill ok" data-i18n="pillSync">● MAX86178 FIFO 동기 (&lt;5µs)</span>
+    <span class="pill code" data-i18n="pillCodes">심평원 행위코드: FY894 · FY892 · FY891 · FZ681</span>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">ENG / 한글</button>
+  </div>
+</header>
+
+<div class="ctrl-strip">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('t1', this)" data-i18n="tab1">① 5채널 생체신호 &amp; 혈관노화(APG)</button>
+    <button class="nav-tab" onclick="switchTab('t2', this)" data-i18n="tab2">② 대학병원 4대 유발검사 (발살바·심호흡·기립·발한)</button>
+    <button class="nav-tab" onclick="switchTab('t3', this)" data-i18n="tab3">③ 2차원 감별 매트릭스 &amp; 호기-동기 전자약(RAVNS)</button>
+    <button class="nav-tab" onclick="switchTab('t4', this)" data-i18n="tab4">④ 전·후 비교 통합 결과지 (A4 인쇄)</button>
+  </div>
+  <div class="preset-bar">
+    <span data-i18n="presetLbl">임상 시나리오:</span>
+    <button class="p-btn active" onclick="loadPreset('normal', this)" data-i18n="pNorm">정상 건강군</button>
+    <button class="p-btn" onclick="loadPreset('burnout', this)" data-i18n="pBurn">직무 스트레스·번아웃(제2사분면)</button>
+    <button class="p-btn" onclick="loadPreset('neuropathy', this)" data-i18n="pNeuro">초기 소섬유 자율신경저하(제3사분면)</button>
+    <button class="p-btn" onclick="loadPreset('pots', this)" data-i18n="pPots">기립성 빈맥·압수용체부전(제4사분면)</button>
+  </div>
+</div>
+
+<main class="container">
+  <!-- TAB 1: Real-Time 5-Ch Biosignal & APG -->
+  <section id="t1" class="tab-pane active">
+    <div class="grid-main">
+      <div class="card">
+        <h2 data-i18n="t1LeftTitle">실시간 5채널 하드웨어 동기 오실로스코프 (ECG · 3파장 PPG · 무커프 PTT · 4ch EEG · AC-SSR)</h2>
+        <p class="sub-desc" data-i18n="t1LeftDesc">단일 광센서(PPG)만 쓰는 기존 보급형 장비와 달리, 양손 건식 심전도(Lead-I ECG) R-피크와 3파장 맥파 도달 시간차(PTT) 및 전두엽 뇌파·땀샘 교류전도도를 동시 계측합니다.</p>
+        <canvas id="scopeCanvas" width="820" height="390"></canvas>
+        <div class="btn-row">
+          <button class="btn btn-cyan" onclick="toggleFreeze()" id="freezeBtn" data-i18n="btnFreeze">파형 일시정지 / 정밀 계측</button>
+          <button class="btn btn-emerald" onclick="switchTabByIndex(1)" data-i18n="btnGoReflex">다음 단계: 4대 유발 반사 검사 →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="t1RightTitle">정적 HRV (FY894) · 가속도맥파 혈관노화도(APG) · 전전두엽 뇌파 지표</h2>
+        <p class="sub-desc" data-i18n="t1RightDesc">부정맥·기외수축 아티팩트가 자동 제거된 순수 심전도 R-R 간격 기반 자율신경 지표와 2차 미분 가속도맥파(a~e 파고비) 혈관 탄성도입니다.</p>
+        <canvas id="apgCanvas" width="540" height="190"></canvas>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kSdnn">심박변이도 SDNN / RMSSD</div>
+            <div class="kpi-val" id="vSdnn">48.2 / 41.5 ms</div>
+            <div class="kpi-note" id="nSdnn">자율신경 전체 적응력 양호</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kLfhf">호흡보정 LF / HF 균형비</div>
+            <div class="kpi-val" id="vLfhf">1.35</div>
+            <div class="kpi-note" id="nLfhf">교감·부교감 균형 안정 (정상 0.8~2.2)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kApg">가속도맥파(APG) 혈관탄성 등급</div>
+            <div class="kpi-val" id="vApg">2단계 (양호)</div>
+            <div class="kpi-note" id="nApg">b/a = -0.68 · d/a = -0.24</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kEeg">슬립-헤일로™ 전두엽 뇌파(High-β/α)</div>
+            <div class="kpi-val" id="vEeg">0.42 (안정)</div>
+            <div class="kpi-note" id="nEeg">좌·우 알파 대칭성 정상 (FAA +0.06)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: University-Hospital 4 Reflex Provocation Tests -->
+  <section id="t2" class="tab-pane">
+    <div class="grid-main">
+      <div class="card">
+        <h2 data-i18n="t2LeftTitle">디지털 발살바(40mmHg · FY892) &amp; 무커프 연속 PTT 혈압·심박 동시 궤적</h2>
+        <p class="sub-desc" data-i18n="t2LeftDesc">Ø0.9mm 미세 누설 오리피스 마우스피스로 볼(뺨) 착오를 원천 차단하고, Phase I~IV 동안의 심박수 비율(VR)과 무커프 맥파전달시간 혈압 회복(Phase II_late &amp; IV)을 실시간 추적합니다.</p>
+
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:800;">
+          <span data-i18n="valPressLbl">현재 호기 압력 (목표: 40 mmHg × 15초):</span>
+          <span id="valPressTxt" style="color:var(--gold);">0.0 mmHg (대기 중)</span>
+        </div>
+        <div class="gauge-bar">
+          <div class="gauge-target" title="35~45 mmHg Target Zone"></div>
+          <div class="gauge-fill" id="valGauge"></div>
+        </div>
+
+        <canvas id="valsalvaCanvas" width="820" height="300"></canvas>
+
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="startAutoValsalva()" data-i18n="btnAutoVal">▶ 15초 표준 발살바(40mmHg) 자동 시뮬레이션</button>
+          <button class="btn btn-outline" onmousedown="manualBlow(true)" onmouseup="manualBlow(false)" onmouseleave="manualBlow(false)" ontouchstart="manualBlow(true)" ontouchend="manualBlow(false)" data-i18n="btnHoldBlow">마우스 누르고 있는 동안 직접 불기 체험</button>
+          <button class="btn btn-cyan" onclick="startDeepBreathing()" data-i18n="btnHrdb">0.1Hz 심호흡(6회/분) 사운드 가이드</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="t2RightTitle">한국형 간이 K-CASS 3대 자율신경 반사 채점표 (총 0~10점)</h2>
+        <p class="sub-desc" data-i18n="t2RightDesc">서울아산병원·메이요클리닉 표준 CASS 체계를 의원급 무커프·무약물 센서로 구현한 3대 영역 정량 판독입니다 (0~1점 정상 / 2~3점 경도 / 4~6점 중등도 / 7~10점 중증).</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kHrdb">① 심호흡 심박차 E-I ΔHR (미주신경)</div>
+            <div class="kpi-val" id="vHrdb">19.4 bpm</div>
+            <div class="kpi-note" id="nHrdb">정상 기준 ≥ 15 bpm (Cardiovagal 0점)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kVr">② 발살바 비 (Valsalva Ratio · FY892)</div>
+            <div class="kpi-val" id="vVr">1.68</div>
+            <div class="kpi-note" id="nVr">BRS 16.2 ms/mmHg · 정상 ≥ 1.45</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kStand">③ IMU 기립 30:15 비 &amp; 혈압변화 (FY891)</div>
+            <div class="kpi-val" id="vStand">1.24 / -6 mmHg</div>
+            <div class="kpi-note" id="nStand">기립성 저혈압·POTS 소견 없음</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl" data-i18n="kSsr">④ 손·발 교류 발한 전도도 AC-SSR (FZ681)</div>
+            <div class="kpi-val" id="vSsr">74 / 81 µS</div>
+            <div class="kpi-note" id="nSsr">잠복기 1.34s · 말초 소섬유 발한 정상</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding:13px;border-radius:12px;background:#081a2e;border:1px solid #2dd4bf;">
+          <div style="font-size:0.78rem;color:#fde68a;font-weight:800;" data-i18n="cassSumLbl">종합 K-CASS 자율신경 손상 점수:</div>
+          <div id="cassTotalTxt" style="font-size:1.22rem;font-weight:900;color:#34d399;margin-top:4px;">0 / 10점 — 말초 자율신경 반사 신경망 정상</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-emerald" style="width:100%;" onclick="switchTabByIndex(2)" data-i18n="btnGoMatrix">다음 단계: 2차원 감별 &amp; 호기-동기 미주신경 전자약 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 2D Differential Matrix & Exhalation-Gated RAVNS Closed-Loop -->
+  <section id="t3" class="tab-pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="t3LeftTitle">세계 최초 ‘중추 심리 스트레스 × 말초 자율신경 손상(K-CASS)’ 2차원 감별 매트릭스</h2>
+        <p class="sub-desc" data-i18n="t3LeftDesc">제조사마다 제각각인 단일 ‘스트레스 점수’의 한계를 극복하여, 심리적 과각성(번아웃)과 실제 말초 자율신경계 손상(당뇨·기립성·소섬유 신경병증)을 직교 4분면으로 명확히 분리합니다.</p>
+        <canvas id="matrixCanvas" width="620" height="360"></canvas>
+        <div id="quadExplain" style="margin-top:12px;padding:12px 14px;border-radius:10px;background:#091c34;border-left:4px solid var(--cyan);font-size:0.84rem;line-height:1.5;"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="t3RightTitle">호기-동기화 이개·경부 미주신경 전자약 (Exhalation-Gated RAVNS) 폐루프 처치</h2>
+        <p class="sub-desc" data-i18n="t3RightDesc">흉곽 호흡 임피던스(BioZ)가 환자의 ‘날숨(호기)’ 구간을 실시간 포착하여, 뇌간 고립로핵(NTS) 수용성이 극대화되는 호기 위상에만 25Hz 미세전류와 528Hz 공명음을 동시 출력합니다.</p>
+
+        <canvas id="ravnsCanvas" width="620" height="210"></canvas>
+
+        <div class="slider-row">
+          <label>
+            <span data-i18n="stimAmpLbl">무설면 이어클립·경부 하네스 미세전류 세기 (인지 역치 이하 안전 영역):</span>
+            <span id="stimAmpVal" style="color:var(--emerald);">100 µA (25 Hz · 250 µs)</span>
+          </label>
+          <input type="range" id="stimSlider" min="40" max="150" value="100" oninput="updateStimAmp(this.value)">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-emerald" id="ravnsBtn" onclick="toggleRavnsAudio()" data-i18n="btnStartRavns">▶ 호기-동기화 미주신경 사운드·전류 동조 시작 (실제 사운드 출력)</button>
+          <button class="btn btn-gold" onclick="applyPostRecovery()" data-i18n="btnSimPost">✨ 10분 RAVNS 케어 완료 (사후 회복 데이터 즉시 검증)</button>
+          <button class="btn btn-cyan" onclick="switchTabByIndex(3)" data-i18n="btnGoReport">통합 결과지 열기 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Printable A4 Clinical Report -->
+  <section id="t4" class="tab-pane">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:2px solid #24436b;padding-bottom:12px;margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:1.25rem;" data-i18n="repTitle">Nova-ANS Pro™ 자율신경 반사(K-CASS) &amp; 뇌파 스트레스 전·후 통합 결과 보고서</h2>
+          <div style="font-size:0.8rem;color:#94a3b8;" data-i18n="repSub">노바셀(NovaCell · 공인 여성기업 제 0111-2026-51541 호) | 연계 코드 참고: FY894 · FY892 · FY891 · FZ681</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px;">
+          <button class="btn btn-gold" onclick="applyPostRecovery()" data-i18n="btnApplyCare2">케어 후 회복 수치 반영</button>
+          <button class="btn btn-emerald" onclick="window.print()" data-i18n="btnPrint">🖨️ A4 컬러 결과지 인쇄 / PDF 저장</button>
+        </div>
+      </div>
+
+      <table class="rep-tbl">
+        <thead>
+          <tr>
+            <th data-i18n="thDomain">평가 영역 (행위코드 참고)</th>
+            <th data-i18n="thMetric">세부 정량 바이오마커</th>
+            <th data-i18n="thPre">사전 계측치 (Pre-Care)</th>
+            <th data-i18n="thPost">RAVNS 10분 케어 후 (Post-Care)</th>
+            <th data-i18n="thRef">임상 정상 참고치</th>
+          </tr>
+        </thead>
+        <tbody id="reportRows"></tbody>
+      </table>
+
+      <div id="repSummaryBox" style="margin-top:16px;padding:14px 16px;border-radius:12px;background:#091d34;border:1.5px solid #34d399;font-size:0.86rem;line-height:1.6;"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PRESETS = {
+  normal: {
+    nameKo: "제1사분면: 정상 자율신경 & 안정 스트레스군",
+    nameEn: "Quadrant I: Healthy Autonomic Reflex & Low Central Stress",
+    hr: 68, sdnn: 48.2, rmssd: 41.5, lfhf: 1.35, apgGrade: "2단계 (양호)", apgEn: "Grade 2 (Good)", ba: -0.68, da: -0.24,
+    eegRatio: 0.42, faa: "+0.06", hrdb: 19.4, vr: 1.68, brs: 16.2, standRatio: 1.24, standBp: -6, ssrHand: 74, ssrFoot: 81, ssrLat: 1.34,
+    stressX: 26, cassScore: 0,
+    adviceKo: "말초 자율신경 반사(미주·혈관·발한 K-CASS 0점)와 중추 전두엽 뇌파 모두 건강한 균형 상태입니다. 주 2~3회 가정용 사운드 스튜디오(0.1Hz 공명 호흡)로 현재 컨디션을 유지하세요.",
+    adviceEn: "Both peripheral autonomic reflexes (K-CASS 0/10) and central prefrontal EEG are well balanced. Maintain resilience with 10-min 0.1Hz resonance breathing 2–3 times weekly."
+  },
+  burnout: {
+    nameKo: "제2사분면: 순수 심인성 과각성·번아웃군 (말초 신경망 정상!)",
+    nameEn: "Quadrant II: High Central Stress / Burnout (Intact Peripheral Nerves!)",
+    hr: 86, sdnn: 24.6, rmssd: 17.8, lfhf: 3.85, apgGrade: "4단계 (경도 수축)", apgEn: "Grade 4 (Vasoconstricted)", ba: -0.45, da: -0.41,
+    eegRatio: 1.18, faa: "-0.19", hrdb: 16.8, vr: 1.54, brs: 13.5, standRatio: 1.18, standBp: -8, ssrHand: 78, ssrFoot: 76, ssrLat: 1.28,
+    stressX: 82, cassScore: 1,
+    adviceKo: "[핵심 감별] 정적 HRV(SDNN 24.6ms, LF/HF 3.85)와 전두엽 고베타파는 심하게 항진되어 있으나, 심호흡·발살바·발한 반사(K-CASS 1점)는 정상입니다! 즉 기질적 자율신경 손상이 아닌 ‘급·만성 심리 스트레스/수면부족’ 상태이므로, 즉시 10분 호기-동기 미주신경 전자약(RAVNS)과 슬립-헤일로 수면 동조가 최우선 권고됩니다.",
+    adviceEn: "[Key Finding] Resting HRV and prefrontal high-beta show severe sympathetic tension, YET deep-breathing, Valsalva, and sudomotor reflexes (K-CASS 1/10) remain intact! Indicates psychogenic burnout rather than organic neuropathy — ideal responder to 10-min Exhalation-Gated RAVNS & Sleep-Halo care."
+  },
+  neuropathy: {
+    nameKo: "제3사분면: 잠재성 말초 소섬유·미주신경 기능저하군 (K-CASS 5점)",
+    nameEn: "Quadrant III: Subclinical Small-Fiber & Cardiovagal Deficit (K-CASS 5/10)",
+    hr: 76, sdnn: 21.4, rmssd: 14.2, lfhf: 1.60, apgGrade: "5단계 (탄성 저하)", apgEn: "Grade 5 (Stiffened)", ba: -0.34, da: -0.52,
+    eegRatio: 0.54, faa: "+0.02", hrdb: 8.2, vr: 1.26, brs: 6.8, standRatio: 1.06, standBp: -14, ssrHand: 46, ssrFoot: 34, ssrLat: 2.38,
+    stressX: 38, cassScore: 5,
+    adviceKo: "[핵심 감별] 주관적 정신 스트레스는 낮고 정적 LF/HF(1.60)도 정상처럼 보이지만, 심호흡 변이(8.2 bpm↓), 발살바 비(1.26↓), 특히 발바닥 교감발한 전도도(34 µS↓)가 뚜렷이 저하되어 있습니다! 기존 단순 맥파기로는 놓치기 쉬운 당뇨·대사성·항암 소섬유 자율신경 저하 소견으로, 원장님 정밀 진료 및 족저 발패드 + 미주신경 순환 관리가 필요합니다.",
+    adviceEn: "[Key Finding] Despite low subjective stress and seemingly normal resting LF/HF (1.60), deep-breathing ΔHR (8.2 bpm↓), Valsalva ratio (1.26↓), and plantar sudomotor conductance (34 µS↓) are reduced — unmasking early peripheral small-fiber/vagal dysfunction missed by conventional resting PPG devices."
+  },
+  pots: {
+    nameKo: "제4사분면: 기립성 빈맥(POTS)·압수용체 반사 부전 & 과각성 복합군",
+    nameEn: "Quadrant IV: Orthostatic Intolerance / Adrenergic Reflex Deficit + Hyperarousal",
+    hr: 92, sdnn: 18.9, rmssd: 12.6, lfhf: 4.20, apgGrade: "5단계 (말초 수축)", apgEn: "Grade 5 (Constricted)", ba: -0.39, da: -0.49,
+    eegRatio: 1.05, faa: "-0.14", hrdb: 11.4, vr: 1.31, brs: 5.9, standRatio: 1.04, standBp: -24, ssrHand: 52, ssrFoot: 48, ssrLat: 1.95,
+    stressX: 78, cassScore: 6,
+    adviceKo: "[핵심 감별] 발살바 Phase II 후기 혈압 회복 지연 및 기립 시 수축기 혈압 강하(-24 mmHg)·맥박 급증이 동반된 복합 자율신경 조절장애(K-CASS 6점)입니다. 기립성 어지럼증·만성피로 관리와 함께 주 2회 원내 RAVNS 미주신경 안정 케어 및 수분·하지 순환 프로토콜을 병행하세요.",
+    adviceEn: "[Key Finding] Delayed Valsalva Phase II_late BP recovery and orthostatic BP drop (-24 mmHg) with hyperarousal (K-CASS 6/10). Combine clinical orthostatic management with twice-weekly low-intensity Exhalation-Gated RAVNS and lower-limb circulation care."
+  }
+};
+
+let lang = "ko";
+let curKey = "normal";
+let cur = JSON.parse(JSON.stringify(PRESETS.normal));
+let postApplied = false;
+let frozen = false;
+let tick = 0;
+
+// Valsalva live state
+let valActive = false;
+let valManual = false;
+let valElapsed = 0;
+let valPressure = 0;
+let valHistory = [];
+
+// Audio engine for 0.1Hz breathing & Exhalation-Gated RAVNS
+let audioCtx = null;
+let ravnsPlaying = false;
+let ravnsNodes = [];
+
+const I18N_UI = {
+  en: {
+    hdrTitle: "NovaVolt™ × Nova-ANS Pro™ Integrated Autonomic & Stress Clinical Workstation",
+    hdrSub: "Patent #9 Architecture · 4ch EEG + Lead-I ECG + Cuffless PTT-BP + 40mmHg Valsalva + AC-SSR + Exhalation-Gated RAVNS",
+    pillRid: "● R_ID = 430 kΩ (Cardiac/Head ≤150µA Lock)",
+    pillSync: "● MAX86178 FIFO Sync (<5µs)",
+    pillCodes: "HIRA Codes: FY894 · FY892 · FY891 · FZ681",
+    tab1: "① 5-Ch Biosignals & Vascular Aging (APG)",
+    tab2: "② 4 Autonomic Reflex Tests (Valsalva · HRDB · Tilt · SSR)",
+    tab3: "③ 2D Differential Matrix & Exhalation-Gated RAVNS",
+    tab4: "④ Pre/Post Clinical Report (A4 Print)",
+    presetLbl: "Clinical Case:",
+    pNorm: "Healthy Control",
+    pBurn: "Burnout / High Stress (Q2)",
+    pNeuro: "Early Small-Fiber Deficit (Q3)",
+    pPots: "Orthostatic / Baroreflex Deficit (Q4)",
+    t1LeftTitle: "Real-Time 5-Channel Hardware-Synced Oscilloscope (ECG · 3λ PPG · Cuffless PTT · 4ch EEG · AC-SSR)",
+    t1LeftDesc: "Simultaneously acquires two-hand dry Lead-I ECG R-peaks, 3-wavelength optical pulse transit time (PTT), prefrontal EEG, and non-corrosive AC sudomotor conductance.",
+    btnFreeze: "Freeze / Measure Waveforms",
+    btnGoReflex: "Next: 4 Autonomic Reflex Provocation Tests →",
+    t1RightTitle: "Resting HRV (FY894) · APG Vascular Elasticity · Prefrontal EEG",
+    t1RightDesc: "Ectopic-free ECG R-R HRV indices paired with 2nd-derivative photoplethysmography (a–e wave ratios) and Sleep-Halo™ cortical arousal.",
+    kSdnn: "HRV SDNN / RMSSD",
+    kLfhf: "Respiration-Corrected LF / HF",
+    kApg: "APG Vascular Aging Grade",
+    kEeg: "Sleep-Halo™ Prefrontal High-β / α",
+    t2LeftTitle: "Digital Valsalva (40mmHg · FY892) & Cuffless Beat-to-Beat PTT-BP Trajectory",
+    t2LeftDesc: "Ø0.9mm controlled-leak mouthpiece prevents buccal pressure artifacts while tracking Phase I–IV Valsalva Ratio (VR) and Phase II_late / IV baroreflex BP recovery.",
+    valPressLbl: "Expiratory Pressure (Target: 40 mmHg × 15s):",
+    btnAutoVal: "▶ Run Standard 15s Valsalva (40mmHg) Simulation",
+    btnHoldBlow: "Hold Mouse Button to Simulate Blowing",
+    btnHrdb: "0.1Hz Deep Breathing (6/min) Audio Pacer",
+    t2RightTitle: "Korean K-CASS 3-Domain Autonomic Reflex Scorecard (0–10 pts)",
+    t2RightDesc: "University-hospital CASS framework implemented via cuffless PTT and drug-free AC sudomotor sensing (0–1 Normal / 2–3 Mild / 4–6 Moderate / 7–10 Severe).",
+    kHrdb: "① Deep-Breathing E-I ΔHR (Cardiovagal)",
+    kVr: "② Valsalva Ratio (VR · FY892)",
+    kStand: "③ IMU Standing 30:15 & ΔBP (FY891)",
+    kSsr: "④ Hand/Foot AC-SSR Conductance (FZ681)",
+    cassSumLbl: "Composite K-CASS Autonomic Deficit Score:",
+    btnGoMatrix: "Next: 2D Differential Matrix & Exhalation-Gated RAVNS →",
+    t3LeftTitle: "2D Differential Diagnostic Matrix: Central Stress × Peripheral Reflex (K-CASS)",
+    t3LeftDesc: "Separates psychogenic hyperarousal/burnout from organic peripheral autonomic neuropathy across four actionable clinical quadrants.",
+    t3RightTitle: "Exhalation-Gated Auricular/Cervical Vagus Neuromodulation (RAVNS)",
+    t3RightDesc: "Thoracic BioZ tracks exhalation in real time, gating gentle 25Hz microcurrent bursts and 528Hz harmonic sound strictly during exhalation when NTS vagal receptivity peaks.",
+    stimAmpLbl: "Tongue-Free Ear-Clip & Harness Microcurrent (Sub-Sensory Safe Zone):",
+    btnStartRavns: "▶ Start Exhalation-Gated RAVNS Audio & Pulse Sync",
+    btnSimPost: "✨ Apply 10-Min RAVNS Post-Care Recovery",
+    btnGoReport: "Open Printable Clinical Report →",
+    repTitle: "Nova-ANS Pro™ Autonomic Reflex (K-CASS) & Pre/Post Neuromodulation Report",
+    repSub: "NovaCell (Certified Women-Owned Enterprise No. 0111-2026-51541) | Ref Codes: FY894 · FY892 · FY891 · FZ681",
+    btnApplyCare2: "Simulate Post-Care Recovery",
+    btnPrint: "🖨️ Print A4 Report / Save PDF",
+    thDomain: "Domain (Ref Code)",
+    thMetric: "Quantitative Biomarker",
+    thPre: "Pre-Care Baseline",
+    thPost: "Post-10m RAVNS Care",
+    thRef: "Normal Reference"
+  }
+};
+const KO_BACKUP = {};
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  drawStaticCanvases();
+}
+function switchTabByIndex(idx) {
+  const tabs = document.querySelectorAll(".nav-tab");
+  const ids = ["t1", "t2", "t3", "t4"];
+  switchTab(ids[idx], tabs[idx]);
+}
+
+function loadPreset(k, btn) {
+  curKey = k;
+  cur = JSON.parse(JSON.stringify(PRESETS[k]));
+  postApplied = false;
+  document.querySelectorAll(".p-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  resetValsalvaCurve();
+  refreshUI();
+}
+
+function toggleFreeze() { frozen = !frozen; }
+
+function updateStimAmp(v) {
+  document.getElementById("stimAmpVal").textContent = `${v} µA (25 Hz · 250 µs)`;
+}
+
+function applyPostRecovery() {
+  postApplied = true;
+  refreshUI();
+}
+
+function refreshUI() {
+  const base = PRESETS[curKey];
+  const sdnn = postApplied ? +(base.sdnn * 1.38 + 6).toFixed(1) : base.sdnn;
+  const rmssd = postApplied ? +(base.rmssd * 1.48 + 7).toFixed(1) : base.rmssd;
+  const lfhf = postApplied ? +(Math.max(1.15, base.lfhf * 0.56)).toFixed(2) : base.lfhf;
+  const eeg = postApplied ? +(Math.max(0.36, base.eegRatio * 0.58)).toFixed(2) : base.eegRatio;
+
+  document.getElementById("vSdnn").textContent = `${sdnn} / ${rmssd} ms`;
+  document.getElementById("nSdnn").textContent = lang === "en"
+    ? (postApplied ? "▲ Significant vagal HRV rebound!" : "ECG R-R artifact-free time domain")
+    : (postApplied ? "▲ RAVNS 케어 후 미주신경 활성도 뚜렷한 회복!" : (sdnn >= 35 ? "자율신경 전체 적응력 양호" : "심박변이도 저하 (회복 케어 권장)"));
+
+  document.getElementById("vLfhf").textContent = lfhf;
+  document.getElementById("nLfhf").textContent = lang === "en"
+    ? "Normal range: 0.8 – 2.2"
+    : (lfhf > 2.5 ? "교감신경 과항진 경보!" : "교감·부교감 균형 안정 (0.8~2.2)");
+
+  document.getElementById("vApg").textContent = lang === "en" ? base.apgEn : base.apgGrade;
+  document.getElementById("nApg").textContent = `b/a = ${base.ba} · d/a = ${base.da}`;
+
+  document.getElementById("vEeg").textContent = `${eeg} ${eeg > 0.8 ? (lang==="en"?"(Alert)":"(과각성)") : (lang==="en"?"(Calm)":"(안정)")}`;
+  document.getElementById("nEeg").textContent = `FAA = ${postApplied ? "+0.08" : base.faa}`;
+
+  document.getElementById("vHrdb").textContent = `${base.hrdb} bpm`;
+  document.getElementById("vVr").textContent = `${base.vr}`;
+  document.getElementById("nVr").textContent = `BRS ${base.brs} ms/mmHg · Ref ≥ 1.45`;
+  document.getElementById("vStand").textContent = `${base.standRatio} / ${base.standBp} mmHg`;
+  document.getElementById("vSsr").textContent = `${base.ssrHand} / ${base.ssrFoot} µS`;
+  document.getElementById("nSsr").textContent = lang === "en"
+    ? `Latency ${base.ssrLat}s · Ref ≥ 60 µS`
+    : `잠복기 ${base.ssrLat}s · 정상 ≥ 60 µS`;
+
+  const cScore = base.cassScore;
+  const cassEl = document.getElementById("cassTotalTxt");
+  if (lang === "en") {
+    cassEl.textContent = `${cScore} / 10 pts — ${cScore <= 1 ? "Intact Peripheral Autonomic Reflexes" : (cScore <= 3 ? "Mild Autonomic Dysfunction" : "Moderate Autonomic Reflex Deficit")}`;
+  } else {
+    cassEl.textContent = `${cScore} / 10점 — ${cScore <= 1 ? "말초 자율신경 반사 신경망 정상" : (cScore <= 3 ? "경도 자율신경 기능 이상" : "중등도 말초 자율신경 반사 저하 (정밀 관리)")}`;
+  }
+  cassEl.style.color = cScore <= 1 ? "#34d399" : (cScore <= 3 ? "#fbbf24" : "#f87171");
+
+  const qTitle = lang === "en" ? base.nameEn : base.nameKo;
+  const qAdv = lang === "en" ? base.adviceEn : base.adviceKo;
+  document.getElementById("quadExplain").innerHTML = `<strong style="color:#fde68a;">${qTitle}</strong><br>${qAdv}`;
+
+  buildReportTable(base, sdnn, rmssd, lfhf, eeg);
+  drawStaticCanvases();
+}
+
+function buildReportTable(b, postSdnn, postRmssd, postLfhf, postEeg) {
+  const rows = lang === "en" ? [
+    ["Resting HRV (FY894)", "SDNN / RMSSD (ms)", `${b.sdnn} / ${b.rmssd} ms`, `${+(b.sdnn*1.38+6).toFixed(1)} / ${+(b.rmssd*1.48+7).toFixed(1)} ms (▲Recovered)`, "≥ 35 / ≥ 28 ms"],
+    ["Prefrontal 4ch EEG", "High-Beta / Alpha Arousal Ratio", `${b.eegRatio}`, `${+(Math.max(0.36, b.eegRatio*0.58)).toFixed(2)} (▼Calm Alpha)`, "0.30 – 0.65"],
+    ["Cardiovagal Reflex", "0.1Hz Deep Breathing E-I ΔHR", `${b.hrdb} bpm`, `${+(b.hrdb*1.12).toFixed(1)} bpm`, "≥ 15.0 bpm"],
+    ["Valsalva Maneuver (FY892)", "Valsalva Ratio (VR) & BRS", `VR ${b.vr} (${b.brs} ms/mmHg)`, `VR ${+(b.vr+0.12).toFixed(2)}`, "VR ≥ 1.45 / BRS ≥ 12"],
+    ["Orthostatic Test (FY891)", "Active Standing 30:15 & Cuffless ΔSBP", `${b.standRatio} / ${b.standBp} mmHg`, `${b.standRatio} / ${Math.min(-4, b.standBp+5)} mmHg`, "≥ 1.08 / Drop < 20mmHg"],
+    ["Sudomotor AC-SSR (FZ681)", "Hand / Foot Conductance & Latency", `${b.ssrHand} / ${b.ssrFoot} µS (${b.ssrLat}s)`, `${b.ssrHand+4} / ${b.ssrFoot+5} µS`, "≥ 60 µS / < 1.8s"]
+  ] : [
+    ["안정 심박변이도 (FY894)", "순수 ECG SDNN / RMSSD", `${b.sdnn} / ${b.rmssd} ms`, `${+(b.sdnn*1.38+6).toFixed(1)} / ${+(b.rmssd*1.48+7).toFixed(1)} ms (▲미주신경 회복)`, "≥ 35 / ≥ 28 ms"],
+    ["전전두엽 4ch 뇌파 (EEG)", "과각성 고베타 / 알파 비율", `${b.eegRatio}`, `${+(Math.max(0.36, b.eegRatio*0.58)).toFixed(2)} (▼안정 알파파 상승)`, "0.30 ~ 0.65"],
+    ["심혈관 미주신경 반사", "0.1Hz 심호흡 호기·흡기 심박차(ΔHR)", `${b.hrdb} bpm`, `${+(b.hrdb*1.12).toFixed(1)} bpm`, "≥ 15.0 bpm"],
+    ["디지털 발살바법 (FY892)", "40mmHg 발살바 비(VR) & 압수용체(BRS)", `VR ${b.vr} (${b.brs} ms/mmHg)`, `VR ${+(b.vr+0.12).toFixed(2)}`, "VR ≥ 1.45 / BRS ≥ 12"],
+    ["능동 기립 검사 (FY891)", "IMU 기립 30:15 비 & 무커프 혈압변화", `${b.standRatio} / ${b.standBp} mmHg`, `${b.standRatio} / ${Math.min(-4, b.standBp+5)} mmHg`, "≥ 1.08 / 강하 < 20mmHg"],
+    ["교감신경 발한검사 (FZ681)", "손바닥 / 발바닥 교류전도도 & 잠복기", `${b.ssrHand} / ${b.ssrFoot} µS (${b.ssrLat}s)`, `${b.ssrHand+4} / ${b.ssrFoot+5} µS`, "≥ 60 µS / < 1.8s"]
+  ];
+
+  document.getElementById("reportRows").innerHTML = rows.map(r =>
+    `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:#34d399;font-weight:800;">${r[3]}</td><td>${r[4]}</td></tr>`
+  ).join("");
+
+  document.getElementById("repSummaryBox").innerHTML =
+    `<strong>[${lang === "en" ? "2D Clinical Interpretation & Care Plan" : "2차원 통합 판독 및 맞춤 케어 안내"}]</strong><br>` +
+    `${lang === "en" ? b.nameEn : b.nameKo} — ${lang === "en" ? b.adviceEn : b.adviceKo}`;
+}
+
+function drawApgAndMatrix() {
+  // 1. APG Waveform
+  const c1 = document.getElementById("apgCanvas");
+  if (c1) {
+    const g = c1.getContext("2d");
+    const w = c1.width, h = c1.height;
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = "#173052"; g.lineWidth = 1;
+    for (let y = 30; y < h; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.fillStyle = "#94a3b8"; g.font = "bold 12px Malgun Gothic";
+    g.fillText(lang==="en" ? "2nd-Derivative APG Contour (a-b-c-d-e) &LF/HF Spectrum" : "2차 미분 가속도맥파(APG: a-b-c-d-e) 표준 파형 & 자율신경 스펙트럼", 14, 22);
+
+    g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.beginPath();
+    const bRatio = PRESETS[curKey].ba;
+    const dRatio = PRESETS[curKey].da;
+    for (let x = 20; x < 300; x++) {
+      const u = (x - 20) / 280;
+      const aPeak = Math.exp(-Math.pow((u - 0.22) / 0.045, 2)) * 68;
+      const bTrough = Math.exp(-Math.pow((u - 0.31) / 0.045, 2)) * (68 * bRatio);
+      const cPeak = Math.exp(-Math.pow((u - 0.41) / 0.05, 2)) * 14;
+      const dTrough = Math.exp(-Math.pow((u - 0.52) / 0.055, 2)) * (68 * dRatio);
+      const ePeak = Math.exp(-Math.pow((u - 0.65) / 0.06, 2)) * 12;
+      const yy = 112 - (aPeak + bTrough + cPeak + dTrough + ePeak);
+      if (x === 20) g.moveTo(x, yy); else g.lineTo(x, yy);
+    }
+    g.stroke();
+
+    // LF vs HF bars on right
+    const lfhf = postApplied ? Math.max(1.15, PRESETS[curKey].lfhf * 0.56) : PRESETS[curKey].lfhf;
+    const lfH = Math.min(110, 42 * Math.sqrt(lfhf));
+    const hfH = Math.min(110, 72 / Math.sqrt(lfhf));
+    g.fillStyle = "#f87171"; g.fillRect(365, 155 - lfH, 48, lfH);
+    g.fillStyle = "#34d399"; g.fillRect(445, 155 - hfH, 48, hfH);
+    g.fillStyle = "#f8fafc"; g.font = "bold 12px sans-serif";
+    g.fillText("LF(교감)", 365, 174);
+    g.fillText("HF(부교감)", 440, 174);
+  }
+
+  // 2. 2D Differential Matrix
+  const cm = document.getElementById("matrixCanvas");
+  if (cm) {
+    const g = cm.getContext("2d");
+    const w = cm.width, h = cm.height;
+    g.clearRect(0, 0, w, h);
+    const padL = 58, padR = 24, padT = 28, padB = 44;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const mx = padL + pw * 0.5, my = padT + ph * 0.42;
+
+    // 4 Quadrants
+    g.fillStyle = "rgba(16,185,129,0.13)"; g.fillRect(padL, padT, pw*0.5, ph*0.42);
+    g.fillStyle = "rgba(251,191,36,0.13)"; g.fillRect(mx, padT, pw*0.5, ph*0.42);
+    g.fillStyle = "rgba(56,189,248,0.12)"; g.fillRect(padL, my, pw*0.5, ph*0.58);
+    g.fillStyle = "rgba(248,113,113,0.14)"; g.fillRect(mx, my, pw*0.5, ph*0.58);
+
+    g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+    g.strokeRect(padL, padT, pw, ph);
+    g.beginPath(); g.moveTo(mx, padT); g.lineTo(mx, padT + ph); g.moveTo(padL, my); g.lineTo(padL + pw, my); g.stroke();
+
+    g.font = "bold 12.5px Malgun Gothic";
+    g.fillStyle = "#6ee7b7"; g.fillText(lang==="en"?"Q1: Healthy Balance":"제1사분면: 정상 건강 균형군", padL + 12, padT + 24);
+    g.fillStyle = "#fde68a"; g.fillText(lang==="en"?"Q2: Psychogenic Stress / Burnout":"제2사분면: 심인성 스트레스·번아웃 (신경망 정상)", mx + 10, padT + 24);
+    g.fillStyle = "#7dd3fc"; g.fillText(lang==="en"?"Q3: Subclinical Neuropathy (K-CASS↑)":"제3사분면: 잠재성 자율신경 저하 (당뇨·소섬유)", padL + 12, padT + ph - 14);
+    g.fillStyle = "#fca5a5"; g.fillText(lang==="en"?"Q4: Combined Reflex Deficit + Stress":"제4사분면: 복합 자율신경 부전·기립성(POTS)", mx + 10, padT + ph - 14);
+
+    g.fillStyle = "#cbd5e1"; g.font = "bold 12px Malgun Gothic";
+    g.fillText(lang==="en"?"X-Axis: Central Cortical & Sympathetic Stress Load (0 → 100)":"가로축(X): 중추 뇌파·심리 스트레스 부하도 (0 → 100)", padL + 115, h - 12);
+
+    // Plot Baseline & Post-Care Dot
+    const b = PRESETS[curKey];
+    const bx = padL + (b.stressX / 100) * pw;
+    const by = padT + (b.cassScore / 10) * ph;
+
+    g.fillStyle = "#f87171";
+    g.beginPath(); g.arc(bx, by, 9, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke();
+    g.fillStyle = "#fff"; g.fillText("Pre", bx + 12, by + 4);
+
+    if (postApplied) {
+      const px = padL + (Math.max(18, b.stressX * 0.42) / 100) * pw;
+      const py = padT + (Math.max(0, b.cassScore - 1) / 10) * ph;
+      g.strokeStyle = "#34d399"; g.setLineDash([5, 4]);
+      g.beginPath(); g.moveTo(bx, by); g.lineTo(px, py); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = "#34d399";
+      g.beginPath(); g.arc(px, py, 9, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#a7f3d0"; g.fillText("Post (RAVNS)", px + 12, py + 4);
+    }
+  }
+}
+
+function resetValsalvaCurve() {
+  valHistory = [];
+  valElapsed = 0;
+  valActive = false;
+  drawValsalvaCanvas();
+}
+
+function startAutoValsalva() {
+  valHistory = [];
+  valElapsed = 0;
+  valActive = true;
+}
+
+function manualBlow(down) {
+  valManual = down;
+  if (down && !valActive) {
+    valHistory = [];
+    valElapsed = 0;
+    valActive = true;
+  }
+}
+
+function drawValsalvaCanvas() {
+  const cv = document.getElementById("valsalvaCanvas");
+  if (!cv) return;
+  const g = cv.getContext("2d");
+  const w = cv.width, h = cv.height;
+  g.clearRect(0, 0, w, h);
+
+  // Phase bands (0-15s Strain, 15-30s Recovery)
+  g.fillStyle = "rgba(251,191,36,0.08)";
+  g.fillRect(50, 20, (w - 70) * 0.5, h - 48);
+  g.strokeStyle = "#1f3a5f"; g.strokeRect(50, 20, w - 70, h - 48);
+
+  g.fillStyle = "#fde68a"; g.font = "bold 12px Malgun Gothic";
+  g.fillText(lang==="en"?"Valsalva Strain (40 mmHg · 0–15s: Phase I & II)":"발살바 호기 유지 구간 (40 mmHg · 0~15초: Phase I & II)", 62, 38);
+  g.fillStyle = "#6ee7b7";
+  g.fillText(lang==="en"?"Release & Reflex Recovery (15–30s: Phase III & IV Overshoot)":"호흡 해제 및 반사 회복 구간 (15~30초: Phase III & IV 반사 서맥)", 62 + (w - 70)*0.5, 38);
+
+  if (valHistory.length > 1) {
+    // HR curve (Cyan)
+    g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.beginPath();
+    valHistory.forEach((pt, i) => {
+      const x = 50 + (pt.t / 30) * (w - 70);
+      const y = h - 38 - ((pt.hr - 50) / 70) * (h - 75);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+
+    // Cuffless PTT-BP curve (Emerald)
+    g.strokeStyle = "#34d399"; g.lineWidth = 2.5; g.beginPath();
+    valHistory.forEach((pt, i) => {
+      const x = 50 + (pt.t / 30) * (w - 70);
+      const y = h - 38 - ((pt.bp - 85) / 75) * (h - 75);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+  } else {
+    g.fillStyle = "#94a3b8"; g.font = "13px Malgun Gothic";
+    g.fillText(lang==="en"?"Click [Run Standard 15s Valsalva] below to observe Phase I–IV HR & Cuffless PTT-BP dynamics.":"아래 [▶ 15초 표준 발살바 자동 시뮬레이션] 버튼을 누르면 Phase I~IV 심박수(청색)와 무커프 연속혈압(녹색) 궤적이 실시간 재현됩니다.", 70, h/2);
+  }
+}
+
+function drawStaticCanvases() {
+  drawApgAndMatrix();
+  drawValsalvaCanvas();
+}
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function startDeepBreathing() {
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(432, now);
+  osc.frequency.linearRampToValueAtTime(528, now + 5.0);
+  osc.frequency.linearRampToValueAtTime(432, now + 10.0);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.08, now + 1.0);
+  gain.gain.linearRampToValueAtTime(0.02, now + 9.5);
+  gain.gain.linearRampToValueAtTime(0.0001, now + 10.0);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 10.05);
+}
+
+function toggleRavnsAudio() {
+  ensureAudio();
+  const btn = document.getElementById("ravnsBtn");
+  if (ravnsPlaying) {
+    ravnsNodes.forEach(n => { try { n.stop(); } catch(e){} });
+    ravnsNodes = [];
+    ravnsPlaying = false;
+    btn.textContent = lang === "en" ? "▶ Start Exhalation-Gated RAVNS Audio & Pulse Sync" : "▶ 호기-동기화 미주신경 사운드·전류 동조 시작 (실제 사운드 출력)";
+    return;
+  }
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const lfo = audioCtx.createOscillator();
+  const lfoGain = audioCtx.createGain();
+  const master = audioCtx.createGain();
+
+  osc1.type = "sine"; osc1.frequency.value = 528;
+  osc2.type = "sine"; osc2.frequency.value = 538; // 10Hz alpha binaural gentle shimmer
+  lfo.type = "sine"; lfo.frequency.value = 0.1;  // 6 breaths/min gating
+  lfoGain.gain.value = 0.04;
+  master.gain.value = 0.05;
+
+  lfo.connect(lfoGain).connect(master.gain);
+  osc1.connect(master); osc2.connect(master);
+  master.connect(audioCtx.destination);
+  osc1.start(); osc2.start(); lfo.start();
+  ravnsNodes = [osc1, osc2, lfo];
+  ravnsPlaying = true;
+  btn.textContent = lang === "en" ? "⏹ Stop RAVNS Audio & Pulse Sync" : "⏹ 호기-동기화 미주신경 동조 정지";
+}
+
+function animateLoop() {
+  if (!frozen) {
+    tick += 1;
+    // 1. 5-Channel Oscilloscope
+    const sc = document.getElementById("scopeCanvas");
+    if (sc && document.getElementById("t1").classList.contains("active")) {
+      const g = sc.getContext("2d");
+      const w = sc.width, h = sc.height;
+      g.fillStyle = "#050d1a"; g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#122642"; g.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (let y = 0; y < h; y += 78) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+
+      const labels = [
+        ["CH1 Lead-I ECG (양손 건식)", "#38bdf8", 44],
+        ["CH2 3λ Finger PPG (검지 광맥파)", "#34d399", 122],
+        ["CH3 Cuffless PTT-BP (무커프 혈압)", "#fbbf24", 200],
+        ["CH4 Sleep-Halo 4ch EEG (전두엽)", "#a78bfa", 278],
+        ["CH5 Palmar/Plantar AC-SSR (교감발한)", "#f87171", 352]
+      ];
+      const hrFactor = (postApplied ? 66 : PRESETS[curKey].hr) / 60;
+
+      labels.forEach(([txt, col, baseY], idx) => {
+        g.fillStyle = col; g.font = "bold 11.5px Malgun Gothic";
+        g.fillText(txt, 10, baseY - 24);
+        g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const t = (x + tick * 2.6) * 0.014 * hrFactor;
+          const cyc = t % 1.0;
+          let dy = 0;
+          if (idx === 0) {
+            dy = Math.exp(-Math.pow((cyc - 0.2) / 0.018, 2)) * -26
+               + Math.exp(-Math.pow((cyc - 0.23) / 0.012, 2)) * 8
+               + Math.exp(-Math.pow((cyc - 0.48) / 0.06, 2)) * -7;
+          } else if (idx === 1) {
+            dy = Math.exp(-Math.pow((cyc - 0.36) / 0.07, 2)) * -20
+               + Math.exp(-Math.pow((cyc - 0.54) / 0.09, 2)) * -9;
+          } else if (idx === 2) {
+            dy = Math.sin(t * 0.4) * 8 + Math.exp(-Math.pow((cyc - 0.36) / 0.09, 2)) * -12;
+          } else if (idx === 3) {
+            const beta = postApplied ? 0.35 : PRESETS[curKey].eegRatio;
+            dy = Math.sin(x * 0.12 + tick * 0.15) * 7 + Math.sin(x * 0.45 + tick * 0.4) * (5 * beta);
+          } else {
+            dy = Math.sin(t * 0.22) * 9 - (PRESETS[curKey].ssrFoot < 50 ? 2 : 8) * Math.abs(Math.sin(t * 0.11));
+          }
+          const py = baseY + dy;
+          if (x === 0) g.moveTo(x, py); else g.lineTo(x, py);
+        }
+        g.stroke();
+      });
+    }
+
+    // 2. Valsalva live simulation update
+    if (valActive) {
+      valElapsed += 0.08;
+      if (valElapsed <= 15.0) {
+        valPressure = valManual ? 40.5 : (39.5 + Math.sin(valElapsed * 3) * 1.2);
+      } else {
+        valPressure = Math.max(0, valPressure - 6);
+      }
+      document.getElementById("valGauge").style.width = Math.min(100, (valPressure / 70) * 100) + "%";
+      document.getElementById("valPressTxt").textContent = `${valPressure.toFixed(1)} mmHg (${valElapsed.toFixed(1)}s / 30s)`;
+
+      const b = PRESETS[curKey];
+      const intact = b.cassScore <= 1 ? 1.0 : 0.38;
+      let hr = b.hr, bp = 120;
+      if (valElapsed < 2.2) {
+        bp = 120 + 16; hr = b.hr - 5; // Phase I
+      } else if (valElapsed < 9.0) {
+        bp = 120 - 18; hr = b.hr + 18 * (b.vr / 1.6); // Phase II_early
+      } else if (valElapsed <= 15.0) {
+        bp = 102 + 20 * intact * ((valElapsed - 9) / 6); // Phase II_late adrenergic recovery!
+        hr = b.hr + 26 * (b.vr / 1.6);
+      } else if (valElapsed < 17.2) {
+        bp = 112 - 14; hr = b.hr + 28; // Phase III
+      } else {
+        const u = Math.min(1, (valElapsed - 17.2) / 6);
+        bp = 120 + (18 * intact) * Math.sin(u * Math.PI); // Phase IV overshoot
+        hr = b.hr - (16 * intact) * Math.sin(u * Math.PI); // Vagal reflex bradycardia
+      }
+      valHistory.push({ t: valElapsed, hr, bp });
+      drawValsalvaCanvas();
+      if (valElapsed >= 30.0) valActive = false;
+    }
+
+    // 3. Exhalation-Gated RAVNS Canvas
+    const rc = document.getElementById("ravnsCanvas");
+    if (rc && document.getElementById("t3").classList.contains("active")) {
+      const g = rc.getContext("2d");
+      const w = rc.width, h = rc.height;
+      g.fillStyle = "#050d1a"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#94a3b8"; g.font = "bold 12px Malgun Gothic";
+      g.fillText(lang==="en"?"Thoracic BioZ Respiration Wave & Exhalation-Gated 25Hz Vagus Bursts":"흉곽 호흡 임피던스(BioZ) 파형 & 날숨(호기) 위상 자동 게이팅 25Hz 미주신경 펄스", 14, 22);
+
+      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.beginPath();
+      for (let x = 10; x < w - 10; x += 2) {
+        const ph = (x + tick * 1.8) * 0.022;
+        const resp = Math.sin(ph);
+        const slope = Math.cos(ph); // slope < 0 => Exhalation!
+        const y = 92 - resp * 34;
+        if (x === 10) g.moveTo(x, y); else g.lineTo(x, y);
+
+        if (slope < -0.15 && x % 8 === 0) {
+          g.fillStyle = "rgba(52, 211, 153, 0.88)";
+          g.fillRect(x, 148, 3, 38);
+        }
+      }
+      g.stroke();
+      g.fillStyle = "#6ee7b7"; g.font = "bold 11.5px Malgun Gothic";
+      g.fillText(lang==="en"?"▲ Active 25Hz Auricular/Cervical Vagus Pulses (Gated ONLY on Exhalation)":"▲ 날숨(Exhalation) 구간에만 정밀 출력되는 25Hz 이개·경부 미주신경 전자약 펄스", 14, 200);
+    }
+  }
+  requestAnimationFrame(animateLoop);
+}
+
+function toggleLang() {
+  if (Object.keys(KO_BACKUP).length === 0) {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      KO_BACKUP[el.getAttribute("data-i18n")] = el.innerHTML;
+    });
+  }
+  lang = (lang === "ko") ? "en" : "ko";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    el.innerHTML = (lang === "en") ? (I18N_UI.en[k] || KO_BACKUP[k]) : KO_BACKUP[k];
+  });
+  refreshUI();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const qLang = new URLSearchParams(window.location.search).get("lang");
+  if (qLang === "en") toggleLang();
+  else refreshUI();
+  requestAnimationFrame(animateLoop);
+});
+</script>
+</body>
+</html>
