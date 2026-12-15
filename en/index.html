@@ -1143,5 +1143,321 @@
     <script src="../js/novacell-auth-config.js"></script>
   <script src="../js/novacell-auth.js"></script>
   <script src="../js/novacell-member-nav.js"></script>
+  <!-- Official Cue 2.0 Launch Popup for novacell.kr English homepage (paste right before </body> in en/index.html) -->
+<style>
+  #nc-cue-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(8, 17, 30, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  }
+  #nc-cue-popup-backdrop.nc-open {
+    display: flex;
+    opacity: 1;
+  }
+  #nc-cue-popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fdfbf7;
+    box-shadow: 0 24px 60px rgba(8, 17, 30, 0.42);
+    border: 1px solid rgba(201, 146, 58, 0.45);
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.28s ease;
+  }
+  #nc-cue-popup-backdrop.nc-open #nc-cue-popup-card {
+    transform: translateY(0) scale(1);
+  }
+  .nc-cue-head {
+    position: relative;
+    padding: 24px 24px 22px;
+    background: linear-gradient(135deg, #0e2038 0%, #193760 100%);
+    color: #ffffff;
+  }
+  .nc-cue-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nc-cue-x:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+  .nc-cue-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nc-cue-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 2px solid rgba(240, 190, 107, 0.75);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    flex-shrink: 0;
+  }
+  .nc-cue-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(240, 190, 107, 0.18);
+    border: 1px solid rgba(240, 190, 107, 0.45);
+    color: #f0be6b;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nc-cue-title {
+    margin: 12px 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+  .nc-cue-sub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .nc-cue-body {
+    padding: 20px 22px 18px;
+  }
+  .nc-cue-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nc-cue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #ece6da;
+  }
+  .nc-cue-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: #0e2038;
+    color: #f0be6b;
+    font-size: 12px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .nc-cue-item-t {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0e2038;
+    line-height: 1.3;
+  }
+  .nc-cue-item-d {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #526071;
+    line-height: 1.45;
+  }
+  .nc-cue-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nc-cue-btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: #c9923a;
+    color: #0e2038;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(201, 146, 58, 0.32);
+  }
+  .nc-cue-btn-primary:hover {
+    background: #d8a148;
+  }
+  .nc-cue-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border: 1.5px solid #0e2038;
+    background: #ffffff;
+    color: #0e2038;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .nc-cue-btn-secondary:hover {
+    background: #f4f1ea;
+  }
+  .nc-cue-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 22px;
+    background: #f4f1ea;
+    border-top: 1px solid #e7e1d4;
+  }
+  .nc-cue-foot button {
+    border: 0;
+    background: transparent;
+    padding: 4px 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a6778;
+    cursor: pointer;
+  }
+  .nc-cue-foot button:hover {
+    color: #0e2038;
+  }
+</style>
+
+<div id="nc-cue-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="nc-cue-popup-title">
+  <div id="nc-cue-popup-card">
+    <div class="nc-cue-head">
+      <button type="button" class="nc-cue-x" id="nc-cue-close-x" aria-label="Close popup">&times;</button>
+      <div class="nc-cue-brand">
+        <img src="https://cue.novacell.kr/cue-logo.png" alt="Cue by NovaCell" class="nc-cue-logo" />
+        <div>
+          <span class="nc-cue-badge">NovaCell Global App · Cue 2.0</span>
+          <div style="margin-top:4px;font-size:12px;font-weight:700;color:rgba(255,255,255,0.8);">
+            AI Chrono-Spatial Decision Coach · Free Try
+          </div>
+        </div>
+      </div>
+      <h3 id="nc-cue-popup-title" class="nc-cue-title">
+        1-Line Instant Clarity — No Birth Chart Needed
+      </h3>
+      <p class="nc-cue-sub">
+        Hesitating on a career move, deal, or text? Touch Cue and live Gemini AI give you a crisp verdict and action script in seconds.
+      </p>
+    </div>
+
+    <div class="nc-cue-body">
+      <ul class="nc-cue-list">
+        <li class="nc-cue-item">
+          <div class="nc-cue-dot">1</div>
+          <div>
+            <div class="nc-cue-item-t">Touch Cue Instant Q&amp;A</div>
+            <div class="nc-cue-item-d">Hold 1 second for an instant verdict, copy-ready message script, and 3-turn follow-up coaching</div>
+          </div>
+        </li>
+        <li class="nc-cue-item">
+          <div class="nc-cue-dot">2</div>
+          <div>
+            <div class="nc-cue-item-t">A vs B Cue Battle</div>
+            <div class="nc-cue-item-d">Compare two paths head-to-head with live timing scores and a 9:16 share card</div>
+          </div>
+        </li>
+        <li class="nc-cue-item">
+          <div class="nc-cue-dot">3</div>
+          <div>
+            <div class="nc-cue-item-t">12-Domain Life Map &amp; Annual Blueprint</div>
+            <div class="nc-cue-item-d">Solar &amp; Lunar precision with direct printable A4 PDF export</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nc-cue-actions">
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener noreferrer" class="nc-cue-btn-primary">
+          Try Cue Free Now →
+        </a>
+        <a href="https://cue.novacell.kr/blueprint" target="_blank" rel="noopener noreferrer" class="nc-cue-btn-secondary">
+          Explore Annual Life Blueprint
+        </a>
+      </div>
+    </div>
+
+    <div class="nc-cue-foot">
+      <button type="button" id="nc-cue-hide-today">Don't show for 24 hours</button>
+      <button type="button" id="nc-cue-close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = "novacell_cue_popup_hide_until";
+    var backdrop = document.getElementById("nc-cue-popup-backdrop");
+    if (!backdrop) return;
+
+    function closePopup(hide24h) {
+      backdrop.classList.remove("nc-open");
+      if (hide24h) {
+        try {
+          localStorage.setItem(KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+        } catch (e) {}
+      }
+    }
+
+    var forcePreview = window.location.search.indexOf("preview_cue_popup=1") !== -1;
+    var hideUntil = 0;
+    try {
+      hideUntil = Number(localStorage.getItem(KEY) || "0");
+    } catch (e) {}
+
+    if (forcePreview || Date.now() > hideUntil) {
+      window.setTimeout(function () {
+        backdrop.classList.add("nc-open");
+      }, 1200);
+    }
+
+    var btnX = document.getElementById("nc-cue-close-x");
+    var btnClose = document.getElementById("nc-cue-close-btn");
+    var btnHide = document.getElementById("nc-cue-hide-today");
+    if (btnX) btnX.addEventListener("click", function () { closePopup(false); });
+    if (btnClose) btnClose.addEventListener("click", function () { closePopup(false); });
+    if (btnHide) btnHide.addEventListener("click", function () { closePopup(true); });
+
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) closePopup(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && backdrop.classList.contains("nc-open")) {
+        closePopup(false);
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>
