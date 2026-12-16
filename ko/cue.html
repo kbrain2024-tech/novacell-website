@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cue (큐) 공식 영상관 | 사용법 · 시연 · 2030 재연 · 체험사례 — NovaCell</title>
+  <meta name="description" content="노바셀 Cue (큐) 2.0 공식 영상관 — 터치 큐 1줄 즉문즉답, A vs B 양자택일 큐 배틀, 12영역 인생 지도, 연간 블루프린트의 16:9 본편과 9:16 쇼츠를 한곳에서 감상하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #040b16;
+      --navy-900: #08152c;
+      --navy-850: #0d2040;
+      --navy-800: #142d56;
+      --gold-300: #fde68a;
+      --gold-400: #f0be6b;
+      --gold-500: #c9923a;
+      --emerald-500: #10b981;
+      --cyan-400: #38bdf8;
+      --bg-page: #f8fafc;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Tier 1 Ecosystem Bar */
+    .nc-top-bar {
+      background: linear-gradient(90deg, #040812 0%, #0a162b 100%);
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(240,190,107,0.18);
+    }
+    .nc-top-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nc-top-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .nc-top-links a:hover { color: var(--gold-300); }
+    .nc-top-cta {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-500);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+
+    /* Tier 2 Sticky Portal Header */
+    .header-main {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 16, 35, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 204, 102, 0.24);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(240,190,107,0.7);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .brand-title {
+      font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+    .nav-capsule {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-item {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.82);
+      transition: all 0.2s;
+    }
+    .nav-item:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(201,146,58,0.28), rgba(240,190,107,0.2));
+      color: var(--gold-300);
+      border: 1px solid rgba(240,190,107,0.55);
+    }
+    .lang-pill {
+      display: inline-flex;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(240,190,107,0.4);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .lang-pill a {
+      padding: 6px 11px;
+      color: rgba(255,255,255,0.75);
+    }
+    .lang-pill a.cur {
+      background: var(--gold-400);
+      color: var(--navy-900);
+    }
+
+    /* Hero + Cinema Lounge Theater */
+    .hero-sec {
+      background: radial-gradient(circle at 20% 10%, #163362 0%, #08152c 55%, #040b16 100%);
+      color: #ffffff;
+      padding: 40px 20px 56px;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .ip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(240,190,107,0.14);
+      border: 1px solid rgba(240,190,107,0.45);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .hero-head h1 {
+      margin-top: 14px;
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero-head p {
+      margin: 10px auto 0;
+      max-width: 720px;
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .theater-card {
+      background: rgba(11, 23, 48, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .theater-top {
+      padding: 14px 20px;
+      background: rgba(4, 11, 22, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .theater-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-300);
+    }
+    .fmt-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255,255,255,0.06);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .fmt-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .fmt-btn.active {
+      background: var(--gold-500);
+      color: var(--navy-900);
+    }
+    .stage-wrap {
+      padding: 20px;
+      background: #040914;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+    .video-stage {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d2040 0%, #152f59 100%);
+      transition: all 0.3s ease;
+    }
+    .video-stage.mode-16x9 {
+      aspect-ratio: 16 / 9;
+      max-width: 960px;
+    }
+    .video-stage.mode-9x16 {
+      max-width: 325px;
+      aspect-ratio: 9 / 16;
+      border: 4px solid #334155;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    .video-stage video,
+    .video-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    /* Interactive Preview Card inside Stage (shown before MP4 upload) */
+    .stage-preview {
+      width: 100%;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 20%, rgba(201,146,58,0.22), transparent 55%),
+                  linear-gradient(145deg, #0b1c38 0%, #163360 100%);
+    }
+    .preview-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.18);
+      border: 1px solid rgba(16,185,129,0.5);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .preview-hook {
+      margin-top: 14px;
+      max-width: 640px;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .preview-desc {
+      margin-top: 10px;
+      max-width: 580px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+    }
+    .preview-cta-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: var(--gold-500);
+      color: var(--navy-900);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(201,146,58,0.35);
+    }
+    .btn-gold:hover { background: var(--gold-400); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .theater-caption {
+      padding: 13px 20px;
+      background: rgba(4, 11, 22, 0.72);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.8);
+    }
+    .caption-tag {
+      color: #6ee7b7;
+      font-weight: 800;
+    }
+
+    /* Library Section */
+    .lib-sec {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 52px 20px 64px;
+    }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .sec-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .sec-head h2 {
+      margin-top: 10px;
+      font-size: clamp(21px, 3vw, 30px);
+      font-weight: 900;
+      color: var(--navy-900);
+    }
+    .sec-head p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--navy-900); color: var(--navy-900); }
+    .filter-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--gold-300);
+      box-shadow: 0 6px 14px rgba(8,21,44,0.18);
+    }
+
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .ep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .ep-grid { grid-template-columns: 1fr; }
+    }
+    .ep-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .ep-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.08);
+    }
+    .ep-card.playing {
+      border: 2.5px solid var(--emerald-500);
+      box-shadow: 0 14px 30px rgba(16,185,129,0.16);
+    }
+    .ep-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0d2040 0%, #1d3e72 100%);
+      cursor: pointer;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .ep-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+    .ep-num-pill {
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(4, 11, 22, 0.82);
+      border: 1px solid rgba(240,190,107,0.65);
+      color: var(--gold-300);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ep-thumb-hook {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.55);
+      line-height: 1.35;
+    }
+    .ep-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .ep-cat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0d9488;
+    }
+    .ep-body h4 {
+      margin-top: 5px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.35;
+    }
+    .ep-body p {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      flex: 1;
+    }
+    .ep-btn-row {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-navy, .btn-emerald {
+      border: 0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      transition: opacity 0.2s;
+    }
+    .btn-navy { background: var(--navy-900); }
+    .btn-emerald { background: #059669; }
+    .btn-navy:hover, .btn-emerald:hover { opacity: 0.9; }
+    .ep-try-link {
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2d5bc;
+      background: #fdfaf3;
+      color: #7c5210;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ep-try-link:hover { background: #f8eed9; }
+
+    /* Bottom Conversion Strip */
+    .cta-banner {
+      max-width: 1160px;
+      margin: 0 auto 64px;
+      padding: 32px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0e2038 0%, #1a3763 100%);
+      color: #ffffff;
+      border: 1px solid rgba(240,190,107,0.5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cta-banner h3 { font-size: 22px; font-weight: 900; }
+    .cta-banner p { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,0.82); }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: rgba(255,255,255,0.72);
+      padding: 36px 20px;
+      font-size: 12px;
+      border-top: 1px solid rgba(240,190,107,0.18);
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .footer-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tier 1: NovaCell Global Ecosystem Bar -->
+  <div class="nc-top-bar">
+    <div class="nc-top-inner">
+      <div class="nc-top-links">
+        <span>NovaCell Global Ecosystem</span>
+        <a href="index.html">NovaCell 홈</a>
+        <a href="https://novavolt.novacell.kr/archive" target="_blank" rel="noopener">NovaVolt 영상관</a>
+        <a href="https://www.youtube.com/@lifestyletv365" target="_blank" rel="noopener">YouTube @lifestyletv365</a>
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener">Cue 2.0 앱</a>
+      </div>
+      <a class="nc-top-cta" href="https://cue.novacell.kr" target="_blank" rel="noopener">Cue 무료 체험하기 →</a>
+    </div>
+  </div>
+
+  <!-- Tier 2: Sticky Portal Header -->
+  <header class="header-main">
+    <div class="header-inner">
+      <a href="cue.html" class="brand-box">
+        <img src="https://cue.novacell.kr/cue-logo.png" alt="Cue by NovaCell" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">Cue (큐) 공식 영상관</div>
+          <div class="brand-sub">NovaCell AI 시공간 의사결정 코치</div>
+        </div>
+      </a>
+      <nav class="nav-capsule" aria-label="Cue 영상관 내비게이션">
+        <a href="index.html" class="nav-item">NovaCell 홈</a>
+        <a href="https://novavolt.novacell.kr/archive" target="_blank" rel="noopener" class="nav-item">NovaVolt 영상관</a>
+        <a href="cue.html" class="nav-item active">Cue (큐) 영상관</a>
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener" class="nav-item">Cue 앱 실행</a>
+        <a href="https://cue.novacell.kr/blueprint" target="_blank" rel="noopener" class="nav-item">연간 블루프린트</a>
+      </nav>
+      <div class="lang-pill">
+        <a href="cue.html" class="cur">한글</a>
+        <a href="../en/cue.html">ENG</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Cinema Lounge Theater -->
+  <section class="hero-sec">
+    <div class="hero-inner">
+      <div class="hero-head">
+        <div class="ip-pill">OFFICIAL CUE 2.0 VIDEO &amp; STORY HUB · 16:9 본편 12편 + 9:16 쇼츠 12편</div>
+        <h1>Cue (큐) 시네마 라운지 — 사용법 · 시연 · 2030 재연 · 체험사례</h1>
+        <p>아래 에피소드 카드에서 <strong>[16:9 본편]</strong> 또는 <strong>[9:16 쇼츠]</strong>를 누르면 상단 극장에서 즉시 재생되며, 영상 속 기능을 바로 <strong>Cue 앱</strong>에서 무료로 체험할 수 있습니다.</p>
+      </div>
+
+      <div class="theater-card" id="cueTheater">
+        <div class="theater-top">
+          <div class="theater-title" id="theaterTitle">EP.01 · 노바셀 Cue 2.0 공식 론칭 (크로스오버)</div>
+          <div class="fmt-tabs">
+            <button type="button" class="fmt-btn active" id="btnFmt16" onclick="switchFormat('16x9')">16:9 와이드 본편</button>
+            <button type="button" class="fmt-btn" id="btnFmt9" onclick="switchFormat('9x16')">9:16 모바일 쇼츠</button>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="video-stage mode-16x9" id="videoStage"></div>
+        </div>
+
+        <div class="theater-caption">
+          <span id="theaterSub">공식 유튜브 <a href="https://www.youtube.com/@lifestyletv365" target="_blank" rel="noopener" style="color:#fde68a;font-weight:800;text-decoration:underline;">@lifestyletv365</a> 연동 · 모바일·카카오톡 공유 겸용</span>
+          <span class="caption-tag" id="theaterTag">Cue 2.0 · Touch Cue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filtered Episode Library -->
+  <main class="lib-sec">
+    <div class="sec-head">
+      <span class="sec-badge">SEASON 01 · EPISODE 01 ~ 12</span>
+      <h2>메뉴 항목별 Cue (큐) 영상 라이브러리</h2>
+      <p>사용법, 라이브 시연, 2030 고민 재연 드라마, 비즈니스 활용법, 실제 체험사례까지 원하는 주제만 골라 보세요.</p>
+    </div>
+
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="filter-btn active" data-cat="all">전체 보기 (12편 · 24종)</button>
+      <button type="button" class="filter-btn" data-cat="guide">1분 사용법 · 시작 (2편)</button>
+      <button type="button" class="filter-btn" data-cat="demo">핵심 기능 시연 (3편)</button>
+      <button type="button" class="filter-btn" data-cat="drama">2030 고민 재연 (3편)</button>
+      <button type="button" class="filter-btn" data-cat="biz">비즈니스·관계 활용 (2편)</button>
+      <button type="button" class="filter-btn" data-cat="case">체험사례 · FAQ (2편)</button>
+    </div>
+
+    <div class="ep-grid" id="epGrid"></div>
+  </main>
+
+  <!-- Bottom Conversion CTA Banner -->
+  <section style="padding: 0 20px;">
+    <div class="cta-banner">
+      <div>
+        <h3>영상으로 보신 Cue 2.0, 지금 바로 무료로 체험해 보세요</h3>
+        <p>생년월일 없이 고민 한 줄이면 터치 큐 1초 즉답 · 실전 카톡 멘트 복사 · A vs B 양자택일 배틀까지 즉시 이용 가능합니다.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener" class="btn-gold">Cue 무료 체험하기 →</a>
+        <a href="https://cue.novacell.kr/checkout?plan=pass_7d&lang=ko" target="_blank" rel="noopener" class="btn-ghost">7일 집중 패스 ₩3,900</a>
+        <a href="https://cue.novacell.kr/blueprint" target="_blank" rel="noopener" class="btn-ghost">연간 블루프린트</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>노바셀 (NovaCell)</strong> · 대표자: 김현옥 · 창시·총괄: 박창혁 박사 · 공식 웹사이트: novacell.kr · Cue 앱: cue.novacell.kr</div>
+      <div class="footer-note">
+        본 영상관 및 Cue (큐) 앱의 모든 콘텐츠는 현대인의 의사결정과 라이프 코칭을 돕는 자기 성찰·웰니스 참고 가이드이며, 의료·법률·투자 전문 자문을 대체하지 않습니다.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 영상 제작이 완료되면 video16x9 / video9x16에 MP4 파일 경로 또는 YouTube embed URL만 넣으면 즉시 극장에서 재생됩니다.
+    const CUE_EPISODES = [
+      {
+        id: "ep01", num: "EP.01", cat: "guide", catLabel: "시작 가이드 · 브랜드 론칭",
+        title: "노바셀 Cue 2.0 공식 론칭 필름",
+        hook: "\"생년월일도 긴 상담도 필요 없습니다. 고민 한 줄이면 1초 만에 답이 나옵니다.\"",
+        desc: "노바셀이 선보이는 글로벌 AI 시공간 의사결정 코치 Cue 2.0의 탄생 배경과 핵심 가치를 60초에 소개합니다.",
+        tag: "브랜드 필름 · 크로스오버",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "Cue 2.0 무료 시작하기 →",
+        poster: "https://img.youtube.com/vi/xp7vKjg7f1s/hqdefault.jpg",
+        video16x9: "https://youtu.be/xp7vKjg7f1s",
+        video9x16: "https://youtube.com/shorts/G0VyZJzwbEI"
+      },
+      {
+        id: "ep02", num: "EP.02", cat: "guide", catLabel: "1분 사용법 · 입문",
+        title: "Cue 1분 완전 정복: 음력·양력 · 출생 시각 모름 입력법",
+        hook: "\"태어난 시간을 몰라도, 음력 생일이어도 딱 10초면 내 인생 지도가 열립니다.\"",
+        desc: "음력/양력 자동 변환, '저녁 식사 후' 같은 생활 시간대 칩 선택, 첫 화면 사용법을 알기 쉽게 시연합니다.",
+        tag: "1분 튜토리얼",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "내 인생 지도 열어보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep03", num: "EP.03", cat: "demo", catLabel: "핵심 기능 시연 · 즉문즉답",
+        title: "터치 큐(Touch Cue) 1줄 즉문즉답 & 실전 멘트 1클릭 복사",
+        hook: "\"답장 어떻게 보낼지 30분째 고민 중이라면, 화면을 딱 1초만 꾹 눌러 보세요.\"",
+        desc: "1줄 고민 입력 → 터치 큐 1초 홀드 → Gemini 3.5 AI가 써주는 카톡·이메일 실전 멘트 복사 및 꼬리 질문 3턴 시연.",
+        tag: "터치 큐 · 실전 멘트",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "터치 큐 즉문즉답 해보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep04", num: "EP.04", cat: "demo", catLabel: "핵심 기능 시연 · A vs B",
+        title: "A vs B 양자택일 큐 배틀: 두 갈래 길 점수로 끝내기",
+        hook: "\"이직 오퍼 수락 vs 현 직장 연봉 협상 — 84점 대 39점, 숫자로 보면 답이 보입니다.\"",
+        desc: "두 선택지의 독립 시공간·터치 큐 점수를 나란히 비교하고 9:16 배틀 공유 카드로 저장하는 실전 시연.",
+        tag: "A vs B 큐 배틀",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "내 고민 A vs B 붙이기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep05", num: "EP.05", cat: "demo", catLabel: "핵심 기능 시연 · 블루프린트",
+        title: "12개 영역 인생 지도 & 연간 블루프린트 A4 PDF 소장법",
+        hook: "\"올해 어느 달에 승부 걸고 어느 달에 쉬어야 할지, 10챕터 리포트로 뽑아드립니다.\"",
+        desc: "현대 100세 기준 초·중·말년 흐름표, 12개월 액션 달력, A4 PDF 직접 저장 및 카카오톡 공유 방법 안내.",
+        tag: "연간 블루프린트 PDF",
+        tryUrl: "https://cue.novacell.kr/blueprint", tryLabel: "연간 블루프린트 샘플 보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep06", num: "EP.06", cat: "drama", catLabel: "2030 고민 재연 드라마",
+        title: "[재연] AI 시대, 이직 오퍼 수락할까 현 직장 남을까?",
+        hook: "\"AI 때문에 흔들리는 커리어, 연봉 15% 올린 이직 오퍼 — 진짜 옮겨도 괜찮을까?\"",
+        desc: "29세 직장인 민준의 실제 같은 이직 갈등 상황을 A vs B 큐 배틀로 30초 만에 정리하는 미니 드라마.",
+        tag: "2030 커리어 · 이직",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "이직 고민 바로 물어보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep07", num: "EP.07", cat: "drama", catLabel: "2030 고민 재연 드라마",
+        title: "[재연] 오늘 밤 먼저 카톡 보낼까, 3일 기다릴까?",
+        hook: "\"읽씹 당할까 봐 썼다 지웠다만 열 번째… Cue가 써준 한 문장으로 분위기가 바뀌었습니다.\"",
+        desc: "27세 마케터 서연이 썸·연락 타이밍을 터치 큐로 확인하고 실전 카톡 멘트를 그대로 보내는 공감 재연.",
+        tag: "2030 연애 · 연락 타이밍",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "연락 타이밍 물어보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep08", num: "EP.08", cat: "drama", catLabel: "2030 고민 재연 드라마",
+        title: "[재연] 사이드 창업 지금 런칭 vs 본업 집중 + 꼬리 질문 3턴",
+        hook: "\"퇴근 후 사이드 프로젝트, 지금 지를까 두 달 참을까? 꼬리 질문 3번으로 리스크까지 잡았습니다.\"",
+        desc: "창업·부업·단가 협상 고민에서 팩트 락 꼬리 질문 3턴으로 구체적인 조건 협상안까지 도출하는 재연.",
+        tag: "사이드 창업 · 협상",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "창업·부업 고민 풀기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep09", num: "EP.09", cat: "biz", catLabel: "비즈니스 · 관계 활용법",
+        title: "동업·부부·팀 궁합 — 파트너 시너지 & 협상 좌석 나침반",
+        hook: "\"중요한 계약 미팅, 어느 방향을 등지고 앉아야 주도권을 잡는지 아시나요?\"",
+        desc: "두 사람의 4대 시너지 지표, 공동 골든 월, 미팅·계약 시 추천 방위 나침반 실전 활용법.",
+        tag: "파트너 시너지 · 나침반",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "파트너 시너지 비교하기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep10", num: "EP.10", cat: "biz", catLabel: "비즈니스 · 컨디션 활용법",
+        title: "번아웃 끊어내는 공간 리셋 & 18일 마인드 리셋 루틴",
+        hook: "\"일이 자꾸 꼬이는 주간엔 무리하지 마세요. 하루 3분 공간 정리로 흐름을 바꿉니다.\"",
+        desc: "방어 모드 경보가 떴을 때 에너지 소모를 줄이는 공간 리셋 체크리스트와 18일 습관 트래커 활용법.",
+        tag: "공간 · 18일 리셋 루틴",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "오늘의 리셋 루틴 보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep11", num: "EP.11", cat: "case", catLabel: "실제 체험사례",
+        title: "[체험사례] 1959년생 블루프린트 & 2030 7일 집중 패스 후기",
+        hook: "\"커피 한 잔 값 3,900원 7일 패스로 큰 결정을 앞두고 마음이 훨씬 선명해졌습니다.\"",
+        desc: "세대별 실제 활용 사례(4060 연간 블루프린트 소장 + 2030 이직 주간 7일 집중 패스 활용기)를 소개합니다.",
+        tag: "체험사례 · 7일 패스",
+        tryUrl: "https://cue.novacell.kr/checkout?plan=pass_7d&lang=ko", tryLabel: "7일 집중 패스 ₩3,900 보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      },
+      {
+        id: "ep12", num: "EP.12", cat: "case", catLabel: "자주 묻는 질문 · FAQ",
+        title: "\"사주·점집 앱과 뭐가 다른가요?\" Cue FAQ TOP 5",
+        hook: "\"어려운 한자도, 겁주는 말도 0%! 현대인의 시공간 의사결정 코치 Cue의 모든 것.\"",
+        desc: "전통 점술 앱과의 차이, 무료·유료 범위, 개인정보 보호, 글로벌 도시 진태양시 원리를 1분 만에 풀어드립니다.",
+        tag: "FAQ · 신뢰 가이드",
+        tryUrl: "https://cue.novacell.kr", tryLabel: "Cue 직접 경험해 보기 →",
+        poster: "", video16x9: "", video9x16: ""
+      }
+    ];
+
+    let currentEpId = "ep01";
+    let currentFormat = "16x9";
+    let currentFilter = "all";
+
+    function toYouTubeEmbed(url) {
+      if (!url) return "";
+      const s = url.trim();
+      if (s.includes("/embed/")) return s;
+      const mShort = s.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/);
+      if (mShort) return "https://www.youtube.com/embed/" + mShort[1] + "?rel=0&modestbranding=1";
+      const mWatch = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (mWatch) return "https://www.youtube.com/embed/" + mWatch[1] + "?rel=0&modestbranding=1";
+      const mBe = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      if (mBe) return "https://www.youtube.com/embed/" + mBe[1] + "?rel=0&modestbranding=1";
+      return s;
+    }
+
+    function renderTheater() {
+      const ep = CUE_EPISODES.find(e => e.id === currentEpId) || CUE_EPISODES[0];
+      const stage = document.getElementById("videoStage");
+      stage.className = "video-stage " + (currentFormat === "9x16" ? "mode-9x16" : "mode-16x9");
+      document.getElementById("theaterTitle").textContent = ep.num + " · " + ep.title;
+      document.getElementById("theaterTag").textContent = ep.tag + " · " + (currentFormat === "9x16" ? "9:16 쇼츠" : "16:9 본편");
+      document.getElementById("btnFmt16").classList.toggle("active", currentFormat === "16x9");
+      document.getElementById("btnFmt9").classList.toggle("active", currentFormat === "9x16");
+
+      const src = currentFormat === "9x16" ? ep.video9x16 : ep.video16x9;
+      if (src && (src.includes("youtube.com") || src.includes("youtu.be"))) {
+        const embedUrl = toYouTubeEmbed(src);
+        stage.innerHTML = '<iframe src="' + embedUrl + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border:0;"></iframe>';
+      } else if (src) {
+        stage.innerHTML = '<video controls playsinline preload="metadata" poster="' + (ep.poster || '') + '"><source src="' + src + '" type="video/mp4" /></video>';
+      } else {
+        stage.innerHTML =
+          '<div class="stage-preview">' +
+            '<span class="preview-badge">' + ep.num + ' · ' + (currentFormat === "9x16" ? "9:16 쇼츠" : "16:9 본편") + ' · Google Flow AI 제작 라인업</span>' +
+            '<div class="preview-hook">' + ep.hook + '</div>' +
+            '<div class="preview-desc">' + ep.desc + '</div>' +
+            '<div class="preview-cta-row">' +
+              '<a class="btn-gold" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    function playEpisode(epId, fmt) {
+      currentEpId = epId;
+      currentFormat = fmt;
+      renderTheater();
+      renderGrid();
+      document.getElementById("cueTheater").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function switchFormat(fmt) {
+      currentFormat = fmt;
+      renderTheater();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("epGrid");
+      const list = currentFilter === "all" ? CUE_EPISODES : CUE_EPISODES.filter(e => e.cat === currentFilter);
+      grid.innerHTML = list.map(ep => {
+        const isPlaying = ep.id === currentEpId;
+        return (
+          '<article class="ep-card ' + (isPlaying ? 'playing' : '') + '">' +
+            '<div class="ep-thumb" onclick="playEpisode(\'' + ep.id + '\', \'16x9\')">' +
+              (ep.poster ? '<img src="' + ep.poster + '" alt="' + ep.title + '" />' : '') +
+              '<span class="ep-num-pill">' + ep.num + ' · ' + (ep.video16x9 ? '재생 가능' : '시즌 1 라인업') + '</span>' +
+              '<div class="ep-thumb-hook">' + ep.hook + '</div>' +
+            '</div>' +
+            '<div class="ep-body">' +
+              '<div class="ep-cat-tag">' + ep.catLabel + '</div>' +
+              '<h4>' + ep.title + '</h4>' +
+              '<p>' + ep.desc + '</p>' +
+              '<div class="ep-btn-row">' +
+                '<button type="button" class="btn-navy" onclick="playEpisode(\'' + ep.id + '\', \'16x9\')">16:9 본편</button>' +
+                '<button type="button" class="btn-emerald" onclick="playEpisode(\'' + ep.id + '\', \'9x16\')">9:16 쇼츠</button>' +
+              '</div>' +
+              '<a class="ep-try-link" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    document.getElementById("filterPills").addEventListener("click", function (e) {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentFilter = btn.getAttribute("data-cat");
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderGrid();
+    });
+
+    renderTheater();
+    renderGrid();
+  </script>
+</body>
+</html>

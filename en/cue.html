@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cue Official Video Hub | Demos, 20s-30s Stories & Guides — NovaCell</title>
+  <meta name="description" content="Official NovaCell Cue 2.0 Video & Story Hub — watch 16:9 main guides and 9:16 mobile shorts for Touch Cue Instant Q&A, A vs B Cue Battle, and the Annual Life Blueprint." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #040b16;
+      --navy-900: #08152c;
+      --gold-300: #fde68a;
+      --gold-400: #f0be6b;
+      --gold-500: #c9923a;
+      --emerald-500: #10b981;
+      --bg-page: #f8fafc;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+    .nc-top-bar {
+      background: linear-gradient(90deg, #040812 0%, #0a162b 100%);
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(240,190,107,0.18);
+    }
+    .nc-top-inner {
+      max-width: 1240px; margin: 0 auto; padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .nc-top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .nc-top-links a:hover { color: var(--gold-300); }
+    .nc-top-cta {
+      padding: 4px 12px; border-radius: 999px; background: var(--gold-500);
+      color: var(--navy-900); font-weight: 800; font-size: 11.5px;
+    }
+    .header-main {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 16, 35, 0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 204, 102, 0.24);
+    }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid rgba(240,190,107,0.7); }
+    .brand-title { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 11px; color: var(--gold-400); font-weight: 700; }
+    .nav-capsule {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px;
+      border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-item { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.82); }
+    .nav-item.active { background: rgba(201,146,58,0.24); color: var(--gold-300); border: 1px solid rgba(240,190,107,0.55); }
+    .lang-pill { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid rgba(240,190,107,0.4); font-size: 11.5px; font-weight: 800; }
+    .lang-pill a { padding: 6px 11px; color: rgba(255,255,255,0.75); }
+    .lang-pill a.cur { background: var(--gold-400); color: var(--navy-900); }
+    .hero-sec { background: radial-gradient(circle at 20% 10%, #163362 0%, #08152c 55%, #040b16 100%); color: #fff; padding: 40px 20px 56px; }
+    .hero-inner { max-width: 1140px; margin: 0 auto; }
+    .hero-head { text-align: center; margin-bottom: 28px; }
+    .ip-pill { display: inline-flex; padding: 6px 16px; border-radius: 999px; background: rgba(240,190,107,0.14); border: 1px solid rgba(240,190,107,0.45); color: var(--gold-300); font-size: 12px; font-weight: 800; }
+    .hero-head h1 { margin-top: 14px; font-size: clamp(24px, 3.6vw, 38px); font-weight: 900; line-height: 1.25; }
+    .hero-head p { margin: 10px auto 0; max-width: 720px; font-size: 14.5px; color: rgba(255,255,255,0.8); }
+    .theater-card { background: rgba(11, 23, 48, 0.9); border: 1.5px solid rgba(56, 189, 248, 0.42); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .theater-top { padding: 14px 20px; background: rgba(4, 11, 22, 0.65); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .theater-title { font-size: 15px; font-weight: 800; color: var(--gold-300); }
+    .fmt-tabs { display: inline-flex; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 12px; }
+    .fmt-btn { border: 0; background: transparent; color: rgba(255,255,255,0.75); padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .fmt-btn.active { background: var(--gold-500); color: var(--navy-900); }
+    .stage-wrap { padding: 20px; background: #040914; display: flex; justify-content: center; align-items: center; min-height: 360px; }
+    .video-stage { width: 100%; position: relative; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #0d2040 0%, #152f59 100%); }
+    .video-stage.mode-16x9 { aspect-ratio: 16 / 9; max-width: 960px; }
+    .video-stage.mode-9x16 { max-width: 325px; aspect-ratio: 9 / 16; border: 4px solid #334155; border-radius: 26px; }
+    .video-stage video, .video-stage iframe { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .stage-preview { width: 100%; height: 100%; padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at 30% 20%, rgba(201,146,58,0.22), transparent 55%), linear-gradient(145deg, #0b1c38 0%, #163360 100%); }
+    .preview-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.5); color: #6ee7b7; font-size: 11px; font-weight: 800; }
+    .preview-hook { margin-top: 14px; max-width: 640px; font-size: clamp(16px, 2.2vw, 22px); font-weight: 800; color: #fff; line-height: 1.4; }
+    .preview-desc { margin-top: 10px; max-width: 580px; font-size: 13px; color: rgba(255,255,255,0.82); }
+    .btn-gold { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 12px; background: var(--gold-500); color: var(--navy-900); font-size: 13px; font-weight: 800; margin-top: 18px; }
+    .btn-ghost { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; font-size: 12.5px; font-weight: 700; }
+    .theater-caption { padding: 13px 20px; background: rgba(4, 11, 22, 0.72); border-top: 1px solid rgba(255,255,255,0.09); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12.5px; color: rgba(255,255,255,0.8); }
+    .lib-sec { max-width: 1200px; margin: 0 auto; padding: 52px 20px 64px; }
+    .sec-head { text-align: center; margin-bottom: 26px; }
+    .sec-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 800; }
+    .sec-head h2 { margin-top: 10px; font-size: clamp(21px, 3vw, 30px); font-weight: 900; color: var(--navy-900); }
+    .filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
+    .filter-btn { border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--gold-300); }
+    .ep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 980px) { .ep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .ep-grid { grid-template-columns: 1fr; } }
+    .ep-card { background: #fff; border: 1.5px solid var(--border-light); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .ep-card.playing { border: 2.5px solid var(--emerald-500); }
+    .ep-thumb { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0d2040 0%, #1d3e72 100%); cursor: pointer; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .ep-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+    .ep-num-pill { position: relative; z-index: 2; align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: rgba(4, 11, 22, 0.82); border: 1px solid rgba(240,190,107,0.65); color: var(--gold-300); font-size: 11px; font-weight: 800; }
+    .ep-thumb-hook { position: relative; z-index: 2; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); line-height: 1.35; }
+    .ep-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .ep-cat-tag { font-size: 11px; font-weight: 800; color: #0d9488; }
+    .ep-body h4 { margin-top: 5px; font-size: 15.5px; font-weight: 800; color: var(--navy-900); }
+    .ep-body p { margin-top: 6px; font-size: 12.5px; color: var(--text-sub); flex: 1; }
+    .ep-btn-row { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-navy, .btn-emerald { border: 0; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; color: #fff; }
+    .btn-navy { background: var(--navy-900); }
+    .btn-emerald { background: #059669; }
+    .ep-try-link { margin-top: 8px; display: block; text-align: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #e2d5bc; background: #fdfaf3; color: #7c5210; font-size: 12px; font-weight: 800; }
+    footer { background: var(--navy-950); color: rgba(255,255,255,0.72); padding: 36px 20px; font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="nc-top-bar">
+    <div class="nc-top-inner">
+      <div class="nc-top-links">
+        <span>NovaCell Global Ecosystem</span>
+        <a href="index.html">NovaCell Home</a>
+        <a href="https://novavolt.novacell.kr/archive" target="_blank" rel="noopener">NovaVolt Archive</a>
+        <a href="https://www.youtube.com/@lifestyletv365" target="_blank" rel="noopener">YouTube @lifestyletv365</a>
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener">Cue 2.0 App</a>
+      </div>
+      <a class="nc-top-cta" href="https://cue.novacell.kr" target="_blank" rel="noopener">Try Cue Free →</a>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="header-inner">
+      <a href="cue.html" class="brand-box">
+        <img src="https://cue.novacell.kr/cue-logo.png" alt="Cue by NovaCell" class="brand-logo-img" />
+        <div>
+          <div class="brand-title">Cue Official Video Hub</div>
+          <div class="brand-sub">NovaCell AI Chrono-Spatial Decision Coach</div>
+        </div>
+      </a>
+      <nav class="nav-capsule">
+        <a href="index.html" class="nav-item">NovaCell Home</a>
+        <a href="https://novavolt.novacell.kr/archive" target="_blank" rel="noopener" class="nav-item">NovaVolt Hub</a>
+        <a href="cue.html" class="nav-item active">Cue Video Hub</a>
+        <a href="https://cue.novacell.kr" target="_blank" rel="noopener" class="nav-item">Launch Cue</a>
+        <a href="https://cue.novacell.kr/blueprint" target="_blank" rel="noopener" class="nav-item">Annual Blueprint</a>
+      </nav>
+      <div class="lang-pill">
+        <a href="../ko/cue.html">한글</a>
+        <a href="cue.html" class="cur">ENG</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-sec">
+    <div class="hero-inner">
+      <div class="hero-head">
+        <div class="ip-pill">OFFICIAL CUE 2.0 VIDEO &amp; STORY HUB · 12 MAIN (16:9) + 12 SHORTS (9:16)</div>
+        <h1>Cue Cinema Lounge — Demos, 20s-30s Stories &amp; Real Cases</h1>
+        <p>Select <strong>[16:9 Main]</strong> or <strong>[9:16 Shorts]</strong> on any episode below to watch instantly, then try the exact feature live in Cue.</p>
+      </div>
+      <div class="theater-card" id="cueTheater">
+        <div class="theater-top">
+          <div class="theater-title" id="theaterTitle">EP.01 · Cue 2.0 Official Launch Film</div>
+          <div class="fmt-tabs">
+            <button type="button" class="fmt-btn active" id="btnFmt16" onclick="switchFormat('16x9')">16:9 Wide Main</button>
+            <button type="button" class="fmt-btn" id="btnFmt9" onclick="switchFormat('9x16')">9:16 Mobile Shorts</button>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <div class="video-stage mode-16x9" id="videoStage"></div>
+        </div>
+        <div class="theater-caption">
+          <span>Optimized for YouTube, Reels, TikTok &amp; Mobile Sharing</span>
+          <span style="color:#6ee7b7;font-weight:800;" id="theaterTag">Cue 2.0 · Touch Cue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="lib-sec">
+    <div class="sec-head">
+      <span class="sec-badge">SEASON 01 · EPISODE 01 ~ 12</span>
+      <h2>Explore Cue by Category</h2>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="filter-btn active" data-cat="all">All (12 Episodes)</button>
+      <button type="button" class="filter-btn" data-cat="guide">Quick Guides (2)</button>
+      <button type="button" class="filter-btn" data-cat="demo">Live Demos (3)</button>
+      <button type="button" class="filter-btn" data-cat="drama">20s-30s Dramas (3)</button>
+      <button type="button" class="filter-btn" data-cat="biz">Business &amp; Reset (2)</button>
+      <button type="button" class="filter-btn" data-cat="case">Cases &amp; FAQ (2)</button>
+    </div>
+    <div class="ep-grid" id="epGrid"></div>
+  </main>
+
+  <footer>
+    NovaCell Global · Official Cue 2.0 Video Hub · Decision coaching &amp; wellness reference only (not medical, legal, or financial advice).
+  </footer>
+
+  <script>
+    const CUE_EPISODES = [
+      { id:"ep01", num:"EP.01", cat:"guide", catLabel:"Launch Film", title:"Cue 2.0 Global Launch Film", hook:"\"No birth chart needed. One line, one touch, instant clarity.\"", desc:"Meet Cue 2.0 — NovaCell's AI chrono-spatial decision coach built for fast modern choices.", tag:"Launch Film", tryUrl:"https://cue.novacell.kr", tryLabel:"Try Cue Free →", poster:"https://img.youtube.com/vi/xp7vKjg7f1s/hqdefault.jpg", video16x9:"https://youtu.be/xp7vKjg7f1s", video9x16:"https://youtube.com/shorts/G0VyZJzwbEI" },
+      { id:"ep02", num:"EP.02", cat:"guide", catLabel:"1-Min Tutorial", title:"1-Min Quickstart: Solar/Lunar & Unknown Birth Time", hook:"\"Don't know your exact birth hour? Start your Life Map in 10 seconds.\"", desc:"How to pick Solar/Lunar dates, lifestyle time chips, and explore your 12 life domains.", tag:"Quickstart", tryUrl:"https://cue.novacell.kr", tryLabel:"Open Life Map →", video16x9:"", video9x16:"" },
+      { id:"ep03", num:"EP.03", cat:"demo", catLabel:"Live Demo", title:"Touch Cue Instant Q&A + Copy-Ready Message Script", hook:"\"Stuck drafting a message for 30 minutes? Hold Touch Cue for 1 second.\"", desc:"Live demo of 1-line Instant Q&A, Gemini 3.5 copy-ready scripts, and 3-turn follow-up chat.", tag:"Touch Cue", tryUrl:"https://cue.novacell.kr", tryLabel:"Try Instant Q&A →", video16x9:"", video9x16:"" },
+      { id:"ep04", num:"EP.04", cat:"demo", catLabel:"Live Demo", title:"A vs B Cue Battle: Score Your Two Paths Side by Side", hook:"\"84 vs 39 — see which path has stronger momentum right now.\"", desc:"Compare job offers, contracts, or moves with independent timing scores and a 9:16 share card.", tag:"A vs B Battle", tryUrl:"https://cue.novacell.kr", tryLabel:"Run A vs B Battle →", video16x9:"", video9x16:"" },
+      { id:"ep05", num:"EP.05", cat:"demo", catLabel:"Live Demo", title:"12-Domain Life Map & Printable Annual Blueprint PDF", hook:"\"Know your peak months and rest months in a 10-chapter A4 PDF.\"", desc:"Explore the 100-year calibrated life curve, 12-month action calendar, and instant PDF export.", tag:"Annual Blueprint", tryUrl:"https://cue.novacell.kr/blueprint", tryLabel:"Preview Blueprint →", video16x9:"", video9x16:"" },
+      { id:"ep06", num:"EP.06", cat:"drama", catLabel:"20s-30s Story", title:"[Story] Accept the AI Startup Offer or Negotiate & Stay?", hook:"\"A 15% raise at an AI startup vs staying put — how Minjun decided in 30 seconds.\"", desc:"Realistic career crossroads dramatized and solved with A vs B Cue Battle.", tag:"Career Pivot", tryUrl:"https://cue.novacell.kr", tryLabel:"Test Career Choice →", video16x9:"", video9x16:"" },
+      { id:"ep07", num:"EP.07", cat:"drama", catLabel:"20s-30s Story", title:"[Story] Text First Tonight or Wait 3 Days?", hook:"\"Deleted the draft ten times — then Cue wrote the exact natural opener.\"", desc:"How Seoyeon used Touch Cue's copy-ready script to break the ice effortlessly.", tag:"Dating & Texting", tryUrl:"https://cue.novacell.kr", tryLabel:"Check Timing Now →", video16x9:"", video9x16:"" },
+      { id:"ep08", num:"EP.08", cat:"drama", catLabel:"20s-30s Story", title:"[Story] Launch Side Hustle Now vs Prep 2 More Months", hook:"\"Three follow-up turns uncovered the exact safer pilot plan.\"", desc:"Fact-locked 3-turn follow-up coaching for founders balancing a day job and side launch.", tag:"Side Hustle", tryUrl:"https://cue.novacell.kr", tryLabel:"Ask Cue Now →", video16x9:"", video9x16:"" },
+      { id:"ep09", num:"EP.09", cat:"biz", catLabel:"Business Guide", title:"Partner Synergy & Negotiation Seating Compass", hook:"\"Which direction should you face in a high-stakes contract meeting?\"", desc:"4-pillar partner compatibility, shared golden months, and live seating compass guide.", tag:"Partner Synergy", tryUrl:"https://cue.novacell.kr", tryLabel:"Check Synergy →", video16x9:"", video9x16:"" },
+      { id:"ep10", num:"EP.10", cat:"biz", catLabel:"Wellness Reset", title:"Space Reset & 18-Day Mind Reset Routine", hook:"\"Feeling burnout? A 3-minute spatial reset shifts your weekly momentum.\"", desc:"How Cue's Defensive Rest guardrail and 18-day habit tracker prevent decision fatigue.", tag:"Reset Routine", tryUrl:"https://cue.novacell.kr", tryLabel:"Start Reset Routine →", video16x9:"", video9x16:"" },
+      { id:"ep11", num:"EP.11", cat:"case", catLabel:"Real Stories", title:"[Case Study] 7-Day Focus Pass ($3.99) & Blueprint Stories", hook:"\"For the price of one coffee, my biggest decision week felt crystal clear.\"", desc:"Real stories from 20s professionals using the 7-Day Pass and 60s leaders printing Blueprints.", tag:"Case Studies", tryUrl:"https://cue.novacell.kr/checkout?plan=pass_7d&lang=en", tryLabel:"See 7-Day Pass ($3.99) →", video16x9:"", video9x16:"" },
+      { id:"ep12", num:"EP.12", cat:"case", catLabel:"FAQ", title:"\"How Is Cue Different From Fortune Apps?\" Top 5 FAQs", hook:"\"Zero jargon, zero fear-mongering — pure modern timing & AI coaching.\"", desc:"Everything about True Solar Time, privacy, free vs Pro plans, and global city support.", tag:"FAQ", tryUrl:"https://cue.novacell.kr", tryLabel:"Experience Cue →", video16x9:"", video9x16:"" }
+    ];
+    let currentEpId = "ep01", currentFormat = "16x9", currentFilter = "all";
+    function toYouTubeEmbed(url) {
+      if (!url) return "";
+      const s = url.trim();
+      if (s.includes("/embed/")) return s;
+      const mShort = s.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/);
+      if (mShort) return "https://www.youtube.com/embed/" + mShort[1] + "?rel=0&modestbranding=1";
+      const mWatch = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (mWatch) return "https://www.youtube.com/embed/" + mWatch[1] + "?rel=0&modestbranding=1";
+      const mBe = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      if (mBe) return "https://www.youtube.com/embed/" + mBe[1] + "?rel=0&modestbranding=1";
+      return s;
+    }
+    function renderTheater() {
+      const ep = CUE_EPISODES.find(e => e.id === currentEpId) || CUE_EPISODES[0];
+      const stage = document.getElementById("videoStage");
+      stage.className = "video-stage " + (currentFormat === "9x16" ? "mode-9x16" : "mode-16x9");
+      document.getElementById("theaterTitle").textContent = ep.num + " · " + ep.title;
+      document.getElementById("theaterTag").textContent = ep.tag + " · " + currentFormat;
+      document.getElementById("btnFmt16").classList.toggle("active", currentFormat === "16x9");
+      document.getElementById("btnFmt9").classList.toggle("active", currentFormat === "9x16");
+      const src = currentFormat === "9x16" ? ep.video9x16 : ep.video16x9;
+      if (src && (src.includes("youtube.com") || src.includes("youtu.be"))) {
+        stage.innerHTML = '<iframe src="' + toYouTubeEmbed(src) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border:0;"></iframe>';
+      } else if (src) {
+        stage.innerHTML = '<video controls playsinline><source src="' + src + '" type="video/mp4" /></video>';
+      } else {
+        stage.innerHTML = '<div class="stage-preview"><span class="preview-badge">' + ep.num + ' · ' + currentFormat + ' · Season 1 Lineup</span><div class="preview-hook">' + ep.hook + '</div><div class="preview-desc">' + ep.desc + '</div><a class="btn-gold" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a></div>';
+      }
+    }
+    function playEpisode(id, fmt) { currentEpId = id; currentFormat = fmt; renderTheater(); renderGrid(); document.getElementById("cueTheater").scrollIntoView({ behavior:"smooth", block:"center" }); }
+    function switchFormat(fmt) { currentFormat = fmt; renderTheater(); }
+    function renderGrid() {
+      const list = currentFilter === "all" ? CUE_EPISODES : CUE_EPISODES.filter(e => e.cat === currentFilter);
+      document.getElementById("epGrid").innerHTML = list.map(ep =>
+        '<article class="ep-card ' + (ep.id === currentEpId ? 'playing' : '') + '">' +
+          '<div class="ep-thumb" onclick="playEpisode(\'' + ep.id + '\',\'16x9\')">' + (ep.poster ? '<img src="' + ep.poster + '" alt="' + ep.title + '" />' : '') + '<span class="ep-num-pill">' + ep.num + (ep.video16x9 ? ' · PLAYABLE' : '') + '</span><div class="ep-thumb-hook">' + ep.hook + '</div></div>' +
+          '<div class="ep-body"><div class="ep-cat-tag">' + ep.catLabel + '</div><h4>' + ep.title + '</h4><p>' + ep.desc + '</p>' +
+          '<div class="ep-btn-row"><button class="btn-navy" onclick="playEpisode(\'' + ep.id + '\',\'16x9\')">16:9 Main</button><button class="btn-emerald" onclick="playEpisode(\'' + ep.id + '\',\'9x16\')">9:16 Shorts</button></div>' +
+          '<a class="ep-try-link" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a></div></article>'
+      ).join("");
+    }
+    document.getElementById("filterPills").addEventListener("click", function(e) {
+      const btn = e.target.closest(".filter-btn"); if (!btn) return;
+      currentFilter = btn.getAttribute("data-cat");
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderGrid();
+    });
+    renderTheater(); renderGrid();
+  </script>
+</body>
+</html>
