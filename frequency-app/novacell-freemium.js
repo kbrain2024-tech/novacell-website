@@ -50,6 +50,16 @@
                localStorage.getItem('novacell_vip_pass') === 'true';
       } catch (e) { return false; }
     })(), // 기본 Freemium 모드 (무료 3종 체험 + VIP 5종 및 고급기능 잠금)
+    cueSource: (function() {
+      try { return sessionStorage.getItem('novacell_from_cue') === 'true'; } catch (e) { return false; }
+    })(),
+    cueRifeUnlockedAll: (function() {
+      try {
+        const exp = Number(sessionStorage.getItem('novacell_cue_rife_exp') || '0');
+        return exp > Math.floor(Date.now() / 1000);
+      } catch (e) { return false; }
+    })(),
+    cueFreeCodes: ['001', '018', '020', '072'],
     currentTab: 'tab-presets',
     activePresetKey: null,
     activePreset: null,
@@ -812,11 +822,15 @@
 
     const isEngPlaying = window.engine && window.engine.isPlaying;
     const isVip = Boolean(window.NovaCellStudio && window.NovaCellStudio.isVip);
+    const isCueAll = Boolean(window.NovaCellStudio && window.NovaCellStudio.cueRifeUnlockedAll);
+    const isCueSource = Boolean(window.NovaCellStudio && window.NovaCellStudio.cueSource);
+    const cueFreeList = (window.NovaCellStudio && window.NovaCellStudio.cueFreeCodes) || ['001', '018', '020', '072'];
 
     const cardsHtml = filteredKeys.map(code => {
       const item = recipes[code];
-      const isFree = (code === '001');
-      const isLocked = !isFree && !isVip;
+      const isCueBonusFree = isCueSource && cueFreeList.includes(code) && code !== '001';
+      const isFree = (code === '001') || isCueBonusFree;
+      const isLocked = !isFree && !isVip && !isCueAll;
       const isPlayingThis = isEngPlaying && (window.activeRife100Code === code);
       const catLabel = typeof window.getBilingualRifeCatLabel === 'function'
         ? window.getBilingualRifeCatLabel(item.category)
@@ -845,8 +859,12 @@
       const freqChipsHtml = showFreqs.map(f => `<span class="freq-chip">${f}Hz</span>`).join('') +
         (moreCount > 0 ? `<span class="freq-chip-more">+${moreCount}${isEn ? ' more' : '개'}</span>` : '');
 
-      const tierBadgeHtml = isFree
+      const tierBadgeHtml = isCueBonusFree
+        ? `<span class="nc-tier-badge free-trial">✨ ${isEn ? 'Cue Member Free' : 'Cue 회원 무료'}</span>`
+        : isFree
         ? `<span class="nc-tier-badge free-trial">🌿 ${isEn ? 'Free Trial' : '무료 체험 가능'}</span>`
+        : (!isVip && isCueAll)
+        ? `<span class="nc-tier-badge vip-unlocked">👑 ${isEn ? 'Cue Pro Unlocked' : 'Cue Pro 전체 개방'}</span>`
         : `<span class="nc-tier-badge ${isLocked ? 'vip-locked' : 'vip-unlocked'}">${isLocked ? '🔒' : '👑'} ${isEn ? '1-Year Pass VIP' : '1년 패스 VIP'}</span>`;
 
       const playBtnText = isPlayingThis
@@ -901,8 +919,12 @@
     const recipe = recipes[code];
     if (!recipe) return;
 
-    // 무료 체험 가능: Code 001 (이너 피스) 외에는 1년 패스 VIP 잠금
-    if (code !== '001' && !window.NovaCellStudio.isVip) {
+    // 무료 체험 가능: Code 001 + (Cue 앱 유입 시 추천 4종) + (Cue Pro 서명 패스 시 힐링 코드 100종 전체 개방)
+    const isCueAll = Boolean(window.NovaCellStudio && window.NovaCellStudio.cueRifeUnlockedAll);
+    const isCueSource = Boolean(window.NovaCellStudio && window.NovaCellStudio.cueSource);
+    const cueFreeList = (window.NovaCellStudio && window.NovaCellStudio.cueFreeCodes) || ['001', '018', '020', '072'];
+    const isAllowedByCue = isCueAll || (isCueSource && cueFreeList.includes(code));
+    if (code !== '001' && !window.NovaCellStudio.isVip && !isAllowedByCue) {
       openVipModal(recipe.title || `Code ${code}`);
       return;
     }
@@ -1708,6 +1730,27 @@
       stickyAmbient.oninput = (e) => window.setGlobalAmbientVolume(parseFloat(e.target.value));
     }
 
+    // Cue 앱 직행 딥링크(?from=cue&tab=rife100&cue_pass=...) 처리
+    const urlParams = new URLSearchParams(window.location.search);
+    const fromCue = urlParams.get('from') === 'cue';
+    const requestedTab = urlParams.get('tab');
+    const requestedLang = urlParams.get('lang');
+    const cuePassToken = urlParams.get('cue_pass');
+
+    if (fromCue) {
+      window.NovaCellStudio.cueSource = true;
+      try {
+        sessionStorage.setItem('novacell_from_cue', 'true');
+        sessionStorage.setItem('novacell_gate_dismissed', 'true');
+      } catch (e) {}
+    }
+
+    if ((requestedLang === 'en' || requestedLang === 'ko') && typeof window.applyLanguage === 'function') {
+      try {
+        window.applyLanguage(requestedLang);
+      } catch (e) {}
+    }
+
     // NovaCell 100 및 NovaCell VIP 전용 페이지 사전 렌더링
     if (typeof renderRife100Page === 'function') {
       renderRife100Page('all', '');
@@ -1716,16 +1759,28 @@
       renderVipPage('all', '');
     }
 
-    // 기본 탭 활성화 (tab-presets)
-    switchTab('tab-presets');
+    // 초기 탭 활성화 (Cue 직행 요청 시 힐링 코드 탭으로 바로 이동)
+    const tabMap = {
+      rife100: 'tab-rife100',
+      'healing-code': 'tab-rife100',
+      'tab-rife100': 'tab-rife100',
+      care: 'tab-care',
+      'tab-care': 'tab-care',
+      presets: 'tab-presets',
+      'tab-presets': 'tab-presets',
+    };
+    const initialTab = (requestedTab && tabMap[requestedTab]) ? tabMap[requestedTab] : (fromCue ? 'tab-rife100' : 'tab-presets');
+    switchTab(initialTab);
 
-    // 메인 대문 초기 상태 연동 (최초 방문 시 대문 노출, 닫기 후에는 버튼 클릭으로 재오픈)
+    // 메인 대문 초기 상태 연동 (Cue 직행 유입 또는 닫기 이력 시 대문 생략하고 바로 입장)
     const gate = document.getElementById('welcome-cover-screen');
     if (gate) {
-      let dismissed = false;
-      try {
-        dismissed = sessionStorage.getItem('novacell_gate_dismissed') === 'true';
-      } catch (e) {}
+      let dismissed = fromCue || Boolean(requestedTab);
+      if (!dismissed) {
+        try {
+          dismissed = sessionStorage.getItem('novacell_gate_dismissed') === 'true';
+        } catch (e) {}
+      }
       if (dismissed) {
         gate.classList.add('closed');
         document.body.style.overflow = '';
@@ -1733,6 +1788,42 @@
         gate.classList.remove('closed');
         document.body.style.overflow = 'hidden';
       }
+    }
+
+    // Cue Pro 서명 패스 검증 -> 검증 통과 시 힐링 코드 100종 전체 자동 개방
+    if (cuePassToken) {
+      try {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('cue_pass');
+        window.history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search);
+      } catch (e) {}
+
+      fetch(`https://api.cue.novacell.kr/api/v1/billing/studio-pass/verify?token=${encodeURIComponent(cuePassToken)}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.valid && data.healing_codes_all_unlocked) {
+            window.NovaCellStudio.cueRifeUnlockedAll = true;
+            try {
+              const exp = Number(data.expires_at_unix || (Math.floor(Date.now() / 1000) + 86400));
+              sessionStorage.setItem('novacell_cue_rife_exp', String(exp));
+            } catch (e) {}
+            if (typeof window.renderRife100Page === 'function') {
+              window.renderRife100Page(window.currentRifeCat || 'all', window.currentRifeSearch || '');
+            }
+            if (typeof showToast === 'function') {
+              const isEn = window.currentLang === 'en';
+              showToast(isEn
+                ? '👑 Cue Pro verified — all 100 Healing Codes unlocked!'
+                : '👑 Cue Pro 회원 인증 완료 — 힐링 코드 100종이 모두 개방되었습니다!');
+            }
+          }
+        })
+        .catch(() => {});
+    } else if (fromCue && typeof showToast === 'function') {
+      const isEn = window.currentLang === 'en';
+      showToast(isEn
+        ? '✨ Welcome from Cue — 4 curated Healing Codes (001·018·020·072) unlocked!'
+        : '✨ Cue 앱 회원 환영 — 추천 힐링 코드 4종(001·018·020·072)이 무료 개방되었습니다!');
     }
 
     // ESC 키 입력 시 대문 닫기
