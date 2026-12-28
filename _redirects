@@ -3,8 +3,9 @@
 # ===================================================
 
 # 1. SEO Static Files (v26 SEO Fix)
-/robots.txt    /robots.txt   200
-/sitemap.xml   /sitemap.xml  200
+/robots.txt                     /robots.txt                     200
+/sitemap.xml                    /sitemap.xml                    200
+/googled9f6003fb66747fd.html    /googled9f6003fb66747fd.html    200
 
 # 2. Healing Points Sub-pages & Direct Routes (High Priority)
 https://healing.novacell.kr/healing-app/bio-point*   /healing-app/bio-point.html  200!
