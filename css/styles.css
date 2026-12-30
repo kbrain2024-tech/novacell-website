@@ -2786,3 +2786,177 @@ body {
     justify-content: center;
   }
 }
+
+/* Device Email Quote Consultation Card (Replaces Fixed Price Boxes) */
+.device-inquiry-card {
+  margin: 20px 0 22px;
+  padding: 22px 24px;
+  border: 1.5px solid #d8a624;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffbf2 0%, #ffffff 58%, #f5f9fe 100%);
+  box-shadow: 0 12px 30px rgba(12, 35, 66, 0.08);
+}
+.device-inquiry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.device-inquiry-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9e6b00;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.device-inquiry-eyebrow i {
+  font-size: 1.08rem;
+  color: #c88e11;
+}
+.device-inquiry-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(16, 46, 83, 0.07);
+  color: #163d68;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.device-inquiry-email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px solid rgba(216, 166, 36, 0.38);
+  border-radius: 14px;
+  background: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(176, 120, 0, 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.device-inquiry-email-box:hover {
+  transform: translateY(-2px);
+  border-color: #d8a624;
+  box-shadow: 0 8px 22px rgba(176, 120, 0, 0.14);
+}
+.device-inquiry-email-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.device-inquiry-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b2343 0%, #173f73 100%);
+  color: #f7ce68;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.device-inquiry-email-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #627188;
+  margin-bottom: 2px;
+}
+.device-inquiry-email-addr {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+  font-weight: 800;
+  color: #092242;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.system-card-body .device-inquiry-card {
+  padding: 18px 20px;
+}
+.system-card-body .device-inquiry-email-box {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.system-card-body .device-inquiry-email-addr {
+  font-size: 1.24rem;
+}
+.system-card-body .device-inquiry-email-cta {
+  width: 100%;
+  justify-content: center;
+}
+.device-inquiry-email-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d79e22 0%, #b57c08 100%);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.device-inquiry-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.device-inquiry-scope-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(234, 241, 248, 0.72);
+  border: 1px solid rgba(203, 216, 231, 0.65);
+}
+.device-inquiry-scope-item i {
+  margin-top: 2px;
+  color: #163d68;
+  font-size: 1.08rem;
+  flex-shrink: 0;
+}
+.device-inquiry-scope-item strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #0c2649;
+  margin-bottom: 2px;
+}
+.device-inquiry-scope-item span {
+  display: block;
+  font-size: 0.79rem;
+  color: #53657d;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  .device-inquiry-card {
+    padding: 18px 16px;
+  }
+  .device-inquiry-email-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+  .device-inquiry-email-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .device-inquiry-scope {
+    grid-template-columns: 1fr;
+  }
+}
