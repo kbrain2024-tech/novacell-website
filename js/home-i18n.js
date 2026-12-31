@@ -142,16 +142,16 @@
 
   var directLink = document.getElementById('directLanguageLink');
   if (directLink) {
-    directLink.href = 'index.html';
+    directLink.href = '/en/';
     directLink.textContent = 'EN (English)';
   }
 
-  document.querySelectorAll('.brand-logo[href="index.html"]').forEach(function (link) {
-    link.href = 'index.html?lang=ko';
+  document.querySelectorAll('.brand-logo[href="/en/"], .brand-logo[href="index.html"]').forEach(function (link) {
+    link.href = '/ko/';
   });
 
-  document.querySelectorAll('a[href="reflex-guide.html"]').forEach(function (link) {
-    link.href = '../ko/reflex-therapy-guide.html';
+  document.querySelectorAll('a[href="reflex-guide.html"], a[href="reflex-therapy-guide.html"]').forEach(function (link) {
+    link.href = '/ko/reflex-therapy-guide';
   });
 
   var currentText = document.querySelector('.current-lang-text');

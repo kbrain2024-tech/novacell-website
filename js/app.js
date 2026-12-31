@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const item = document.createElement('li');
     item.className = 'dropdown-item device-price-nav-item';
     const link = document.createElement('a');
-    link.href = 'index.html#device-purchase';
+    link.href = isKorean ? '/ko/#device-purchase' : '/en/#device-purchase';
     link.textContent = isKorean ? '공식 의료기기 가격·구매안내' : 'Official Device Price & Purchase';
     item.appendChild(link);
     systemDropdown.appendChild(item);

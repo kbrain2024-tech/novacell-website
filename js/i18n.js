@@ -12,49 +12,53 @@
   var isKoreanView = isKoreanDirectory || queryLanguage === 'ko';
 
   var pageMap = {
-    'index.html': 'index.html',
-    'how-it-works.html': 'how-it-works.html',
-    'what-is-voltage.html': 'what-is-voltage.html',
-    'system.html': 'system.html',
-    'novacell-therapy.html': 'novacell-therapy.html',
-    'why-novacell.html': 'why-novacell.html',
-    'protocols.html': 'protocols.html',
-    'audience-solutions.html': 'audience-solutions.html',
-    'chronic-pain.html': 'chronic-pain.html',
-    'energy-support.html': 'energy-support.html',
-    'nervous-system.html': 'nervous-system.html',
-    'inflammation-support.html': 'inflammation-support.html',
-    'sleep-support.html': 'sleep-support.html',
-    'recovery-support.html': 'recovery-support.html',
-    'education.html': 'education.html',
-    'events.html': 'events.html',
-    'contact.html': 'contact.html',
-    'faq.html': 'faq.html',
-    'videos.html': 'videos.html',
-    'resources.html': 'resources.html'
+    'index.html': '',
+    'audience-solutions.html': 'audience-solutions',
+    'bookstore.html': 'bookstore',
+    'chronic-pain.html': 'chronic-pain',
+    'contact.html': 'contact',
+    'cue.html': 'cue',
+    'education.html': 'education',
+    'energy-support.html': 'energy-support',
+    'events.html': 'events',
+    'faq.html': 'faq',
+    'healing-points.html': 'healing-points',
+    'how-it-works.html': 'how-it-works',
+    'inflammation-support.html': 'inflammation-support',
+    'nervous-system.html': 'nervous-system',
+    'novacell-therapy.html': 'novacell-therapy',
+    'protocols.html': 'protocols',
+    'recovery-support.html': 'recovery-support',
+    'reflex-guide.html': 'reflex-therapy-guide',
+    'reflex-therapy-guide.html': 'reflex-therapy-guide',
+    'resources.html': 'resources',
+    'sleep-support.html': 'sleep-support',
+    'sound-studio.html': 'sound-studio',
+    'system.html': 'system',
+    'videos.html': 'videos',
+    'what-is-voltage.html': 'what-is-voltage',
+    'why-novacell.html': 'why-novacell'
   };
 
   function getCurrentFilename() {
-    var filename = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
-    try { filename = decodeURIComponent(filename); } catch (error) {}
-    return filename || 'index.html';
+    var trimmed = path.replace(/\/+$/, '');
+    if (trimmed === '' || trimmed === '/ko' || trimmed === '/en') return 'index.html';
+    var segment = trimmed.substring(trimmed.lastIndexOf('/') + 1) || 'index.html';
+    try { segment = decodeURIComponent(segment); } catch (error) {}
+    if (!segment || segment === 'ko' || segment === 'en') return 'index.html';
+    return segment.indexOf('.html') !== -1 ? segment : segment + '.html';
   }
 
   function koreanTarget(filename) {
-    if (filename === 'reflex-guide.html' || filename === 'reflex-therapy-guide.html') {
-      return isKoreanDirectory ? 'reflex-therapy-guide.html' : '../ko/reflex-therapy-guide.html';
-    }
-    var mapped = pageMap[filename] || 'index.html';
-    if (isEnglishDirectory && filename === 'index.html') return 'index.html?lang=ko';
-    return isKoreanDirectory ? mapped : '../ko/' + mapped;
+    if (filename === 'index.html') return '/ko/';
+    var slug = pageMap[filename];
+    return slug ? '/ko/' + slug : '/ko/';
   }
 
   function englishTarget(filename) {
-    if (filename === 'reflex-therapy-guide.html' || filename === 'reflex-guide.html') {
-      return isEnglishDirectory ? 'reflex-guide.html' : '../en/reflex-guide.html';
-    }
-    var mapped = pageMap[filename] || 'index.html';
-    return isEnglishDirectory ? mapped : '../en/' + mapped;
+    if (filename === 'index.html') return '/en/';
+    var slug = pageMap[filename];
+    return slug ? '/en/' + slug : '/en/';
   }
 
   function rewriteTranslatedHomeLinks() {
@@ -73,16 +77,13 @@
 
       var queryIndex = raw.indexOf('?');
       if (queryIndex !== -1) raw = raw.substring(0, queryIndex);
-      var filename = raw.substring(raw.lastIndexOf('/') + 1) || 'index.html';
+      var trimmed = raw.replace(/\/+$/, '');
+      var segment = trimmed.substring(trimmed.lastIndexOf('/') + 1);
+      var key = !segment || segment === 'ko' || segment === 'en' ? 'index.html' : (segment.indexOf('.html') !== -1 ? segment : segment + '.html');
 
-      if (filename === 'reflex-guide.html') {
-        link.setAttribute('href', '../ko/reflex-therapy-guide.html' + hash);
-      } else if (pageMap[filename]) {
-        if (filename === 'index.html') {
-          link.setAttribute('href', 'index.html?lang=ko' + hash);
-        } else {
-          link.setAttribute('href', '../ko/' + pageMap[filename] + hash);
-        }
+      if (key in pageMap) {
+        var slug = pageMap[key];
+        link.setAttribute('href', (slug ? '/ko/' + slug : '/ko/') + hash);
       }
     });
   }
