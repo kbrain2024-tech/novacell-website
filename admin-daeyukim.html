@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ko" class="notranslate" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="google" content="notranslate" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>大六壬 감정서 · NovaCell 관리자 전용</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script src="js/novacell-auth-config.js"></script>
+  <script src="js/novacell-auth.js"></script>
+  <style>
+    :root {
+      --navy:#162538; --navy-dark:#0d1828; --rust:#8b3d1e;
+      --gold:#d49b32; --gold-soft:#f5e7c8; --ivory:#f4efe6;
+      --bg:#f3f1ec; --card:#ffffff; --border:#dfd9ce; --muted:#64707d;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; background:var(--bg); color:#182433;
+      font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+      line-height:1.55;
+    }
+    .hidden { display:none !important; }
+    .cert-serif { font-family:"Noto Serif KR","Batang","AppleMyungjo","Malgun Gothic",serif; }
+
+    /* 관리자 로그인 게이트 */
+    .gate-wrap {
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+      background:linear-gradient(145deg, #0a1526 0%, #162844 100%);
+    }
+    .gate-card {
+      width:100%; max-width:440px; background:#fff; border-radius:18px; padding:32px 28px;
+      text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+    .gate-badge {
+      display:inline-block; background:#0e2038; color:#f0be6b; font-size:11px; font-weight:800;
+      letter-spacing:.12em; padding:4px 12px; border-radius:999px; margin-bottom:14px;
+    }
+    .gate-title { margin:0 0 10px; font-size:24px; color:var(--navy); }
+    .gate-desc { margin:0 0 22px; font-size:13.5px; color:#475569; line-height:1.6; }
+    .gate-actions { display:flex; flex-direction:column; gap:10px; }
+
+    /* 상단 간편 바 */
+    .top-bar {
+      position:sticky; top:0; z-index:40;
+      background:linear-gradient(135deg, #0b182c 0%, #172e4f 100%); color:#fff;
+      padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      box-shadow:0 4px 16px rgba(11,24,44,.16);
+    }
+    .top-brand { display:flex; align-items:center; gap:10px; }
+    .top-brand h1 { margin:0; font-size:18px; letter-spacing:.03em; }
+    .top-badge {
+      font-size:11px; font-weight:800; color:#0b182c; background:#f0be6b;
+      padding:3px 9px; border-radius:999px;
+    }
+    .top-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .admin-chip {
+      font-size:11.5px; color:#cbd5e1; background:rgba(255,255,255,.08);
+      padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.15);
+    }
+
+    /* 공용 버튼 */
+    .btn {
+      border:0; border-radius:10px; padding:9px 15px; font-size:13px; font-weight:800;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      text-decoration:none; transition:transform .12s ease, opacity .12s ease;
+    }
+    .btn:active { transform:scale(.98); }
+    .btn-primary { background:#162538; color:#fff; }
+    .btn-gold { background:linear-gradient(135deg, #f3d284 0%, #d49b32 100%); color:#0c192b; }
+    .btn-soft { background:#efeae0; color:#162538; border:1px solid #d9d0c1; }
+    .btn-ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.22); }
+    .btn-chip {
+      background:#f7f4ee; color:#334155; border:1px solid #dcd5c9; border-radius:999px;
+      padding:6px 13px; font-size:12.5px; font-weight:700; cursor:pointer;
+    }
+    .btn-chip.active { background:#162538; color:#f0be6b; border-color:#162538; }
+
+    /* 메인 작업 영역 */
+    .wrap { max-width:960px; margin:20px auto 48px; padding:0 16px; }
+    .quick-card {
+      background:#fff; border:1px solid var(--border); border-radius:16px;
+      padding:20px 22px; margin-bottom:16px; box-shadow:0 4px 16px rgba(14,32,56,.05);
+    }
+    .step-guide {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+      margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #ece7de;
+    }
+    .step-guide-title { font-size:14.5px; font-weight:800; color:var(--navy); }
+    .step-pills { display:flex; flex-wrap:wrap; gap:6px; font-size:12px; color:#475569; }
+    .step-pills span {
+      background:#f6f3ec; border:1px solid #e4ddd0; padding:3px 10px; border-radius:999px; font-weight:700;
+    }
+    .form-row {
+      display:grid; grid-template-columns:160px 1fr; gap:10px; margin-bottom:12px;
+    }
+    .form-row-meta {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;
+      margin-top:12px; padding-top:12px; border-top:1px dashed #e5dfd5;
+    }
+    label.fld-lbl {
+      display:block; font-size:11.5px; font-weight:800; color:#526071; margin-bottom:4px;
+    }
+    input.fld, select.fld {
+      width:100%; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;
+      font-size:13.5px; font-family:inherit; background:#fff; color:#182433;
+    }
+    input.fld:focus, select.fld:focus {
+      outline:none; border-color:#162538; box-shadow:0 0 0 3px rgba(22,37,56,.08);
+    }
+    .topic-bar {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .topic-chips { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .edit-hint {
+      background:#f8f5ee; border:1px solid #e6dcc8; color:#6b4e1e;
+      border-radius:11px; padding:9px 14px; font-size:12.5px; font-weight:600;
+      margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;
+    }
+    .warn-banner {
+      background:#fef3c7; border:1px solid #f59e0b; color:#92400e;
+      border-radius:11px; padding:10px 14px; font-size:12.5px; font-weight:700; margin-bottom:14px;
+    }
+
+    /* 전문가 도구 (기본 접힘) */
+    .expert-drawer {
+      background:#fff; border:1px solid var(--border); border-radius:14px;
+      padding:16px 18px; margin-bottom:18px;
+    }
+    .expert-drawer pre {
+      background:#0f1b2d; color:#e2e8f0; border-radius:10px; padding:12px;
+      font-size:11.8px; white-space:pre-wrap; overflow-x:auto; max-height:240px; margin:10px 0 0;
+      font-family:"Consolas","Malgun Gothic",monospace;
+    }
+    .expert-drawer textarea {
+      width:100%; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;
+      font-size:12.5px; font-family:inherit; resize:vertical;
+    }
+
+    /* ===== A4 2쪽 감정서 (화면 미리보기 & 인쇄/PDF 완벽 일치) ===== */
+    .cert-pages-wrap {
+      display:flex; flex-direction:column; align-items:center; gap:24px;
+    }
+    .cert-page {
+      width:210mm; min-height:297mm; max-width:100%;
+      background:#ffffff; color:#182433;
+      box-shadow:0 12px 38px rgba(14,32,56,.12);
+      border:1px solid #e5dfd5;
+      padding:20mm 20mm 16mm 20mm;
+      display:flex; flex-direction:column; justify-content:space-between;
+      font-family:"Malgun Gothic","Apple SD Gothic Neo","Pretendard",sans-serif;
+      line-height:1.68;
+    }
+    [contenteditable="true"] {
+      border-radius:4px; transition:background .15s ease, outline-color .15s ease;
+    }
+    [contenteditable="true"]:hover {
+      outline:1px dashed #93a8c4; background:rgba(240,246,255,.55); cursor:text;
+    }
+    [contenteditable="true"]:focus {
+      outline:2px solid #2f69b2; background:#f8fbff;
+    }
+    .cert-head {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      padding-bottom:10px; border-bottom:2px solid #162538; margin-bottom:18px;
+    }
+    .cert-title {
+      margin:0; font-size:27pt; font-weight:700; color:#162538; letter-spacing:.04em; line-height:1.15;
+    }
+    .cert-subtitle { margin:5px 0 0; font-size:9.5pt; color:#64707d; }
+    .cert-head-right { text-align:right; font-size:9.5pt; color:#4b5563; line-height:1.65; }
+    .cert-q-label { font-size:9.2pt; color:#64707d; margin-bottom:4px; }
+    .cert-q-text { font-size:11.8pt; color:#1e293b; margin:0 0 14px; font-weight:500; }
+    .cert-conclusion {
+      margin:0 0 20px; font-size:15pt; font-weight:700; color:#8b3d1e;
+      line-height:1.52; letter-spacing:-.01em; white-space:pre-line;
+    }
+    .cert-sanchuan-box {
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      background:#f4efe6; padding:22px 10px 20px; margin:0 0 22px;
+    }
+    .cert-sc-col { text-align:center; padding:0 12px; border-right:1px solid #d8d0c4; }
+    .cert-sc-col:last-child { border-right:none; }
+    .cert-sc-phase { font-size:9pt; color:#64707d; margin-bottom:6px; }
+    .cert-sc-hanja { font-size:46pt; font-weight:700; color:#162538; line-height:1.1; margin:2px 0 10px; }
+    .cert-sc-gen { font-size:10.5pt; font-weight:700; color:#162538; margin-bottom:4px; }
+    .cert-sc-epi { font-size:9.5pt; color:#4b5563; line-height:1.45; }
+    .cert-sc-void { margin-top:6px; font-size:9.2pt; color:#8b3d1e; font-weight:700; }
+    .cert-gwache-title { margin:0 0 6px; font-size:12pt; font-weight:700; color:#162538; }
+    .cert-gwache-desc { margin:0 0 18px; font-size:10pt; color:#334155; }
+    .cert-mirror-table { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:9.8pt; }
+    .cert-mirror-table th {
+      text-align:left; color:#162538; font-weight:700;
+      border-bottom:1.5px solid #162538; padding:8px 6px;
+    }
+    .cert-mirror-table td {
+      border-bottom:1px solid #e2dcd2; padding:9px 6px; color:#1e293b;
+    }
+    .cert-mirror-table tr:last-child td { border-bottom:1px solid #cbd5e1; }
+    .cert-meta-line { font-size:8.8pt; color:#64707d; margin-top:8px; line-height:1.5; }
+    .cert-footer {
+      display:flex; justify-content:space-between; align-items:center;
+      padding-top:10px; margin-top:auto; font-size:8.5pt; color:#8a94a0;
+    }
+    .cert-p2-h2 { margin:0 0 14px; font-size:14.5pt; font-weight:700; color:#162538; }
+    .cert-interp-block { margin-bottom:16px; }
+    .cert-interp-title { margin:0 0 5px; font-size:10.6pt; font-weight:700; color:#8b3d1e; }
+    .cert-interp-body { margin:0; font-size:10pt; color:#263240; line-height:1.72; white-space:pre-line; }
+    .cert-timing-box { background:#f4efe6; padding:16px 20px; margin:20px 0 22px; }
+    .cert-timing-title { margin:0 0 6px; font-size:11.5pt; font-weight:700; color:#8b3d1e; }
+    .cert-timing-body { margin:0; font-size:10pt; color:#263240; line-height:1.68; white-space:pre-line; }
+    .cert-action-item { margin:0 0 10px; font-size:10pt; color:#263240; line-height:1.68; }
+    .cert-action-item strong { color:#162538; }
+    .cert-note-area { margin-top:20px; }
+    .cert-note-title { margin:0 0 10px; font-size:12pt; font-weight:700; color:#162538; }
+    .cert-note-editable {
+      min-height:84px; padding:4px 2px; font-size:10pt; color:#263240; line-height:28px;
+      background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #cbd5e1 27px, #cbd5e1 28px);
+      white-space:pre-line;
+    }
+    .cert-note-editable:empty::before {
+      content:"(클릭해 감정인의 말을 입력하거나, 비워 두면 자필 필기줄로 인쇄됩니다)";
+      color:#a0aab5; font-size:9pt;
+    }
+    .cert-sign-bar {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      border-top:1.5px solid #162538; padding-top:12px; margin-top:22px;
+      font-size:9.8pt; color:#162538;
+    }
+    .cert-sign-line {
+      display:inline-block; min-width:130px; border-bottom:1px solid #475569;
+      text-align:center; padding:0 8px 2px; margin:0 4px; font-weight:600;
+    }
+
+    @media (max-width:720px) {
+      .form-row { grid-template-columns:1fr; }
+      .cert-page { padding:14mm 10mm; min-height:auto; }
+      .cert-sc-hanja { font-size:34pt; }
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background:#fff !important; margin:0 !important; padding:0 !important; }
+      .no-print, .top-bar, .quick-card, .edit-hint, .warn-banner, .expert-drawer, .gate-wrap { display:none !important; }
+      .wrap { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .cert-pages-wrap { gap:0 !important; display:block !important; }
+      .cert-page {
+        width:210mm !important; height:297mm !important; min-height:297mm !important;
+        padding:20mm 20mm 16mm 20mm !important;
+        margin:0 !important; border:none !important; box-shadow:none !important;
+        page-break-after:always; break-after:page;
+        -webkit-print-color-adjust:exact; print-color-adjust:exact;
+      }
+      .cert-page:last-child { page-break-after:auto; break-after:auto; }
+      [contenteditable="true"] { outline:none !important; background:transparent !important; }
+      .cert-note-editable:empty::before { content:"" !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 관리자 인증 게이트 (로그인 + Supabase admin_users RLS 검증 통과 전까지 작업 화면 비공개) -->
+  <div id="adminGateScreen" class="gate-wrap no-print">
+    <div class="gate-card">
+      <div class="gate-badge">NOVACELL ADMIN ONLY</div>
+      <h1 class="cert-serif gate-title">大六壬 감정서 관리자실</h1>
+      <p id="gateStatusMsg" class="gate-desc">관리자 계정 권한을 확인하고 있습니다…</p>
+      <div id="gateActions" class="gate-actions hidden"></div>
+    </div>
+  </div>
+
+  <div id="appShell" class="hidden">
+    <div class="top-bar no-print">
+      <div class="top-brand">
+        <h1 class="cert-serif">大六壬 감정서</h1>
+        <span class="top-badge">관리자 전용 · 간편 작성</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ PDF 저장 / 인쇄</button>
+        <button type="button" class="btn btn-ghost" onclick="toggleExpertDrawer()">⚙️ 전문가 과식표</button>
+
+      <span id="adminEmailChip" class="admin-chip"></span>
+      <button type="button" class="btn btn-ghost" onclick="adminSignOut()">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- 초간편 2클릭 입력 카드 -->
+      <section class="quick-card no-print">
+        <div class="step-guide">
+          <div class="step-guide-title">질문 적고 단추 한 번이면 A4 2쪽 감정서가 완성됩니다</div>
+          <div class="step-pills">
+            <span>① 의뢰인·질문 입력</span>
+            <span>② 감정서 만들기</span>
+            <span>③ PDF 저장</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="fld-lbl" for="qClient">의뢰인</label>
+            <input id="qClient" class="fld" value="의뢰인 A" placeholder="예: 홍길동" oninput="syncQuickFields()" />
+          </div>
+          <div>
+            <label class="fld-lbl" for="qQuestion">물으신 것 (질문)</label>
+            <input id="qQuestion" class="fld" value="지금 직장에 남는 것이 좋을까요, 옮기는 것이 좋을까요?" placeholder="질문을 한 줄로 입력하세요" oninput="syncQuickFields()" />
+          </div>
+        </div>
+
+        <div class="topic-bar">
+          <div class="topic-chips">
+            <span style="font-size:12px;font-weight:800;color:#526071;margin-right:2px;">주제:</span>
+            <button type="button" class="btn-chip active" data-topic="직장" onclick="selectTopic('직장', this)">직장·이직</button>
+            <button type="button" class="btn-chip" data-topic="사업" onclick="selectTopic('사업', this)">사업·계약</button>
+            <button type="button" class="btn-chip" data-topic="상대" onclick="selectTopic('상대', this)">인연·관계</button>
+            <button type="button" class="btn-chip" data-topic="재물" onclick="selectTopic('재물', this)">재물·투자</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-soft" onclick="setNowTimeAndBuild()">🕒 지금 시각으로</button>
+            <button type="button" class="btn btn-primary" onclick="generateCertificate()">✨ 감정서 만들기</button>
+          </div>
+        </div>
+
+        <div class="form-row-meta">
+          <div>
+            <label class="fld-lbl" for="qDate">날짜 (양력)</label>
+            <input id="qDate" type="date" class="fld" />
+          </div>
+          <div>
+            <label class="fld-lbl" for="qTime">시각</label>
+            <input id="qTime" type="time" class="fld" step="60" />
+          </div>
+          <div>
+            <label class="fld-lbl" for="qCity">도시</label>
+            <select id="qCity" class="fld">
+              <option value="서울|126.9780|Asia/Seoul">서울</option>
+              <option value="부산|129.0756|Asia/Seoul">부산</option>
+              <option value="대구|128.6014|Asia/Seoul">대구</option>
+              <option value="대전|127.3845|Asia/Seoul">대전</option>
+              <option value="광주|126.8526|Asia/Seoul">광주</option>
+              <option value="제주|126.5312|Asia/Seoul">제주</option>
+              <option value="도쿄|139.6917|Asia/Tokyo">도쿄</option>
+              <option value="뉴욕|-74.0060|America/New_York">뉴욕</option>
+              <option value="로스앤젤레스|-118.2437|America/Los_Angeles">LA</option>
+              <option value="런던|-0.1276|Europe/London">런던</option>
+              <option value="시드니|151.2093|Australia/Sydney">시드니</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld-lbl" for="qPractitioner">감정인 성명 (자동 기억)</label>
+            <input id="qPractitioner" class="fld" placeholder="비워 두면 자필 서명란" oninput="savePractitionerName()" />
+          </div>
+        </div>
+      </section>
+
+      <div id="warnBanner" class="warn-banner hidden no-print"></div>
+
+      <!-- 전문가 과식표 & 노트북LM 연동 (평소엔 숨김) -->
+      <section id="expertDrawer" class="expert-drawer hidden no-print">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:13.5px;color:#162538;">⚙️ 전문가 과식표 &amp; 노트북LM 연동 (3-A 채택 · 720과 검증 엔진)</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn btn-soft" style="padding:6px 11px;font-size:12px;" onclick="loadSampleTestA()">시험 A 불러오기 (2026-12-30 22:29)</button>
+            <button type="button" class="btn btn-gold" id="btnCopyNlm" style="padding:6px 11px;font-size:12px;" onclick="copyNlmPrompt()">📋 노트북LM 프롬프트 복사</button>
+          </div>
+        </div>
+        <pre id="expertNlmPre"></pre>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
+          <textarea id="nlmPasteBox" rows="2" style="flex:1;min-width:260px;" placeholder="노트북LM에서 받은 답변([결론], [풀이1]~[풀이3], [때], [할일1] 등)을 붙여넣고 [적용]을 누르면 아래 감정서에 바로 반영됩니다."></textarea>
+          <button type="button" class="btn btn-primary" style="padding:9px 14px;font-size:12.5px;" onclick="applyNlmResponse()">📥 감정서에 적용</button>
+        </div>
+      </section>
+
+      <div class="edit-hint no-print">
+        <span>💡 아래 감정서의 문장을 마우스로 클릭하면 <strong>그 자리에서 바로 수정</strong>할 수 있습니다. (과식·삼전·표는 코드 자동 계산)</span>
+        <button type="button" class="btn btn-gold" style="padding:6px 13px;font-size:12px;" onclick="window.print()">🖨️ 바로 PDF 저장</button>
+      </div>
+
+      <!-- A4 2쪽 감정서 본체 -->
+      <div id="certPrintRoot" class="cert-pages-wrap"></div>
+    </div>
+  </div>
+
+  <script>
+const STEMS = ["갑","을","병","정","무","기","경","신","임","계"];
+const STEMS_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const BRANCHES = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+const BRANCHES_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const SIXTY = Array.from({length:60}, (_,i) => STEMS[i%10] + BRANCHES[i%12]);
+
+const S_EL = {갑:"목",을:"목",병:"화",정:"화",무:"토",기:"토",경:"금",신:"금",임:"수",계:"수"};
+const B_EL = {자:"수",축:"토",인:"목",묘:"목",진:"토",사:"화",오:"화",미:"토",신:"금",유:"금",술:"토",해:"수"};
+const EL_H = {목:"木",화:"火",토:"土",금:"金",수:"水"};
+const CTRL = {목:"토",토:"수",수:"화",화:"금",금:"목"};
+const GEN = {목:"화",화:"토",토:"금",금:"수",수:"목"};
+const GIGUNG = {갑:"인",을:"진",병:"사",정:"미",무:"사",기:"미",경:"신",신:"술",임:"해",계:"축"};
+const GIGUNG_REV = Object.fromEntries(BRANCHES.map(b => [b, STEMS.filter(s => GIGUNG[s]===b)]));
+const JIJANGGAN_3D = {
+  자:["임","계"], 축:["계","신","기"], 인:["무","병","갑"], 묘:["갑","을"],
+  진:["을","계","무"], 사:["무","경","병"], 오:["병","기","정"], 미:["정","을","기"],
+  신:["무","임","경"], 유:["경","신"], 술:["신","정","무"], 해:["무","갑","임"]
+};
+const FIVE_H = {갑:"기",기:"갑",을:"경",경:"을",병:"신",신:"병",정:"임",임:"정",무:"계",계:"무"};
+const LOK = {갑:"인",을:"묘",병:"사",정:"오",무:"사",기:"오",경:"신",신:"유",임:"해",계:"자"};
+const HORSE = {신:"인",자:"인",진:"인",인:"신",오:"신",술:"신",사:"해",유:"해",축:"해",해:"사",묘:"사",미:"사"};
+const TRIPLE_NEXT = {신:"자",자:"진",진:"신",인:"오",오:"술",술:"인",사:"유",유:"축",축:"사",해:"묘",묘:"미",미:"해"};
+const PUNISH = {자:"묘",묘:"자",인:"사",사:"신",신:"인",축:"술",술:"미",미:"축",진:"진",오:"오",유:"유",해:"해"};
+const SELF_P = new Set(["진","오","유","해"]);
+const SAMENG = new Set(["인","신","사","해"]);
+const SAJUNG = new Set(["자","오","묘","유"]);
+const DAY_N2A = {갑:"미",을:"신",병:"유",정:"해",무:"축",기:"자",경:"축",신:"인",임:"묘",계:"사"};
+const NIGHT_N2A = {갑:"축",을:"자",병:"해",정:"유",무:"미",기:"신",경:"미",신:"오",임:"사",계:"묘"};
+const DAY_HB = new Set(["묘","진","사","오","미","신"]);
+const FWD_EB = new Set(["해","자","축","인","묘","진"]);
+const GENERALS = ["귀인","등사","주작","육합","구진","청룡","천공","백호","태상","현무","태음","천후"];
+const GEN_H = {귀인:"貴人",등사:"騰蛇",주작:"朱雀",육합:"六合",구진:"勾陳",청룡:"靑龍",천공:"天空",백호:"白虎",태상:"太常",현무:"玄武",태음:"太陰",천후:"天后"};
+const MONTH_ORD = ["인","묘","진","사","오","미","신","유","술","해","자","축"];
+const MONTH_TERM = {
+  인:"입춘~경칩(양력 2월경)",묘:"경칩~청명(양력 3월경)",진:"청명~입하(양력 4월경)",사:"입하~망종(양력 5월경)",
+  오:"망종~소서(양력 6월경)",미:"소서~입추(양력 7월경)",신:"입추~백로(양력 8월경)",유:"백로~한로(양력 9월경)",
+  술:"한로~입동(양력 10월경)",해:"입동~대설(양력 11월경)",자:"대설~소한(양력 12월경)",축:"소한~입춘(양력 1월경)"
+};
+const WOLJANG_MAP = [
+  [0,30,"술","춘분~곡우(戌월장)"],[30,60,"유","곡우~소만(酉월장)"],[60,90,"신","소만~하지(申월장)"],
+  [90,120,"미","하지~대서(未월장)"],[120,150,"오","대서~처서(午월장)"],[150,180,"사","처서~추분(巳월장)"],
+  [180,210,"진","추분~상강(辰월장)"],[210,240,"묘","상강~소설(卯월장)"],[240,270,"인","소설~동지(寅월장)"],
+  [270,300,"축","동지~대한(丑월장)"],[300,330,"자","대한~우수(子월장)"],[330,360,"해","우수~춘분(亥월장)"]
+];
+const YEAR_IN_S = [2,4,6,8,0];
+const DAY_JA_S = [0,2,4,6,8];
+
+const sIdx = s => STEMS.indexOf(s);
+const bIdx = b => BRANCHES.indexOf(b);
+const sH = s => STEMS_H[sIdx(s)];
+const bH = b => BRANCHES_H[bIdx(b)];
+const gzH = gz => sH(gz[0]) + bH(gz[1]);
+const mod = (n,m) => ((n%m)+m)%m;
+
+function jdFromUtcMs(ms) {
+  const d = new Date(ms);
+  let y = d.getUTCFullYear(), m = d.getUTCMonth()+1;
+  const df = d.getUTCDate() + (d.getUTCHours() + (d.getUTCMinutes() + (d.getUTCSeconds() + d.getUTCMilliseconds()/1000)/60)/60)/24;
+  if (m <= 2) { y -= 1; m += 12; }
+  const a = Math.floor(y/100), b = 2 - a + Math.floor(a/4);
+  return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + df + b - 1524.5;
+}
+
+function solarLonAndEot(utcMs) {
+  const jd = jdFromUtcMs(utcMs);
+  const t = (jd - 2451545.0) / 36525.0;
+  const l0 = mod(280.46646 + t*(36000.76983 + 0.0003032*t), 360);
+  const m = mod(357.52911 + t*(35999.05029 - 0.0001537*t), 360);
+  const mr = m * Math.PI / 180;
+  const e = 0.016708634 - t*(0.000042037 + 0.0000001267*t);
+  const c = (1.914602 - t*(0.004817 + 0.000014*t))*Math.sin(mr) + (0.019993 - 0.000101*t)*Math.sin(2*mr) + 0.000289*Math.sin(3*mr);
+  const tlon = mod(l0 + c, 360);
+  const om = (125.04 - 1934.136*t) * Math.PI / 180;
+  const alon = mod(tlon - 0.00569 - 0.00478*Math.sin(om), 360);
+  const eps0 = 23 + (26 + (21.448 - t*(46.815 + t*(0.00059 - t*0.001813)))/60)/60;
+  const eps = (eps0 + 0.00256*Math.cos(om)) * Math.PI / 180;
+  const y = Math.tan(eps/2)**2;
+  const l0r = l0 * Math.PI / 180;
+  const eotRad = y*Math.sin(2*l0r) - 2*e*Math.sin(mr) + 4*e*y*Math.sin(mr)*Math.cos(2*l0r) - 0.5*y*y*Math.sin(4*l0r) - 1.25*e*e*Math.sin(2*mr);
+  return [alon, 4 * eotRad * 180 / Math.PI];
+}
+
+function dayGzForYmd(y, m, d) {
+  const anchor = Date.UTC(1955, 0, 12);
+  const cur = Date.UTC(y, m-1, d);
+  const delta = Math.round((cur - anchor) / 86400000);
+  return SIXTY[mod(9 + delta, 60)];
+}
+
+function fmtUtcDate(ms) {
+  const d = new Date(ms);
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+}
+function fmtUtcIso(ms) {
+  const d = new Date(ms);
+  const pad = n => String(n).padStart(2,"0");
+  return `${fmtUtcDate(ms)} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+}
+
+function getIanaOffsetMinutes(Y, M, D, h, mi, tzName) {
+  const wallUtcMs = Date.UTC(Y, M - 1, D, h, mi, 0);
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: tzName,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hourCycle: "h23"
+  });
+  function offsetAt(ms) {
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(ms)).map(p => [p.type, p.value]));
+    const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+    return Math.round((asUtc - ms) / 60000);
+  }
+  const off1 = offsetAt(wallUtcMs);
+  const off2 = offsetAt(wallUtcMs - off1 * 60000);
+  return off1 !== off2 ? offsetAt(wallUtcMs - off2 * 60000) : off2;
+}
+
+function fmtUtcOffset(min) {
+  const sign = min >= 0 ? "+" : "-";
+  const abs = Math.abs(min);
+  const hh = Math.floor(abs / 60), mm = abs % 60;
+  return mm === 0 ? `UTC${sign}${hh}` : `UTC${sign}${hh}:${String(mm).padStart(2,"0")}`;
+}
+
+function computeAstro(dateStr, timeStr, lon, tzName, cityName) {
+  const [Y,M,D] = dateStr.split("-").map(Number);
+  const [h,mi] = timeStr.split(":").map(Number);
+  const utcOffsetMin = getIanaOffsetMinutes(Y, M, D, h, mi, tzName);
+  const utcMs = Date.UTC(Y, M-1, D, h, mi, 0) - utcOffsetMin*60000;
+  const [lonDeg, eotMin] = solarLonAndEot(utcMs);
+  const lonCorrMin = lon*4 - utcOffsetMin;
+  const totalCorrMin = lonCorrMin + eotMin;
+  const tstMs = utcMs + (lon*4 + eotMin)*60000;
+  const tst = new Date(tstMs);
+  const isNext = tst.getUTCHours() >= 23;
+  const effBase = Date.UTC(tst.getUTCFullYear(), tst.getUTCMonth(), tst.getUTCDate()) + (isNext ? 86400000 : 0);
+  const effD = new Date(effBase);
+  const secDay = tst.getUTCHours()*3600 + tst.getUTCMinutes()*60 + tst.getUTCSeconds();
+  const rawDiff = Math.abs(secDay - 23*3600);
+  const distSec = Math.min(rawDiff, 86400 - rawDiff);
+  const boundaryWarn = distSec <= 600 ? "일진 경계 시각, 감정인 확인 필요" : null;
+
+  const dayGz = dayGzForYmd(effD.getUTCFullYear(), effD.getUTCMonth()+1, effD.getUTCDate());
+  const hb = BRANCHES[mod(Math.floor((tst.getUTCHours()+1)/2), 12)];
+  const hs = STEMS[mod(DAY_JA_S[sIdx(dayGz[0])%5] + bIdx(hb), 10)];
+  let astroY = Y;
+  if (M <= 2 && lonDeg >= 240 && lonDeg < 315) astroY -= 1;
+  const yearGz = SIXTY[mod(astroY - 1984, 60)];
+  const mIdx = Math.floor(mod(lonDeg - 315, 360) / 30);
+  const mb = MONTH_ORD[mIdx];
+  const ms = STEMS[mod(YEAR_IN_S[sIdx(yearGz[0])%5] + mIdx, 10)];
+  let wj = "해", wjTerm = "우수~춘분(亥월장)";
+  for (const [a,b,br,lbl] of WOLJANG_MAP) { if (lonDeg >= a && lonDeg < b) { wj=br; wjTerm=lbl; break; } }
+  return {
+    cityName, tzName, localIso:`${dateStr} ${timeStr}:00`, lon, utcOffsetMin, utcLabel: fmtUtcOffset(utcOffsetMin),
+    lonCorrMin: +lonCorrMin.toFixed(2), eotMin: +eotMin.toFixed(2), totalCorrMin: +totalCorrMin.toFixed(2),
+    tstIso: fmtUtcIso(tstMs), solarLon: +lonDeg.toFixed(4), isNext,
+    effDate: fmtUtcDate(effBase), minTo23: +(distSec/60).toFixed(2), boundaryWarn,
+    yearGz, monthGz: ms+mb, dayGz, hourGz: hs+hb, hb, woljang: wj, wjTerm
+  };
+}
+
+function shehaiDepth(hb, eb, isBot, incGigung) {
+  let cur = bIdx(eb), target = bIdx(hb), hEl = B_EL[hb], depth = 0, hits = [];
+  while (true) {
+    const cb = BRANCHES[cur], bEl = B_EL[cb];
+    if (isBot ? CTRL[bEl]===hEl : CTRL[hEl]===bEl) { depth++; hits.push(bH(cb)+"(지반)"); }
+    if (incGigung) {
+      for (const s of GIGUNG_REV[cb]) {
+        if (isBot ? CTRL[S_EL[s]]===hEl : CTRL[hEl]===S_EL[s]) { depth++; hits.push(sH(s)+"@"+bH(cb)+"(기궁)"); }
+      }
+    }
+    if (cur === target) break;
+    cur = (cur+1)%12;
+  }
+  return [depth, hits];
+}
+
+function shehaiDepth3D(hb, eb, isBot) {
+  let cur = bIdx(eb), target = bIdx(hb), hEl = B_EL[hb], depth = 0, hits = [];
+  while (true) {
+    const cb = BRANCHES[cur], bEl = B_EL[cb];
+    const bHit = isBot ? CTRL[bEl]===hEl : CTRL[hEl]===bEl;
+    if (bHit) {
+      depth++; hits.push(bH(cb)+"(지반)");
+    } else if (cur !== target) {
+      for (const s of JIJANGGAN_3D[cb]) {
+        if (isBot ? CTRL[S_EL[s]]===hEl : CTRL[hEl]===S_EL[s]) { depth++; hits.push(sH(s)+"@"+bH(cb)+"(지장간)"); }
+      }
+    }
+    if (cur === target) break;
+    cur = (cur+1)%12;
+  }
+  return [depth, hits];
+}
+
+function earthRank(eb) { return SAMENG.has(eb) ? [2,"사맹(孟)"] : (SAJUNG.has(eb) ? [1,"사중(仲)"] : [0,"사계(季)"]); }
+
+function calcLiuren(dayGz, gukIn, hbIn, wjIn, astro) {
+  let hb = hbIn || "자", wj = wjIn;
+  if (!wj) {
+    const off = mod(-(gukIn - 1), 12);
+    wj = BRANCHES[mod(bIdx(hb) + off, 12)];
+  }
+  const off = mod(bIdx(wj) - bIdx(hb), 12);
+  const hp = {};
+  BRANCHES.forEach((eb, i) => hp[eb] = BRANCHES[mod(i + off, 12)]);
+  const guk = mod(-off, 12) + 1;
+  const ds = dayGz[0], db = dayGz[1], isYang = sIdx(ds)%2===0, dayEl = S_EL[ds];
+
+  const isDay = DAY_HB.has(hb);
+  const nobleH = isDay ? DAY_N2A[ds] : NIGHT_N2A[ds];
+  const nobleE = BRANCHES.find(e => hp[e] === nobleH);
+  const isFwd = FWD_EB.has(nobleE);
+  const genByH = {};
+  GENERALS.forEach((g, i) => {
+    const e = BRANCHES[mod(bIdx(nobleE) + (isFwd?1:-1)*i, 12)];
+    genByH[hp[e]] = g;
+  });
+
+  const gg = GIGUNG[ds];
+  const h1 = hp[gg], h2 = hp[h1], h3 = hp[db], h4 = hp[h3];
+  const raw = [
+    [1,"제1과(간상)",h1,ds,gg,sH(ds),S_EL[ds]],
+    [2,"제2과(간음)",h2,h1,h1,bH(h1),B_EL[h1]],
+    [3,"제3과(지상)",h3,db,db,bH(db),B_EL[db]],
+    [4,"제4과(지음)",h4,h3,h3,bH(h3),B_EL[h3]]
+  ];
+  const seenPairs = {};
+  const uniqueL = [];
+  const sike = raw.map(([idx,name,h,bLbl,bBr,bHj,bEl]) => {
+    const hEl = B_EL[h], topK = CTRL[hEl]===bEl, botK = CTRL[bEl]===hEl;
+    const rel = topK?"상극하(上剋下)":botK?"하적상(下賊上)":GEN[hEl]===bEl?"상생하(上生下)":GEN[bEl]===hEl?"하생상(下生上)":hEl===bEl?"비화(比和)":"무극";
+    const key = h+"|"+bBr;
+    let dup = null;
+    if (seenPairs[key]) dup = seenPairs[key]; else { seenPairs[key] = idx; uniqueL.push(idx); }
+    return {idx,name,h,bLbl,bBr,hH:bH(h),bHj,hEl,bEl,rel,topK,botK,gen:genByH[h],genH:GEN_H[genByH[h]],dup};
+  });
+
+  const dedupH = arr => { const s=new Set(), out=[]; for (const a of arr) if (!s.has(a.h)) { s.add(a.h); out.push(a); } return out; };
+  const botKe = dedupH(sike.filter(a => a.botK));
+  const topKe = dedupH(sike.filter(a => a.topK));
+  const chain = t1 => [t1, hp[t1], hp[hp[t1]]];
+
+  let gwache="", subtype="", reason="", trans=[], shehaiDets=[], shehaiSchoolWarn=null;
+  function pickShehai(pool, isBot) {
+    shehaiDets = pool.map(a => {
+      const [d3a, hits] = shehaiDepth(a.h, a.bBr, isBot, true);
+      const [d3c] = shehaiDepth(a.h, a.bBr, isBot, false);
+      const [d3d, hits3d] = shehaiDepth3D(a.h, a.bBr, isBot);
+      const [es, er] = earthRank(a.bBr);
+      return {a, d3a, d3c, d3d, es, er, hits, hits3d, dir: isBot?"하적상":"상극하"};
+    });
+    const pref = isYang ? 1 : 3;
+    const sorted = [...shehaiDets].sort((x,y) => (y.d3a-x.d3a) || (y.es-x.es) || ((y.a.idx===pref?1:0)-(x.a.idx===pref?1:0)) || (x.a.idx-y.a.idx));
+    const w = sorted[0], r = sorted[1];
+    let win3a, rsn3a;
+    if (w.d3a > r.d3a) { win3a = w.a; rsn3a = `3-A 깊이 우세: ${w.a.hH}(${w.d3a}회) > ${r.a.hH}(${r.d3a}회)`; }
+    else if (w.es > r.es) { win3a = w.a; rsn3a = `깊이 동률(${w.d3a}회) → 지반 ${w.er}(${bH(w.a.bBr)}) 우선`; }
+    else { win3a = isYang ? sike[0] : sike[2]; rsn3a = `깊이(${w.d3a}회)·등급(${w.er}) 동률 → ${isYang?"양일 간상신(제1과)":"음일 지상신(제3과)"} 우선`; }
+
+    const sorted3d = [...shehaiDets].sort((x,y) => (y.d3d-x.d3d) || (y.es-x.es) || ((y.a.idx===pref?1:0)-(x.a.idx===pref?1:0)) || (x.a.idx-y.a.idx));
+    const w3d = sorted3d[0], r3d = sorted3d[1];
+    const win3d = (w3d.d3d > r3d.d3d || w3d.es > r3d.es) ? w3d.a : (isYang ? sike[0] : sike[2]);
+    if (win3a.h !== win3d.h) {
+      shehaiSchoolWarn = "섭해 학파 차이, 감정인 확인 필요";
+    }
+    return [win3a, rsn3a];
+  }
+
+  if (wj === hb) {
+    gwache = "복음과(伏吟課)";
+    let t1;
+    if (botKe.length || topKe.length) {
+      const tg = botKe[0] || topKe[0]; t1 = tg.h; subtype="유극 복음(불우격)";
+      reason = `복음과 유극 발용: 제${tg.idx}과 ${tg.hH}/${tg.bHj} (${tg.rel})`;
+    } else {
+      t1 = isYang ? sike[0].h : sike[2].h; subtype="무극 복음(자임/자신격)";
+      reason = `복음과 무극: ${isYang?"양일 간상신":"음일 지상신"}(${bH(t1)}) 발용`;
+    }
+    const t2 = SELF_P.has(t1) ? (t1===sike[0].h ? sike[2].h : sike[0].h) : PUNISH[t1];
+    const t3 = (SELF_P.has(t2) || PUNISH[t2]===t1) ? BRANCHES[mod(bIdx(t2)+6,12)] : PUNISH[t2];
+    trans = [t1, t2, t3];
+  } else if (bIdx(hp["자"]) === 6) {
+    gwache = "반음과(返吟課)";
+    if (botKe.length || topKe.length) {
+      const isBot = botKe.length > 0, cands = isBot ? botKe : topKe;
+      let chosen;
+      if (cands.length === 1) { chosen = cands[0]; reason = `반음과 유극 단일 발용: 제${chosen.idx}과 ${chosen.hH}/${chosen.bHj}`; }
+      else {
+        const same = cands.filter(a => (bIdx(a.h)%2===0) === isYang);
+        if (same.length === 1) { chosen = same[0]; reason = `반음과 유극 비용(동음양): ${chosen.hH}`; }
+        else { const [w, rsn] = pickShehai(same.length?same:cands, isBot); chosen=w; reason=`반음과 유극 섭해(3-A): ${rsn}`; }
+      }
+      subtype = "유극 반음(무의격)";
+      const t2 = BRANCHES[mod(bIdx(chosen.h)+6,12)];
+      trans = [chosen.h, t2, chosen.h];
+    } else {
+      subtype = "무극 반음(정역격)";
+      const t1 = HORSE[db];
+      trans = [t1, sike[2].h, sike[0].h];
+      reason = `반음과 무극: 일지(${bH(db)}) 역마 ${bH(t1)} 발용`;
+    }
+  } else if (botKe.length || topKe.length) {
+    const isBot = botKe.length > 0, cands = isBot ? botKe : topKe, dl = isBot ? "하적상" : "상극하";
+    if (cands.length === 1) {
+      gwache = isBot ? "중심과(重審課)" : "원수과(元首課)";
+      subtype = isBot ? (topKe.length ? "하적상 우선(상극하 병존)" : "단일 하적상") : "단일 상극하";
+      reason = `${dl} 단일 후보 제${cands[0].idx}과 ${cands[0].hH}/${cands[0].bHj} 발용`;
+      trans = chain(cands[0].h);
+    } else {
+      const same = cands.filter(a => (bIdx(a.h)%2===0) === isYang);
+      if (same.length === 1) {
+        gwache = "비용과(比用課)"; subtype = `${dl} 복수 → 동음양 단일(지일과)`;
+        reason = `${dl} ${cands.length}개 중 일간(${sH(ds)})과 동음양 단일 후보 ${same[0].hH} 발용`;
+        trans = chain(same[0].h);
+      } else {
+        gwache = "섭해과(涉害課)"; subtype = `${dl} ${same.length>=2?"동음양 복수":"이음양 복수"} (3-A)`;
+        const [w, rsn] = pickShehai(same.length>=2?same:cands, isBot);
+        reason = rsn; trans = chain(w.h);
+      }
+    }
+  } else {
+    if (uniqueL.length <= 2 && sike[0].h === sike[2].h) {
+      gwache = "팔전과(八專課)"; subtype = isYang ? "양일 팔전" : "음일 팔전";
+      const t1 = isYang ? BRANCHES[mod(bIdx(sike[0].h)+2,12)] : BRANCHES[mod(bIdx(sike[3].h)-2,12)];
+      trans = [t1, sike[0].h, sike[0].h];
+      reason = isYang ? `팔전과 양일: 간상신(${sike[0].hH}) 순행 3번째(${bH(t1)}) 발용` : `팔전과 음일: 제4과(${sike[3].hH}) 역행 3번째(${bH(t1)}) 발용`;
+    } else {
+      const hoshi = dedupH(sike.slice(1).filter(a => CTRL[a.hEl]===dayEl));
+      const tansa = dedupH(sike.slice(1).filter(a => CTRL[dayEl]===a.hEl));
+      const ygp = hoshi.length ? hoshi : tansa;
+      if (ygp.length) {
+        gwache = "요극과(遙剋課)"; subtype = hoshi.length ? "호시(蒿矢 · 상신극일간)" : "탄사(彈射 · 일간극상신)";
+        let ch;
+        if (ygp.length === 1) { ch = ygp[0]; reason = `요극 ${subtype} 단일 후보 ${ch.hH} 발용`; }
+        else {
+          const same = ygp.filter(a => (bIdx(a.h)%2===0) === isYang);
+          if (same.length === 1) { ch = same[0]; reason = `요극 ${subtype} 동음양 단일 ${ch.hH}`; }
+          else { const [w, rsn] = pickShehai(same.length?same:ygp, !hoshi.length); ch=w; reason=`요극 ${subtype} 섭해(3-A): ${rsn}`; }
+        }
+        trans = chain(ch.h);
+      } else if (uniqueL.length === 3) {
+        gwache = "별책과(別責課)"; subtype = isYang ? "양일 별책" : "음일 별책(불비격)";
+        const t1 = isYang ? hp[GIGUNG[FIVE_H[ds]]] : TRIPLE_NEXT[db];
+        trans = [t1, sike[0].h, sike[0].h];
+        reason = isYang ? `별책과 양일: 오합(${sH(FIVE_H[ds])}) 기궁 상신 ${bH(t1)} 발용` : `별책과 음일: 일지(${bH(db)}) 삼합 전일위 ${bH(t1)} 발용`;
+      } else {
+        gwache = "묘성과(昴星課)"; subtype = isYang ? "양일 묘성(호시격)" : "음일 묘성(동사격)";
+        if (isYang) { const t1 = hp["유"]; trans=[t1, sike[2].h, sike[0].h]; reason=`묘성과 양일: 지반 酉 위 천반 ${bH(t1)} 발용`; }
+        else { const t1 = BRANCHES.find(e => hp[e]==="유"); trans=[t1, sike[0].h, sike[2].h]; reason=`묘성과 음일: 천반 酉 아래 지반 ${bH(t1)} 발용`; }
+      }
+    }
+  }
+
+  // 공망
+  const xunStart = mod(bIdx(db) - sIdx(ds), 12);
+  const v1 = BRANCHES[mod(xunStart-2,12)], v2 = BRANCHES[mod(xunStart-1,12)];
+  const voidSet = new Set([v1, v2]);
+  const daysToExit = 10 - sIdx(ds);
+  const exitGz = "갑" + BRANCHES[mod(xunStart+10,12)];
+  let exitDate = null, fillDays = [];
+  if (astro) {
+    const [ey,em,ed] = astro.effDate.split("-").map(Number);
+    const baseMs = Date.UTC(ey, em-1, ed);
+    exitDate = fmtUtcDate(baseMs + daysToExit*86400000);
+    for (const vb of [v1, v2]) {
+      for (let d=1; d<=12; d++) {
+        const cMs = baseMs + d*86400000, cd = new Date(cMs);
+        const cgz = dayGzForYmd(cd.getUTCFullYear(), cd.getUTCMonth()+1, cd.getUTCDate());
+        if (cgz[1] === vb) { fillDays.push({vb, date:fmtUtcDate(cMs), gz:cgz}); break; }
+      }
+    }
+  }
+  const xunName = `갑${BRANCHES[xunStart]}순(甲${bH(BRANCHES[xunStart])}旬)`;
+  const dunStem = b => voidSet.has(b) ? "공(空)" : `${STEMS[mod(bIdx(b)-xunStart,12)]}(${STEMS_H[mod(bIdx(b)-xunStart,12)]})`;
+  const sixKin = b => { const e=B_EL[b]; return e===dayEl?"형제":GEN[e]===dayEl?"부모":GEN[dayEl]===e?"자손":CTRL[dayEl]===e?"처재":"관귀"; };
+  const earthOf = b => BRANCHES.find(e => hp[e]===b);
+  const sanchuan = trans.map((b,i) => ({
+    phase:["초전(初傳)","중전(中傳)","말전(末傳)"][i], b, bH:bH(b), eb:earthOf(b), ebH:bH(earthOf(b)),
+    dun:dunStem(b), kin:sixKin(b), gen:genByH[b], genH:GEN_H[genByH[b]], isVoid:voidSet.has(b)
+  }));
+
+  const lines = ["[과식표]"];
+  if (astro) {
+    lines.push(`- 입력 시각: ${astro.localIso} (${astro.cityName}, ${astro.tzName}, ${astro.utcLabel}, 경도 ${astro.lon}°)`);
+    lines.push(`- 일진 기준: 진태양시 23:00 | 보정된 진태양시: ${astro.tstIso} (경도 ${astro.lonCorrMin>=0?'+':''}${astro.lonCorrMin}분, 균시차 ${astro.eotMin>=0?'+':''}${astro.eotMin}분, 합계 ${astro.totalCorrMin>=0?'+':''}${astro.totalCorrMin}분)`);
+    if (astro.boundaryWarn) lines.push(`- ⚠️ 경계 안내: ${astro.boundaryWarn} (23:00 경계로부터 ${astro.minTo23}분)`);
+    lines.push(`- 사주 간지: ${astro.yearGz}(${gzH(astro.yearGz)})년 ${astro.monthGz}(${gzH(astro.monthGz)})월 ${astro.dayGz}(${gzH(astro.dayGz)})일 ${astro.hourGz}(${gzH(astro.hourGz)})시`);
+    lines.push(`- 월장(중기 기준): ${wj}(${bH(wj)})월장 [${astro.wjTerm}, 태양황경 ${astro.solarLon}°]`);
+  } else {
+    lines.push(`- 일진 기준: 진태양시 23:00 (일진·국수 직접 지정)`);
+    lines.push(`- 일진/월장/시지: ${dayGz}(${gzH(dayGz)})일 / ${wj}(${bH(wj)})월장 / ${hb}(${bH(hb)})시`);
+  }
+  lines.push(`- 국수: 제${guk}국 | 과체: ${gwache} [${subtype}]`);
+  lines.push(`- 삼전: ${sanchuan.map(r=>r.bH).join("·")} (${sanchuan.map(r=>r.b).join("·")})`);
+  lines.push(`- 발용 근거(3-A): ${reason}`);
+  if (shehaiSchoolWarn) lines.push(`- ⚠️ 학파 차이 안내: ${shehaiSchoolWarn}`);
+  lines.push(`- 12천장(2-A 갑양무경우): ${isDay?"낮(주귀 · 묘~신시)":"밤(야귀 · 유~인시)"} | 귀인 ${nobleH}(${bH(nobleH)}) [지반 ${nobleE}(${bH(nobleE)}) · ${isFwd?"순행(지반 해~진)":"역행(지반 사~술)"}]`);
+  lines.push(`- 역마: ${HORSE[db]}(${bH(HORSE[db])}) | 정록: ${LOK[ds]}(${bH(LOK[ds])})`);
+  const exitStr = exitDate ? `${exitDate} (${exitGz}일/${gzH(exitGz)})` : `다음 순 첫날 ${exitGz}일(${gzH(exitGz)}, +${daysToExit}일)`;
+  lines.push(`- 순공(공망): ${xunName} 공망 ${bH(v1)+bH(v2)}(${v1}·${v2})`);
+  lines.push(`  · 공망 벗어나는 날(출순일): ${exitStr}`);
+  if (fillDays.length) lines.push(`  · 채워지는 지지(전실일): ${fillDays.map(f=>`${f.date} ${f.gz}(${gzH(f.gz)})`).join(", ")}`);
+  lines.push(`  · 채워지는 지지(전실월): ${[v1,v2].map(v=>`${v}월(${bH(v)}月 · ${MONTH_TERM[v]})`).join(", ")}`);
+  lines.push("","[사과 및 상극표]","| 과 | 천반/지반 | 오행(상/하) | 극 판정 | 천장 | 중복 |","|---|---|---|---|---|---|");
+  for (const a of sike) lines.push(`| ${a.name} | ${a.hH}/${a.bHj} (${a.h}/${a.bLbl}) | ${EL_H[a.hEl]}/${EL_H[a.bEl]} | ${a.rel} | ${a.gen}(${a.genH}) | ${a.dup?"제"+a.dup+"과 중복":"-"} |`);
+  if (shehaiDets.length) {
+    lines.push("","[섭해 후보별 깊이 (3-A · 출발지반~본궁 포함)]");
+    for (const d of shehaiDets) lines.push(`- 제${d.a.idx}과 ${d.a.hH}(지반 ${bH(d.a.bBr)}·${d.er}): ${d.dir} 깊이 ${d.d3a}회 [${d.hits.join(", ")||"없음"}]`);
+  }
+  lines.push("","[삼전]");
+  for (const r of sanchuan) lines.push(`- ${r.phase}: ${r.dun} ${r.b}(${r.bH}) / ${r.kin} / ${r.gen}(${r.genH}) (지반 ${r.ebH})${r.isVoid?" [공망]":""}`);
+  lines.push("","[천지반 12궁]", BRANCHES.map(e => `${bH(e)}->${bH(hp[e])}(${genByH[hp[e]]})`).join(" | "));
+  lines.push("","※ 검증 상태: 책 대조 필요 (학파 기준: 진태양시 23:00 / 2-A 주야귀인 / 3-A 섭해)");
+
+  return {astro, dayGz, guk, wj, hb, gwache, subtype, reason, shehaiSchoolWarn, sike, shehaiDets, sanchuan, hp, genByH, isDay, nobleH, nobleE, isFwd, horse:HORSE[db], lok:LOK[ds], xunName, v1, v2, voidSet, exitStr, fillDays, nlm:lines.join("\n")};
+}
+
+const GEN_EPITHET = {
+  귀인:"빛을 비추는 어른", 등사:"마음이 흔들리는 밤길", 주작:"말과 문서가 오가는 자리",
+  육합:"손을 맞잡는 자리", 구진:"발걸음이 더딘 돌길", 청룡:"기쁜 소식이 트이는 길",
+  천공:"속이 빈 허공의 메아리", 백호:"거센 바람이 몰아치는 길", 태상:"의복과 잔치가 머무는 자리",
+  현무:"안개 속에 숨은 그림자", 태음:"뒤에서 돕는 그림자", 천후:"뒤에서 받쳐 주는 손길"
+};
+const BRANCH_DIR = {
+  자:"정북쪽", 축:"북동쪽", 인:"동북쪽", 묘:"정동쪽", 진:"동남쪽", 사:"남동쪽",
+  오:"정남쪽", 미:"남서쪽", 신:"서남쪽", 유:"정서쪽", 술:"서북쪽", 해:"북서쪽"
+};
+const EL_PLAIN = {목:"나무", 화:"불", 토:"흙", 금:"쇠", 수:"물"};
+const MONTH_SOLAR_NUM = {인:2, 묘:3, 진:4, 사:5, 오:6, 미:7, 신:8, 유:9, 술:10, 해:11, 자:12, 축:1};
+const TOPIC_MAP = {
+  "직장": ["직장", "직장의 뒤편"],
+  "사업": ["사업·계약", "계약의 뒤편"],
+  "상대": ["상대방", "상대의 속내"],
+  "재물": ["재물·투자", "자금의 뒤편"]
+};
+const GWACHE_EDITORIAL = {
+  "중심과(重審課)": { title:"重審課 중심과 · 아래가 위를 치받으니 거듭 살피라", desc:"불만이 있어도 먼저 움직이기보다 한 번 더 따져 보라는 과입니다." },
+  "원수과(元首課)": { title:"元首課 원수과 · 위에서 아래를 다스리니 순리대로 행하라", desc:"윗자리에서 방향을 잡고 차분히 추진할 때 길이 열리는 과입니다." },
+  "비용과(比用課)": { title:"比用課 비용과 · 여럿 가운데 나와 결이 같은 하나를 취하라", desc:"선택지가 겹칠 때 나와 음양과 결이 맞는 쪽을 먼저 고르는 과입니다." },
+  "섭해과(涉害課)": { title:"涉害課 섭해과 · 여러 고비를 건너 깊은 쪽에서 실마리를 찾으라", desc:"복잡한 이해관계가 얽혀 있으므로 가장 깊은 원인부터 차근히 풀어야 하는 과입니다." },
+  "요극과(遙剋課)": { title:"遙剋課 요극과 · 멀리서 서로 겨누니 먼저 의도를 살피라", desc:"가까운 마찰보다 떨어진 자리의 변수나 상대 의중을 먼저 읽어야 하는 과입니다." },
+  "묘성과(昴星課)": { title:"昴星課 묘성과 · 안개 속 별빛처럼 숨은 실마리를 기다리라", desc:"겉으로 드러난 충돌은 없으나 조급히 나서기보다 상황을 지켜보는 과입니다." },
+  "별책과(別責課)": { title:"別責課 별책과 · 자리가 모자라니 다른 쪽에서 보탬을 구하라", desc:"혼자 힘으로 밀기보다 주변의 합과 조력을 빌려 빈틈을 메우는 과입니다." },
+  "팔전과(八專課)": { title:"八專課 팔전과 · 나와 상대가 한 자리에 겹치니 중심을 잡으라", desc:"내 뜻과 바깥일이 맞물려 있어 감정보다 분명한 기준을 먼저 세워야 하는 과입니다." },
+  "복음과(伏吟課)": { title:"伏吟課 복음과 · 제자리에 엎드려 있으니 움직이지 말고 기다리라", desc:"억지로 밀어붙이면 정체가 커지므로 현 상태를 지키며 때를 기다리는 과입니다." },
+  "반음과(返吟課)": { title:"返吟課 반음과 · 안팎이 마주 부딪히니 변동과 되돌아옴에 대비하라", desc:"상황이 빠르게 뒤바뀌거나 번복되기 쉬우므로 여유와 대안을 두어야 하는 과입니다." }
+};
+
+let currentTopic = "직장";
+let currentRes = null;
+
+function escHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function sikePlainRel(a) {
+  if (a.botK) return "아래가 위를 치받음";
+  if (a.topK) return "위가 아래를 누름";
+  if (GEN[a.bEl] === a.hEl) return "아래가 위를 도움";
+  if (GEN[a.hEl] === a.bEl) return "위가 아래를 도움";
+  if (a.hEl === a.bEl) return "같은 기운";
+  return "서로 비겨 섬";
+}
+function formatKoDate(iso10) {
+  const [y, m, d] = iso10.split("-").map(Number);
+  return (y && m && d) ? `${y}년 ${m}월 ${d}일` : iso10;
+}
+function computeVoidWindowInfo(res) {
+  const baseDateStr = res.astro ? res.astro.localIso.slice(0,10) : new Date().toISOString().slice(0,10);
+  const [by, bm] = baseDateStr.split("-").map(Number);
+  const m1 = MONTH_SOLAR_NUM[res.v1] || 8;
+  const m2 = MONTH_SOLAR_NUM[res.v2] || 9;
+  const targetYear = (m1 < bm) ? by + 1 : by;
+  const m2Year = (m2 < m1) ? targetYear + 1 : targetYear;
+  const lastDay = new Date(m2Year, m2, 0).getDate();
+  const rangeLabel = (m1 === 12 && m2 === 1)
+    ? `${targetYear}년 양력 12월~${m2Year}년 1월`
+    : `${targetYear}년 양력 ${m1}~${m2}월`;
+  return { rangeLabel, revisitLabel: `${m2Year}년 ${m2}월 ${lastDay}일` };
+}
+
+function buildDraft(res) {
+  const [m3] = TOPIC_MAP[currentTopic] || ["상대", "상대의 뒤편"];
+  const a1 = res.sike[0], a3 = res.sike[2];
+  const sc1 = res.sanchuan[0], sc2 = res.sanchuan[1], sc3 = res.sanchuan[2];
+  const lokH = bH(res.lok), lokDir = BRANCH_DIR[res.lok] || "좋은 방향";
+  const horseH = bH(res.horse);
+  const vw = computeVoidWindowInfo(res);
+  const hasVoidInSc = res.sanchuan.some(r => r.isVoid);
+  const isHorseInSc3 = (sc3.b === res.horse);
+  const certDate = res.astro ? formatKoDate(res.astro.localIso.slice(0,10)) : formatKoDate(new Date().toISOString().slice(0,10));
+
+  let conclusion;
+  if (res.gwache.startsWith("중심과") || res.gwache.startsWith("복음과")) {
+    conclusion = hasVoidInSc
+      ? "지금은 서둘러 옮기기보다, 윗사람과 조건을 먼저 조율하며\n때를 기다리는 편이 유리한 흐름으로 봅니다."
+      : "지금은 먼저 움직이기보다, 내부 조건과 주변 사정을 거듭 살피며\n차분히 조율하는 편이 유리한 흐름으로 봅니다.";
+  } else if (res.gwache.startsWith("원수과")) {
+    conclusion = hasVoidInSc
+      ? "큰 방향은 열려 있으나 끝자리가 아직 여물지 않았으므로\n핵심 조건을 문서로 확정한 뒤 단계적으로 추진하시길 권합니다."
+      : "위에서 아래로 순리 있게 힘이 실리는 흐름이므로\n분명한 기준을 세워 주도적으로 추진해 볼 만합니다.";
+  } else if (res.gwache.startsWith("반음과")) {
+    conclusion = "안팎의 변동과 번복이 잦기 쉬운 흐름이므로\n한 번에 확정짓기보다 대안을 두고 유연하게 대응하시길 권합니다.";
+  } else {
+    conclusion = hasVoidInSc
+      ? "현재 흐름에 실마리는 보이나 비어 있는 자리가 남아 있으므로\n조급한 결정보다 조건 점검과 시기 조율을 우선하시길 권합니다."
+      : `${sc1.gen}(${sc1.genH})의 기운으로 시작해 ${sc3.gen}(${sc3.genH})로 이어지므로\n핵심 기준을 먼저 정리한 뒤 차근히 실행하시길 권합니다.`;
+  }
+
+  const p1Title = `${a1.genH} ${a1.gen} · ${GEN_EPITHET[a1.gen] || ""}`;
+  const p1RelNote = a1.hEl === a1.bEl
+    ? `같은 ${EL_PLAIN[a1.hEl]}의 기운으로 나와 어우러집니다.`
+    : (GEN[a1.bEl] === a1.hEl || GEN[a1.hEl] === a1.bEl)
+    ? `${EL_PLAIN[a1.bEl]}과 ${EL_PLAIN[a1.hEl]}이 서로 돕는 모습입니다.`
+    : `${EL_PLAIN[a1.bEl]}과 ${EL_PLAIN[a1.hEl]}이 서로 견제하는 긴장이 담겨 있습니다.`;
+  const p1Body = a1.gen === "귀인"
+    ? `지금 자리의 기반은 쉽게 흔들리지 않는 모습입니다. 나를 뜻하는 제1과에 가장 귀한 별인 貴人이 앉아, ${p1RelNote} 윗사람이나 경험자의 도움을 구해 볼 만합니다.`
+    : `나를 뜻하는 제1과에 ${a1.genH}(${a1.gen})이 자리하여 ${p1RelNote} 먼저 내 자리의 중심과 기준을 단단히 세워 두는 것이 출발점입니다.`;
+
+  const p2Title = `${sc1.genH} ${sc1.gen} · ${GEN_EPITHET[sc1.gen] || ""}`;
+  const p2Body = a3.botK
+    ? `${m3}의 마찰은 있어도 대화로 풀 여지가 남아 있습니다. ${m3}을 뜻하는 제3과에서 아래의 ${a3.bHj}(${EL_PLAIN[a3.bEl]})이 위의 ${a3.hH}(${EL_PLAIN[a3.hEl]})을 치받으니 압박을 느끼기 쉽습니다. 그러나 초전에 ${sc1.genH}(${sc1.gen})이 함께 있어 ${GEN_EPITHET[sc1.gen]}의 결로 조건을 조율할 길이 보입니다.`
+    : `시작을 여는 초전 ${sc1.bH}(${sc1.b})에 ${sc1.genH}(${sc1.gen})이 함께하고, ${m3}을 뜻하는 제3과는 ${a3.hH}/${a3.bHj}(${sikePlainRel(a3)})의 구조입니다. 무리하게 밀어붙이기보다 ${sc1.gen}의 성향에 맞춰 차근히 실마리를 풀어 가는 편이 좋습니다.`;
+
+  const p3Title = sc3.isVoid
+    ? `${sc3.bH} ${sc3.b} · 아직 비어 있는 길`
+    : `${sc3.bH} ${sc3.b} · ${sc3.genH} ${sc3.gen}로 맺는 끝자리`;
+  let p3Body;
+  if (sc3.isVoid && isHorseInSc3) {
+    p3Body = `당장 옮기면 기대한 만큼 손에 쥐지 못할 수 있습니다. 이동을 뜻하는 역마(驛馬) ${horseH}이 마지막 자리에 왔으나, 비어 있다는 뜻의 공망(空亡)에 들었습니다. ${sc3.genH}이 받쳐 주니, 길이 막혔다기보다 아직 여물지 않은 것으로 봅니다.`;
+  } else if (sc3.isVoid) {
+    p3Body = `마무리를 뜻하는 말전 ${sc3.bH}(${sc3.b})이 비어 있는 공망(空亡)에 들었습니다. 지금 당장 결실을 서두르면 기대와 어긋나기 쉬우나, ${sc3.genH}(${sc3.gen})이 끝자리를 감싸고 있어 때가 차면 자연스럽게 윤곽이 드러납니다.`;
+  } else if (hasVoidInSc) {
+    const voidPhases = res.sanchuan.filter(r=>r.isVoid).map(r=>`${r.phase.split("(")[0]} ${r.bH}`).join(", ");
+    p3Body = `삼전 가운데 ${voidPhases} 자리가 공망(空亡)에 해당해 중간 과정에서 잠시 비어 있거나 지연될 수 있습니다. 다만 끝자리 말전 ${sc3.bH}에 ${sc3.genH}(${sc3.gen})이 자리해 시간이 지나며 차분히 정리되는 흐름입니다.`;
+  } else {
+    p3Body = `끝자리 말전 ${sc3.bH}(${sc3.b})에 ${sc3.genH}(${sc3.gen} · ${GEN_EPITHET[sc3.gen]})이 자리하고 있습니다. 중간 과정의 ${sc2.genH}(${sc2.gen}) 변수만 차분히 관리하면 끝에서 안정적인 매듭을 지을 수 있습니다.`;
+  }
+
+  const timingTitle = `때 · ${vw.rangeLabel}`;
+  const timingBody = `비어 있던 ${bH(res.v1)}과 ${bH(res.v2)}가 달의 기운으로 채워지는 때입니다. 큰 결정이나 변동은 이 무렵에 본격적으로 견주어 보시기를 권합니다.`
+    + (res.exitStr ? ` (단기적으로는 공망이 벗어나는 ${res.exitStr} 이후부터 숨통이 트입니다.)` : "");
+
+  const act1 = res.gwache.startsWith("중심과")
+    ? "혼자 결정을 내리기 전에, 조건과 역할을 조정할 수 있는지 윗사람 또는 핵심 관계자와 먼저 의논하십시오."
+    : "결정의 핵심 기준 1~2가지를 먼저 문서로 정리한 뒤, 관련 당사자와 차분히 조건을 확인하십시오.";
+  const act2 = `중요한 만남이나 새로운 기회를 찾을 때는 ${lokDir}을 먼저 살피십시오. 안정된 자리를 뜻하는 정록(正祿) ${lokH}의 방향입니다.`;
+  const dont = hasVoidInSc
+    ? "조급한 마음에 먼저 기존 자리를 내려놓지 마십시오. 다음 단계의 조건을 문서로 확인하기 전에는 최종 결정을 미루는 편이 좋습니다."
+    : "감정이 앞선 즉흥적 대응은 피하십시오. 세부 조건과 일정의 빈틈을 한 번 더 점검한 뒤에 확정하시기 바랍니다.";
+
+  return { certDate, revisit: vw.revisitLabel, conclusion, p1Title, p1Body, p2Title, p2Body, p3Title, p3Body, timingTitle, timingBody, act1, act2, dont };
+}
+
+function renderCertificate(res, d) {
+  const client = document.getElementById("qClient").value.trim() || "의뢰인 A";
+  const question = document.getElementById("qQuestion").value.trim() || "질문을 입력하세요";
+  const practitioner = document.getElementById("qPractitioner").value.trim();
+  const [m3, m4] = TOPIC_MAP[currentTopic] || ["상대", "상대의 뒤편"];
+
+  const phaseMeta = [
+    ["初傳 초전 · 시작", res.sanchuan[0]],
+    ["中傳 중전 · 과정", res.sanchuan[1]],
+    ["末傳 말전 · 끝", res.sanchuan[2]]
+  ];
+  const scHtml = phaseMeta.map(([lbl, r]) => `
+    <div class="cert-sc-col">
+      <div class="cert-sc-phase">${lbl}</div>
+      <div class="cert-sc-hanja cert-serif">${r.bH}</div>
+      <div class="cert-sc-gen">${r.b} · ${r.genH} ${r.gen}</div>
+      <div class="cert-sc-epi">${GEN_EPITHET[r.gen] || ""}</div>
+      ${r.isVoid ? '<div class="cert-sc-void">空亡 공망 · 아직 빈자리</div>' : ''}
+    </div>
+  `).join("");
+
+  const gw = GWACHE_EDITORIAL[res.gwache] || { title: res.gwache, desc: res.reason };
+  const mirrorLabels = ["제1과 · 나의 겉", "제2과 · 나의 속", `제3과 · ${m3}`, `제4과 · ${m4}`];
+  const mirrorRows = res.sike.map((a, idx) => `
+    <tr>
+      <td contenteditable="true">${escHtml(mirrorLabels[idx])}</td>
+      <td><strong>${a.hH} / ${a.bHj}</strong></td>
+      <td>${sikePlainRel(a)}</td>
+      <td>${a.genH} ${a.gen} · ${GEN_EPITHET[a.gen] || ""}</td>
+    </tr>
+  `).join("");
+
+  const [lh, lm] = res.astro.localIso.slice(11,16).split(":");
+  const [th, tm] = res.astro.tstIso.slice(11,16).split(":");
+  const metaLine = `점시 ${parseInt(lh,10)}시 ${lm}분, ${res.astro.cityName} (진태양시 ${parseInt(th,10)}시 ${tm}분) · ${gzH(res.astro.yearGz)}년 ${gzH(res.astro.monthGz)}월 ${gzH(res.astro.dayGz)}일 ${gzH(res.astro.hourGz)}시 · ${bH(res.wj)}월장 · 제${res.guk}국 · 공망 ${bH(res.v1)+bH(res.v2)}`;
+
+  document.getElementById("certPrintRoot").innerHTML = `
+    <article class="cert-page" id="certPage1">
+      <div>
+        <div class="cert-head">
+          <div>
+            <h1 class="cert-title cert-serif">大六壬 감정서</h1>
+            <p class="cert-subtitle">대육임 · 질문한 순간의 하늘과 땅으로 읽는 점</p>
+          </div>
+          <div class="cert-head-right">
+            <div id="liveClientTop">${escHtml(client)}</div>
+            <div>감정일 <span contenteditable="true">${escHtml(d.certDate)}</span></div>
+          </div>
+        </div>
+
+        <div class="cert-q-label">물으신 것</div>
+        <p class="cert-q-text" id="liveQuestion" contenteditable="true">“${escHtml(question)}”</p>
+        <p class="cert-conclusion" id="liveConclusion" contenteditable="true">${escHtml(d.conclusion)}</p>
+
+        <div class="cert-sanchuan-box">${scHtml}</div>
+
+        <h2 class="cert-gwache-title">${escHtml(gw.title)}</h2>
+        <p class="cert-gwache-desc" contenteditable="true">${escHtml(gw.desc)}</p>
+
+        <table class="cert-mirror-table">
+          <thead>
+            <tr>
+              <th style="width:24%;">네 가지 거울</th>
+              <th style="width:15%;">위 / 아래</th>
+              <th style="width:22%;">관계</th>
+              <th style="width:39%;">자리한 별</th>
+            </tr>
+          </thead>
+          <tbody>${mirrorRows}</tbody>
+        </table>
+
+        <div class="cert-meta-line">${escHtml(metaLine)}</div>
+      </div>
+
+      <div class="cert-footer">
+        <span id="liveClientFoot">대육임 감정서 · ${escHtml(client)}</span>
+        <span>1 / 2</span>
+      </div>
+    </article>
+
+    <article class="cert-page" id="certPage2">
+      <div>
+        <h2 class="cert-p2-h2 cert-serif">풀이</h2>
+
+        <div class="cert-interp-block">
+          <h3 class="cert-interp-title" id="liveP1Title" contenteditable="true">${escHtml(d.p1Title)}</h3>
+          <p class="cert-interp-body" id="liveP1Body" contenteditable="true">${escHtml(d.p1Body)}</p>
+        </div>
+
+        <div class="cert-interp-block">
+          <h3 class="cert-interp-title" id="liveP2Title" contenteditable="true">${escHtml(d.p2Title)}</h3>
+          <p class="cert-interp-body" id="liveP2Body" contenteditable="true">${escHtml(d.p2Body)}</p>
+        </div>
+
+        <div class="cert-interp-block">
+          <h3 class="cert-interp-title" id="liveP3Title" contenteditable="true">${escHtml(d.p3Title)}</h3>
+          <p class="cert-interp-body" id="liveP3Body" contenteditable="true">${escHtml(d.p3Body)}</p>
+        </div>
+
+        <div class="cert-timing-box">
+          <h3 class="cert-timing-title" id="liveTimingTitle" contenteditable="true">${escHtml(d.timingTitle)}</h3>
+          <p class="cert-timing-body" id="liveTimingBody" contenteditable="true">${escHtml(d.timingBody)}</p>
+        </div>
+
+        <h2 class="cert-p2-h2 cert-serif" style="margin-top:4px;">행동</h2>
+        <p class="cert-action-item"><strong>할 일 하나.</strong> <span id="liveAct1" contenteditable="true">${escHtml(d.act1)}</span></p>
+        <p class="cert-action-item"><strong>할 일 둘.</strong> <span id="liveAct2" contenteditable="true">${escHtml(d.act2)}</span></p>
+        <p class="cert-action-item"><strong>하지 말 일.</strong> <span id="liveDont" contenteditable="true">${escHtml(d.dont)}</span></p>
+
+        <div class="cert-note-area">
+          <h3 class="cert-note-title cert-serif">감정인의 말</h3>
+          <div id="liveMemo" class="cert-note-editable" contenteditable="true"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cert-sign-bar">
+          <div>다시 살펴볼 날 · <span id="liveRevisit" contenteditable="true">${escHtml(d.revisit)}</span></div>
+          <div>감정인 <span id="livePractitioner" class="cert-sign-line" contenteditable="true">${escHtml(practitioner)}</span> (인)</div>
+        </div>
+        <div class="cert-footer" style="padding-top:8px;">
+          <span>전통 육임에 따른 참고 의견이며, 최종 결정은 의뢰인께서 하십시오.</span>
+          <span>2 / 2</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function syncQuickFields() {
+  const c = document.getElementById("qClient").value.trim() || "의뢰인 A";
+  const q = document.getElementById("qQuestion").value.trim() || "질문을 입력하세요";
+  const top = document.getElementById("liveClientTop");
+  const foot = document.getElementById("liveClientFoot");
+  const qEl = document.getElementById("liveQuestion");
+  if (top) top.textContent = c;
+  if (foot) foot.textContent = `대육임 감정서 · ${c}`;
+  if (qEl) qEl.textContent = `“${q}”`;
+}
+
+function savePractitionerName() {
+  const v = document.getElementById("qPractitioner").value.trim();
+  try { localStorage.setItem("novacell_daeyukim_practitioner", v); } catch (_) {}
+  const el = document.getElementById("livePractitioner");
+  if (el) el.textContent = v;
+}
+
+function selectTopic(topic, btn) {
+  currentTopic = topic;
+  document.querySelectorAll(".btn-chip").forEach(b => b.classList.toggle("active", b.dataset.topic === topic));
+  generateCertificate();
+}
+
+function setNowInputs() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const h = String(now.getHours()).padStart(2, "0");
+  const mi = String(now.getMinutes()).padStart(2, "0");
+  document.getElementById("qDate").value = `${y}-${m}-${d}`;
+  document.getElementById("qTime").value = `${h}:${mi}`;
+}
+
+function setNowTimeAndBuild() {
+  setNowInputs();
+  generateCertificate();
+}
+
+function loadSampleTestA() {
+  document.getElementById("qClient").value = "의뢰인 A";
+  document.getElementById("qQuestion").value = "지금 직장에 남는 것이 좋을까요, 옮기는 것이 좋을까요?";
+  document.getElementById("qDate").value = "2026-12-30";
+  document.getElementById("qTime").value = "22:29";
+  document.getElementById("qCity").value = "서울|126.9780|Asia/Seoul";
+  currentTopic = "직장";
+  document.querySelectorAll(".btn-chip").forEach(b => b.classList.toggle("active", b.dataset.topic === "직장"));
+  generateCertificate();
+}
+
+function generateCertificate() {
+  const dateStr = document.getElementById("qDate").value;
+  const timeStr = document.getElementById("qTime").value;
+  const [cityName, lonStr, tzName] = document.getElementById("qCity").value.split("|");
+  if (!dateStr || !timeStr) return;
+  const astro = computeAstro(dateStr, timeStr, parseFloat(lonStr), tzName, cityName);
+  const res = calcLiuren(astro.dayGz, 1, astro.hb, astro.woljang, astro);
+  currentRes = res;
+
+  const warns = [];
+  if (astro.boundaryWarn) warns.push(`${astro.boundaryWarn} (진태양시 ${astro.tstIso})`);
+  if (res.shehaiSchoolWarn) warns.push(`${res.shehaiSchoolWarn} (3-A와 3-D 책 방식 초전 차이)`);
+  const wb = document.getElementById("warnBanner");
+  if (warns.length) {
+    wb.classList.remove("hidden");
+    wb.textContent = "⚠️ 감정인 확인: " + warns.join(" / ");
+  } else {
+    wb.classList.add("hidden");
+  }
+
+  document.getElementById("expertNlmPre").textContent = res.nlm;
+  renderCertificate(res, buildDraft(res));
+}
+
+function toggleExpertDrawer() {
+  document.getElementById("expertDrawer").classList.toggle("hidden");
+}
+
+async function copyNlmPrompt() {
+  if (!currentRes) return;
+  const q = document.getElementById("qQuestion").value.trim() || "(질문 미입력)";
+  const prompt = [
+    "아래 대육임 [과식표]는 코드로 검증된 확정값입니다. 과식·삼전·12천장·공망·정록을 임의로 바꾸지 말고, 아래 태그 형식으로 정중하고 간결한 한국어 풀이를 작성해 주세요.",
+    "",
+    `질문: ${q}`,
+    "",
+    "[결론] 1~2줄 핵심 결론",
+    "[풀이1제목] 한자+한글 천장 · 짧은 별칭",
+    "[풀이1] 2~3문장 풀이",
+    "[풀이2제목] 한자+한글 천장 · 짧은 별칭",
+    "[풀이2] 2~3문장 풀이",
+    "[풀이3제목] 말전/공망 소제목",
+    "[풀이3] 2~3문장 풀이",
+    "[때제목] 때 · 시기 요약",
+    "[때] 2문장 설명",
+    "[할일1] 구체적 행동 1",
+    "[할일2] 정록 방위를 포함한 구체적 행동 2",
+    "[하지말일] 피해야 할 행동 1",
+    "",
+    currentRes.nlm
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(prompt);
+    const b = document.getElementById("btnCopyNlm");
+    b.textContent = "✅ 복사 완료!";
+    setTimeout(() => b.textContent = "📋 노트북LM 프롬프트 복사", 1800);
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = prompt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    alert("노트북LM 프롬프트가 복사되었습니다.");
+  }
+}
+
+function applyNlmResponse() {
+  const raw = document.getElementById("nlmPasteBox").value.trim();
+  if (!raw) { alert("노트북LM 답변을 먼저 붙여 넣어 주세요."); return; }
+  const pairs = [
+    ["결론","liveConclusion"],["풀이1제목","liveP1Title"],["풀이1","liveP1Body"],
+    ["풀이2제목","liveP2Title"],["풀이2","liveP2Body"],
+    ["풀이3제목","liveP3Title"],["풀이3","liveP3Body"],
+    ["때제목","liveTimingTitle"],["때","liveTimingBody"],
+    ["할일1","liveAct1"],["할일2","liveAct2"],["하지말일","liveDont"]
+  ];
+  let matched = 0;
+  for (const [tag, id] of pairs) {
+    const re = new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\[(?:결론|풀이1제목|풀이1|풀이2제목|풀이2|풀이3제목|풀이3|때제목|때|할일1|할일2|하지말일)\\]|$)`);
+    const m = raw.match(re);
+    if (m && m[1].trim()) {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = m[1].trim(); matched++; }
+    }
+  }
+  if (matched === 0) {
+    alert("태그([결론], [풀이1] 등)를 찾지 못했습니다.");
+    return;
+  }
+  alert(`${matched}개 항목이 감정서에 반영되었습니다.`);
+}
+
+function bootWorkspace() {
+  try {
+    const saved = localStorage.getItem("novacell_daeyukim_practitioner") || "";
+    if (saved) document.getElementById("qPractitioner").value = saved;
+  } catch (_) {}
+  setNowInputs();
+  generateCertificate();
+}
+
+
+async function adminSignOut() {
+  if (window.NovaCellAuth) await window.NovaCellAuth.signOut();
+  location.href = "/ko/";
+}
+
+async function verifyAdminAndBoot() {
+  const gate = document.getElementById("adminGateScreen");
+  const msg = document.getElementById("gateStatusMsg");
+  const actions = document.getElementById("gateActions");
+  const shell = document.getElementById("appShell");
+
+  // localhost 미리보기에서도 운영과 동일하게 실제 Supabase 로그인/관리자 검증 수행
+  if (!window.NovaCellAuth || !window.NovaCellAuth.configured()) {
+    msg.textContent = "회원 인증 설정을 불러오지 못했습니다. 운영 도메인(novacell.kr)에서 접속해 주세요.";
+    actions.classList.remove("hidden");
+    actions.innerHTML = `<a class="btn btn-primary" href="/ko/">홈으로 돌아가기</a>`;
+    return;
+  }
+
+  try {
+    const auth = window.NovaCellAuth;
+    const session = await auth.getSession();
+    const user = session ? await auth.getUser() : null;
+    if (!session || !user) {
+      msg.textContent = "이 페이지는 등록된 NovaCell 관리자만 사용할 수 있습니다. 관리자 계정으로 로그인해 주세요.";
+      actions.classList.remove("hidden");
+      const ret = encodeURIComponent(location.href);
+      actions.innerHTML = `
+        <a class="btn btn-gold" href="login.html?lang=ko&return=${ret}">관리자 계정으로 로그인</a>
+        <a class="btn btn-soft" href="/ko/">홈으로 돌아가기</a>
+      `;
+      return;
+    }
+
+    // Supabase RLS (policy: auth.uid() = user_id) 기반 관리자 테이블 실조회
+    const cfg = auth.config;
+    const res = await fetch(
+      `${cfg.supabaseUrl}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(user.id)}`,
+      {
+        method: "GET",
+        headers: {
+          apikey: cfg.supabaseAnonKey,
+          Authorization: `Bearer ${session.access_token}`,
+          Accept: "application/json"
+        }
+      }
+    );
+    const rows = res.ok ? await res.json() : [];
+    if (!Array.isArray(rows) || rows.length === 0) {
+      msg.textContent = `현재 로그인된 계정(${user.email || "일반 회원"})에는 관리자 권한이 없습니다.`;
+      actions.classList.remove("hidden");
+      actions.innerHTML = `
+        <button type="button" class="btn btn-primary" onclick="adminSignOut()">다른 계정으로 로그인</button>
+        <a class="btn btn-soft" href="/ko/">홈으로 돌아가기</a>
+      `;
+      return;
+    }
+
+    // 관리자 인증 통과!
+    document.getElementById("adminEmailChip").textContent = `관리자 · ${user.email || ""}`;
+    gate.classList.add("hidden");
+    shell.classList.remove("hidden");
+    bootWorkspace();
+  } catch (err) {
+    msg.textContent = "관리자 권한 확인 중 일시적 오류가 발생했습니다. 다시 시도해 주세요.";
+    actions.classList.remove("hidden");
+    actions.innerHTML = `
+      <button type="button" class="btn btn-primary" onclick="location.reload()">다시 확인</button>
+      <a class="btn btn-soft" href="/ko/">홈으로 돌아가기</a>
+    `;
+  }
+}
+
+verifyAdminAndBoot();
+
+  </script>
+</body>
+</html>
