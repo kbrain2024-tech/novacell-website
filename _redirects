@@ -31,8 +31,39 @@ http://frequency.novacell.kr/*    /frequency-app/:splat  200!
 /frequency-app/                   /frequency-app/index.html  200
 
 # 4. Academy & Clinical Master Class Routing
-https://academy.novacell.kr/*   https://novacell.kr/ko/education.html  302!
-http://academy.novacell.kr/*    https://novacell.kr/ko/education.html  302!
+https://academy.novacell.kr/*   https://novacell.kr/ko/education  302!
+http://academy.novacell.kr/*    https://novacell.kr/ko/education  302!
+
+# 4-1. Canonical Host (www / http -> apex) Direct Single-Hop 301
+https://www.novacell.kr/               https://novacell.kr/ko/      301!
+https://www.novacell.kr/index.html     https://novacell.kr/ko/      301!
+https://www.novacell.kr/ko             https://novacell.kr/ko/      301!
+https://www.novacell.kr/ko/            https://novacell.kr/ko/      301!
+https://www.novacell.kr/ko/index.html  https://novacell.kr/ko/      301!
+https://www.novacell.kr/en             https://novacell.kr/en/      301!
+https://www.novacell.kr/en/            https://novacell.kr/en/      301!
+https://www.novacell.kr/en/index.html  https://novacell.kr/en/      301!
+https://www.novacell.kr/*              https://novacell.kr/:splat   301!
+http://www.novacell.kr/                https://novacell.kr/ko/      301!
+http://www.novacell.kr/index.html      https://novacell.kr/ko/      301!
+http://www.novacell.kr/ko              https://novacell.kr/ko/      301!
+http://www.novacell.kr/ko/             https://novacell.kr/ko/      301!
+http://www.novacell.kr/ko/index.html   https://novacell.kr/ko/      301!
+http://www.novacell.kr/en              https://novacell.kr/en/      301!
+http://www.novacell.kr/en/             https://novacell.kr/en/      301!
+http://www.novacell.kr/en/index.html   https://novacell.kr/en/      301!
+http://www.novacell.kr/*               https://novacell.kr/:splat   301!
+http://novacell.kr/                    https://novacell.kr/ko/      301!
+http://novacell.kr/index.html          https://novacell.kr/ko/      301!
+http://novacell.kr/ko/index.html       https://novacell.kr/ko/      301!
+http://novacell.kr/en/index.html       https://novacell.kr/en/      301!
+http://novacell.kr/*                   https://novacell.kr/:splat   301!
+
+# 4-2. Canonical Home & Index Redirects (Zero-Loop: /ko/ serves ko/index.html directly)
+/               /ko/   301!
+/index.html     /ko/   301!
+/ko/index.html  /ko/   301!
+/en/index.html  /en/   301!
 
 # 5. Reflex Therapy Guide Canonical & Routing (v32 Priority Fix)
 /en/reflex-guide             /en/reflex-therapy-guide       301!
