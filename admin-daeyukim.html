@@ -410,7 +410,7 @@
           </div>
           <div>
             <label class="fld-lbl" for="qPractitioner">감정인 성명 (서명·도장 자동 생성)</label>
-            <input id="qPractitioner" class="fld" placeholder="예: 박창혁 (입력 시 서명·도장 자동)" oninput="savePractitionerName()" />
+            <input id="qPractitioner" class="fld" value="박창혁" placeholder="예: 박창혁" oninput="savePractitionerName(this.value)" />
             <label class="seal-opt-row">
               <input id="qAutoSeal" type="checkbox" checked onchange="savePractitionerName()" />
               <span>필기체 서명 · 사각 도장 자동 표시</span>
@@ -1238,6 +1238,14 @@ function renderCertificate(res, d) {
         <button type="button" class="btn-preset ${currentMemoPresetKey==='caution'?'active':''}" data-preset="caution" onclick="applyMemoPreset('caution')">③ 신중 보류·준비 초안</button>
         <button type="button" class="btn-preset ${currentMemoPresetKey==='clear'?'active':''}" data-preset="clear" onclick="applyMemoPreset('clear')">④ 비우기 (자필 필기줄)</button>
       </div>
+      <div class="memo-preset-row" style="margin-top:8px;">
+        <span style="font-size:12px;font-weight:800;color:#162538;">🖋️ 서명·사각 도장 성명:</span>
+        <input id="qPractitionerInline" class="fld" style="width:150px;padding:5px 9px;font-size:12.5px;" value="${escHtml(practitioner)}" placeholder="예: 박창혁" oninput="savePractitionerName(this.value)" />
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#334155;font-weight:700;cursor:pointer;">
+          <input id="qAutoSealInline" type="checkbox" ${useAutoSeal?'checked':''} style="width:15px;height:15px;accent-color:#8b3d1e;" onchange="toggleAutoSealSync(this.checked)" />
+          <span>필기체 서명 · 사각 도장 표시</span>
+        </label>
+      </div>
     </section>
 
     <article class="cert-page" id="certPage2">
@@ -1303,15 +1311,27 @@ function syncQuickFields() {
   if (qEl) qEl.textContent = `“${q}”`;
 }
 
-function savePractitionerName() {
-  const v = document.getElementById("qPractitioner").value.trim();
+function savePractitionerName(overrideVal) {
+  const topIn = document.getElementById("qPractitioner");
+  const inlIn = document.getElementById("qPractitionerInline");
+  const v = (typeof overrideVal === "string" ? overrideVal : (topIn ? topIn.value : "")).trim();
+  if (topIn && topIn.value !== v) topIn.value = v;
+  if (inlIn && inlIn.value !== v) inlIn.value = v;
   const autoSeal = document.getElementById("qAutoSeal") ? document.getElementById("qAutoSeal").checked : true;
+  const inlChk = document.getElementById("qAutoSealInline");
+  if (inlChk) inlChk.checked = autoSeal;
   try {
     localStorage.setItem("novacell_daeyukim_practitioner", v);
     localStorage.setItem("novacell_daeyukim_autoseal", autoSeal ? "1" : "0");
   } catch (_) {}
   const signBox = document.getElementById("liveSignBox");
   if (signBox) signBox.innerHTML = buildSignatureBlockHtml(v, autoSeal);
+}
+
+function toggleAutoSealSync(checked) {
+  const topChk = document.getElementById("qAutoSeal");
+  if (topChk) topChk.checked = !!checked;
+  savePractitionerName();
 }
 
 function selectTopic(topic, btn) {
@@ -1438,8 +1458,8 @@ function applyNlmResponse() {
 
 function bootWorkspace() {
   try {
-    const saved = localStorage.getItem("novacell_daeyukim_practitioner") || "";
-    if (saved) document.getElementById("qPractitioner").value = saved;
+    const saved = localStorage.getItem("novacell_daeyukim_practitioner");
+    document.getElementById("qPractitioner").value = (saved && saved.trim()) ? saved.trim() : "박창혁";
     const savedSeal = localStorage.getItem("novacell_daeyukim_autoseal");
     if (savedSeal !== null && document.getElementById("qAutoSeal")) {
       document.getElementById("qAutoSeal").checked = (savedSeal === "1");
