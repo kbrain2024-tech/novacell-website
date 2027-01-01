@@ -8,7 +8,7 @@
   <title>大六壬 감정서 · NovaCell 관리자 전용</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
   <script src="js/novacell-auth-config.js"></script>
   <script src="js/novacell-auth.js"></script>
   <style>
@@ -139,6 +139,24 @@
       width:100%; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;
       font-size:12.5px; font-family:inherit; resize:vertical;
     }
+    .pdf-drop-zone {
+      margin-top:10px; padding:11px 14px; border:1.5px dashed #b8a68a; border-radius:11px;
+      background:#faf7f0; cursor:pointer; transition:border-color .15s ease, background .15s ease;
+    }
+    .pdf-drop-zone:hover, .pdf-drop-zone.dragover {
+      border-color:#162538; background:#f0f5fb;
+    }
+    .pdf-drop-main {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+      font-size:12px; color:#334155;
+    }
+    .pdf-drop-status {
+      margin-top:7px; padding:6px 10px; border-radius:8px; font-size:12px; font-weight:700;
+      background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;
+    }
+    .pdf-drop-status.warn {
+      background:#fffbeb; color:#92400e; border-color:#fcd34d;
+    }
 
     /* ===== A4 2쪽 감정서 (화면 미리보기 & 인쇄/PDF 완벽 일치) ===== */
     .cert-pages-wrap {
@@ -233,27 +251,28 @@
       font-size:9.8pt; color:#162538;
     }
     .cert-sign-right {
-      display:flex; align-items:center; gap:8px;
+      display:flex; align-items:center; gap:10px;
     }
     .cert-sign-line {
       display:inline-block; min-width:118px; border-bottom:1px solid #475569;
       text-align:center; padding:0 8px 2px; margin:0 2px; font-weight:600;
     }
     .cert-sig-wrap {
-      display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-end;
-      min-width:128px; padding:0 6px; position:relative;
+      display:inline-flex; align-items:baseline; justify-content:center; gap:5px;
+      padding:0 4px; position:relative;
     }
     .cert-sig-hand {
-      font-family:"Nanum Brush Script","Nanum Pen Script",cursive;
-      font-size:23pt; line-height:1.0; color:#142236; letter-spacing:.04em;
-      transform:rotate(-2.2deg); white-space:nowrap;
+      font-family:"East Sea Dokdo","Nanum Brush Script","Gungsuh",cursive;
+      font-size:33pt; line-height:0.95; color:#111827; letter-spacing:.04em;
+      white-space:nowrap;
     }
-    .cert-sig-swoosh {
-      width:118px; height:8px; margin-top:-2px; display:block;
+    .cert-sig-title {
+      font-family:"East Sea Dokdo","Nanum Brush Script","Gungsuh",cursive;
+      font-size:18pt; line-height:1.0; color:#1f2937; letter-spacing:.03em;
+      white-space:nowrap;
     }
     .cert-seal-svg {
-      width:46px; height:46px; flex:0 0 46px; display:block;
-      transform:rotate(-3deg);
+      width:48px; height:48px; flex:0 0 48px; display:block;
       -webkit-print-color-adjust:exact; print-color-adjust:exact;
     }
 
@@ -431,9 +450,20 @@
           </div>
         </div>
         <pre id="expertNlmPre"></pre>
-        <div style="margin-top:10px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
-          <textarea id="nlmPasteBox" rows="2" style="flex:1;min-width:260px;" placeholder="노트북LM에서 받은 답변([결론], [풀이1]~[풀이3], [때], [할일1] 등)을 붙여넣고 [적용]을 누르면 아래 감정서에 바로 반영됩니다."></textarea>
-          <button type="button" class="btn btn-primary" style="padding:9px 14px;font-size:12.5px;" onclick="applyNlmResponse()">📥 감정서에 적용</button>
+        <div id="nlmPdfDropZone" class="pdf-drop-zone" onclick="document.getElementById('nlmPdfInput').click()">
+          <input id="nlmPdfInput" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" class="hidden" onchange="handleNlmFileInput(this)" />
+          <div class="pdf-drop-main">
+            <span>📄 <strong>노트북LM PDF 파일</strong>을 여기에 끌어다 놓거나, 클릭해 불러오거나, 파일 복사(Ctrl+C) 후 아래 칸에 <strong>Ctrl+V</strong> 하세요</span>
+            <span class="btn btn-soft" style="padding:5px 11px;font-size:11.5px;pointer-events:none;">📂 PDF 파일 선택</span>
+          </div>
+          <div id="nlmPdfStatus" class="pdf-drop-status hidden"></div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
+          <textarea id="nlmPasteBox" rows="3" style="flex:1;min-width:260px;" placeholder="노트북LM 답변 글이나 PDF 파일(Ctrl+V 또는 드래그)을 넣으면 자동으로 텍스트를 추출해 아래 감정서에 반영합니다."></textarea>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" class="btn btn-primary" style="padding:9px 14px;font-size:12.5px;" onclick="applyNlmResponse()">📥 감정서에 적용</button>
+            <button type="button" class="btn btn-soft" style="padding:6px 11px;font-size:11.5px;" onclick="applyNlmToMemoOnly()">✍️ 감정인의 말에 넣기</button>
+          </div>
         </div>
       </section>
 
@@ -907,60 +937,31 @@ let currentMemoPresetKey = "warm";
 function buildSquareSealSvg(rawName) {
   const cleaned = String(rawName || "").replace(/\s+/g, "");
   if (!cleaned) return "";
-  const chars = Array.from(cleaned);
-  let cells = [];
-  if (chars.length === 1) {
-    // 1글자: 세로 2칸 [성, 印]
-    cells = [
-      { ch: chars[0], x: 32, y: 24, sz: 19 },
-      { ch: "印", x: 32, y: 47, sz: 18 }
-    ];
-  } else if (chars.length === 2) {
-    // 2글자: 전통 2x2 [우상 c0, 우하 c1, 좌상 之, 좌하 印]
-    cells = [
-      { ch: chars[0], x: 44, y: 24, sz: 18 },
-      { ch: chars[1], x: 44, y: 47, sz: 18 },
-      { ch: "之", x: 20, y: 24, sz: 17 },
-      { ch: "印", x: 20, y: 47, sz: 18 }
-    ];
-  } else if (chars.length === 3) {
-    // 3글자(예: 박창혁): 전통 2x2 [우상 박, 우하 창, 좌상 혁, 좌하 印]
-    cells = [
-      { ch: chars[0], x: 44, y: 24, sz: 18 },
-      { ch: chars[1], x: 44, y: 47, sz: 18 },
-      { ch: chars[2], x: 20, y: 24, sz: 18 },
-      { ch: "印", x: 20, y: 47, sz: 18 }
-    ];
-  } else if (chars.length === 4) {
-    // 4글자: 전통 2x2 [우상 c0, 우하 c1, 좌상 c2, 좌하 c3]
-    cells = [
-      { ch: chars[0], x: 44, y: 24, sz: 18 },
-      { ch: chars[1], x: 44, y: 47, sz: 18 },
-      { ch: chars[2], x: 20, y: 24, sz: 18 },
-      { ch: chars[3], x: 20, y: 47, sz: 18 }
-    ];
+  // 박창혁 / 박창혁 박사 → 한자 4자 전통 낙관 (우상 朴, 우하 窓, 좌상 赫, 좌하 印)
+  let sealChars;
+  if (cleaned.includes("박창혁")) {
+    sealChars = ["朴", "窓", "赫", "印"];
   } else {
-    // 5글자(예: 박창혁 박사) → '印' 자동 추가해 전통 2열×3행 6칸 대칭 배치 (우열: 박/창/혁, 좌열: 박/사/印)
-    const take = (chars.length === 5 && chars[4] !== "印") ? [...chars, "印"] : chars.slice(0, 6);
-    const half = Math.ceil(take.length / 2);
-    const rightCol = take.slice(0, half);
-    const leftCol = take.slice(half);
-    const sz = half >= 3 ? 13.5 : 16;
-    rightCol.forEach((ch, idx) => {
-      const y = half === 3 ? (17.5 + idx * 14.5) : (24 + idx * 22);
-      cells.push({ ch, x: 43.5, y, sz });
-    });
-    leftCol.forEach((ch, idx) => {
-      const y = leftCol.length === 3 ? (17.5 + idx * 14.5) : (leftCol.length === 2 ? (24 + idx * 22) : 32);
-      cells.push({ ch, x: 20.5, y, sz });
-    });
+    const stripped = cleaned.replace(/(박사|선생|원장|소장|대표|교수)$/g, "") || cleaned;
+    const arr = Array.from(stripped);
+    if (arr.length === 1) sealChars = [arr[0], "之", "印", ""];
+    else if (arr.length === 2) sealChars = [arr[0], arr[1], "之", "印"];
+    else if (arr.length === 3) sealChars = [arr[0], arr[1], arr[2], "印"];
+    else sealChars = arr.slice(0, 4);
   }
-  const texts = cells.map(c =>
-    `<text x="${c.x}" y="${c.y}" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif KR','Batang','Gungsuh',serif" font-weight="900" font-size="${c.sz}" fill="#b82822" stroke="#b82822" stroke-width="0.35">${escHtml(c.ch)}</text>`
-  ).join("");
-  return `<svg class="cert-seal-svg" viewBox="0 0 64 64" role="img" aria-label="${escHtml(cleaned)} 사각 도장">
-    <rect x="2.5" y="2.5" width="59" height="59" rx="3" fill="rgba(184,40,34,0.035)" stroke="#b82822" stroke-width="3.2" />
-    <rect x="6.5" y="6.5" width="51" height="51" rx="1.2" fill="none" stroke="#b82822" stroke-width="0.7" stroke-opacity="0.55" />
+  const pos = [
+    { x: 43.5, y: 20.5 }, // 우상 (1번째 글자: 朴)
+    { x: 43.5, y: 44.0 }, // 우하 (2번째 글자: 窓)
+    { x: 20.5, y: 20.5 }, // 좌상 (3번째 글자: 赫)
+    { x: 20.5, y: 44.0 }  // 좌하 (4번째 글자: 印)
+  ];
+  const texts = sealChars.map((ch, idx) => {
+    if (!ch) return "";
+    const p = pos[idx];
+    return `<g transform="translate(${p.x},${p.y}) scale(0.88,1.08)"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif KR','Batang','Gungsuh',serif" font-weight="700" font-size="21.5" fill="#c62218" stroke="#c62218" stroke-width="0.45">${escHtml(ch)}</text></g>`;
+  }).join("");
+  return `<svg class="cert-seal-svg" viewBox="0 0 64 64" role="img" aria-label="${escHtml(sealChars.join(''))} 사각 도장">
+    <rect x="3" y="3" width="58" height="58" rx="3.2" fill="#fff" stroke="#c62218" stroke-width="4.6" />
     ${texts}
   </svg>`;
 }
@@ -970,13 +971,13 @@ function buildSignatureBlockHtml(rawName, useAutoSeal) {
   if (!name || !useAutoSeal) {
     return `<div>감정인 <span id="livePractitioner" class="cert-sign-line" contenteditable="true">${escHtml(name)}</span> (인)</div>`;
   }
+  const m = name.match(/^(.+?)\s+(박사|선생|원장|소장|대표|교수)$/);
+  const mainName = m ? m[1] : name;
+  const subTitle = m ? m[2] : "";
   return `<div class="cert-sign-right">
     <span style="font-size:9.6pt;color:#475569;">감정인</span>
     <span class="cert-sig-wrap">
-      <span id="livePractitioner" class="cert-sig-hand" contenteditable="true">${escHtml(name)}</span>
-      <svg class="cert-sig-swoosh" viewBox="0 0 100 10" aria-hidden="true">
-        <path d="M4 7 Q 42 2, 95 5" fill="none" stroke="#162538" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
-      </svg>
+      <span id="livePractitioner" class="cert-sig-hand" contenteditable="true">${escHtml(mainName)}</span>${subTitle ? `<span class="cert-sig-title">${escHtml(subTitle)}</span>` : ""}
     </span>
     ${buildSquareSealSvg(name)}
   </div>`;
@@ -1415,6 +1416,7 @@ async function copyNlmPrompt() {
     "[할일1] 구체적 행동 1",
     "[할일2] 정록 방위를 포함한 구체적 행동 2",
     "[하지말일] 피해야 할 행동 1",
+    "[감정인의말] 의뢰인에게 전하는 따뜻한 마무리 2~3문장",
     "",
     currentRes.nlm
   ].join("\n");
@@ -1430,30 +1432,245 @@ async function copyNlmPrompt() {
   }
 }
 
-function applyNlmResponse() {
+let pdfJsLoadPromise = null;
+function ensurePdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (pdfJsLoadPromise) return pdfJsLoadPromise;
+  pdfJsLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+    s.async = true;
+    s.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      } else {
+        reject(new Error("PDF 라이브러리를 불러오지 못했습니다."));
+      }
+    };
+    s.onerror = () => reject(new Error("PDF 라이브러리 로드 실패 (인터넷 연결을 확인해 주세요)."));
+    document.head.appendChild(s);
+  });
+  return pdfJsLoadPromise;
+}
+
+function setNlmPdfStatus(msg, isWarn) {
+  const el = document.getElementById("nlmPdfStatus");
+  if (!el) return;
+  if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+  el.textContent = msg;
+  el.classList.toggle("warn", !!isWarn);
+  el.classList.remove("hidden");
+}
+
+async function extractTextFromPdfFile(file) {
+  const pdfjs = await ensurePdfJs();
+  const buf = await file.arrayBuffer();
+  const baseOpts = {
+    data: new Uint8Array(buf),
+    cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
+    cMapPacked: true
+  };
+  let pdf;
+  try {
+    pdf = await pdfjs.getDocument(baseOpts).promise;
+  } catch (_) {
+    pdf = await pdfjs.getDocument({ ...baseOpts, data: new Uint8Array(buf.slice(0)), disableWorker: true }).promise;
+  }
+  const pages = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    let lines = [];
+    let curLine = "";
+    let lastY = null;
+    for (const item of tc.items) {
+      if (typeof item.str !== "string") continue;
+      const y = item.transform ? item.transform[5] : null;
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > 3.5) {
+        if (curLine.trim()) lines.push(curLine.trim());
+        if (Math.abs(y - lastY) > 16) lines.push("");
+        curLine = "";
+      }
+      if (curLine && item.str && !curLine.endsWith(" ") && !item.str.startsWith(" ")) {
+        const prevCh = curLine[curLine.length - 1];
+        const nextCh = item.str[0];
+        if (/[A-Za-z0-9\])]/.test(prevCh) && /[A-Za-z0-9\[(]/.test(nextCh)) curLine += " ";
+      }
+      curLine += item.str;
+      if (item.hasEOL) {
+        if (curLine.trim()) lines.push(curLine.trim());
+        curLine = "";
+        lastY = null;
+      } else if (y !== null) {
+        lastY = y;
+      }
+    }
+    if (curLine.trim()) lines.push(curLine.trim());
+    pages.push(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim());
+  }
+  return { numPages: pdf.numPages, text: pages.filter(Boolean).join("\n\n") };
+}
+
+async function handleNlmFile(file) {
+  if (!file) return;
+  const name = file.name || "붙여넣은 파일";
+  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(name);
+  const isText = file.type.startsWith("text/") || /\.(txt|md)$/i.test(name);
+  if (!isPdf && !isText) {
+    setNlmPdfStatus("⚠️ PDF(.pdf) 또는 텍스트(.txt, .md) 파일만 불러올 수 있습니다.", true);
+    return;
+  }
+  try {
+    setNlmPdfStatus(`⏳ "${name}" 내용을 읽고 있습니다…`, false);
+    let extracted = "";
+    let pageInfo = "";
+    if (isPdf) {
+      const res = await extractTextFromPdfFile(file);
+      extracted = res.text;
+      pageInfo = `${res.numPages}쪽 · `;
+    } else {
+      extracted = await file.text();
+    }
+    if (!extracted || !extracted.trim()) {
+      setNlmPdfStatus(`⚠️ "${name}"에서 텍스트를 찾지 못했습니다 (이미지 스캔본 PDF일 수 있습니다). 노트북LM 답변 글을 복사해 붙여넣어 주세요.`, true);
+      return;
+    }
+    document.getElementById("nlmPasteBox").value = extracted.trim();
+    const applied = applyNlmResponse(true);
+    if (applied.mode === "tags") {
+      setNlmPdfStatus(`✅ "${name}" (${pageInfo}${extracted.trim().length.toLocaleString()}자)에서 ${applied.count}개 항목을 감정서에 자동 반영했습니다.`, false);
+    } else if (applied.mode === "fallback") {
+      setNlmPdfStatus(`✅ "${name}" (${pageInfo}${extracted.trim().length.toLocaleString()}자)의 문단을 [결론]·[풀이]에 자동 배치했습니다. 위 텍스트를 다듬어 다시 적용할 수 있습니다.`, false);
+    } else {
+      setNlmPdfStatus(`📄 "${name}" 텍스트를 불러왔습니다. [감정서에 적용] 또는 [감정인의 말에 넣기]를 눌러 주세요.`, false);
+    }
+  } catch (err) {
+    setNlmPdfStatus(`⚠️ PDF 읽기 오류: ${err && err.message ? err.message : "파일을 열 수 없습니다."}`, true);
+  }
+}
+
+function handleNlmFileInput(inputEl) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (file) handleNlmFile(file);
+  if (inputEl) inputEl.value = "";
+}
+
+function normalizeNlmText(raw) {
+  return String(raw || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\*\*\s*([\[【][^\]】]+[\]】])\s*\*\*/g, "$1")
+    .replace(/【\s*([^】]+?)\s*】/g, "[$1]")
+    .replace(/\[\s*핵심\s*결론\s*\]/g, "[결론]")
+    .replace(/\[\s*풀이\s*1\s*제목\s*\]/g, "[풀이1제목]")
+    .replace(/\[\s*풀이\s*1\s*\]/g, "[풀이1]")
+    .replace(/\[\s*풀이\s*2\s*제목\s*\]/g, "[풀이2제목]")
+    .replace(/\[\s*풀이\s*2\s*\]/g, "[풀이2]")
+    .replace(/\[\s*풀이\s*3\s*제목\s*\]/g, "[풀이3제목]")
+    .replace(/\[\s*풀이\s*3\s*\]/g, "[풀이3]")
+    .replace(/\[\s*때\s*제목\s*\]/g, "[때제목]")
+    .replace(/\[\s*할\s*일\s*(?:1|하나)\s*\]/g, "[할일1]")
+    .replace(/\[\s*할\s*일\s*(?:2|둘)\s*\]/g, "[할일2]")
+    .replace(/\[\s*하지\s*말\s*일\s*\]/g, "[하지말일]")
+    .replace(/\[\s*감정인의\s*말\s*\]/g, "[감정인의말]")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(핵심\s*결론|결론)(?:\*\*)?\s*[:\-]/g, "\n[결론] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*1(?:\*\*)?\s*[:\-]/g, "\n[풀이1] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*2(?:\*\*)?\s*[:\-]/g, "\n[풀이2] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*3(?:\*\*)?\s*[:\-]/g, "\n[풀이3] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:때|시기)(?:\*\*)?\s*[:\-]/g, "\n[때] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:1|하나)(?:\*\*)?\s*[:.\-]/g, "\n[할일1] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:2|둘)(?:\*\*)?\s*[:.\-]/g, "\n[할일2] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:하지\s*말\s*일|피해야\s*할\s*일)(?:\*\*)?\s*[:.\-]/g, "\n[하지말일] ")
+    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?감정인의\s*말(?:\*\*)?\s*[:.\-]/g, "\n[감정인의말] ");
+}
+
+function applyNlmResponse(silent) {
   const raw = document.getElementById("nlmPasteBox").value.trim();
-  if (!raw) { alert("노트북LM 답변을 먼저 붙여 넣어 주세요."); return; }
+  if (!raw) {
+    if (!silent) alert("노트북LM 답변 글이나 PDF 파일을 먼저 넣어 주세요.");
+    return { mode: "empty", count: 0 };
+  }
+  const norm = normalizeNlmText(raw);
   const pairs = [
     ["결론","liveConclusion"],["풀이1제목","liveP1Title"],["풀이1","liveP1Body"],
     ["풀이2제목","liveP2Title"],["풀이2","liveP2Body"],
     ["풀이3제목","liveP3Title"],["풀이3","liveP3Body"],
     ["때제목","liveTimingTitle"],["때","liveTimingBody"],
-    ["할일1","liveAct1"],["할일2","liveAct2"],["하지말일","liveDont"]
+    ["할일1","liveAct1"],["할일2","liveAct2"],["하지말일","liveDont"],
+    ["감정인의말","liveMemo"]
   ];
   let matched = 0;
   for (const [tag, id] of pairs) {
-    const re = new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\[(?:결론|풀이1제목|풀이1|풀이2제목|풀이2|풀이3제목|풀이3|때제목|때|할일1|할일2|하지말일)\\]|$)`);
-    const m = raw.match(re);
+    const re = new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\[(?:결론|풀이1제목|풀이1|풀이2제목|풀이2|풀이3제목|풀이3|때제목|때|할일1|할일2|하지말일|감정인의말)\\]|$)`);
+    const m = norm.match(re);
     if (m && m[1].trim()) {
       const el = document.getElementById(id);
       if (el) { el.textContent = m[1].trim(); matched++; }
     }
   }
-  if (matched === 0) {
-    alert("태그([결론], [풀이1] 등)를 찾지 못했습니다.");
-    return;
+  if (matched > 0) {
+    if (!silent) setNlmPdfStatus(`✅ ${matched}개 항목이 감정서에 반영되었습니다.`, false);
+    return { mode: "tags", count: matched };
   }
-  alert(`${matched}개 항목이 감정서에 반영되었습니다.`);
+  // 태그 없는 일반 노트북LM 요약 PDF/텍스트 자동 문단 배치
+  const paras = raw.split(/\n{2,}/).map(s => s.replace(/\s+/g, " ").trim()).filter(s => s.length >= 10 && !/^\d+\s*\/\s*\d+$/.test(s));
+  if (paras.length > 0) {
+    const targets = ["liveConclusion", "liveP1Body", "liveP2Body", "liveP3Body"];
+    let placed = 0;
+    for (let i = 0; i < Math.min(paras.length, targets.length); i++) {
+      const el = document.getElementById(targets[i]);
+      if (el) { el.textContent = paras[i]; placed++; }
+    }
+    if (!silent) setNlmPdfStatus(`✅ 태그 없는 일반 글로 인식해 주요 문단 ${placed}개를 [결론]·[풀이]에 배치했습니다.`, false);
+    return { mode: "fallback", count: placed };
+  }
+  if (!silent) setNlmPdfStatus("⚠️ 반영할 문장을 찾지 못했습니다. [감정인의 말에 넣기]를 사용해 보세요.", true);
+  return { mode: "none", count: 0 };
+}
+
+function applyNlmToMemoOnly() {
+  const raw = document.getElementById("nlmPasteBox").value.trim();
+  if (!raw) { setNlmPdfStatus("⚠️ 먼저 노트북LM 글이나 PDF 파일을 넣어 주세요.", true); return; }
+  const el = document.getElementById("liveMemo");
+  if (el) {
+    el.textContent = raw.replace(/\n{3,}/g, "\n\n").slice(0, 420);
+    setNlmPdfStatus("✅ 추출된 내용을 2쪽 ‘감정인의 말’(필기체)에 반영했습니다.", false);
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function bindNlmPdfEvents() {
+  const zone = document.getElementById("nlmPdfDropZone");
+  const box = document.getElementById("nlmPasteBox");
+  const targets = [zone, box].filter(Boolean);
+  targets.forEach(el => {
+    ["dragenter","dragover"].forEach(ev => el.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation();
+      if (zone) zone.classList.add("dragover");
+    }));
+    ["dragleave","drop"].forEach(ev => el.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation();
+      if (zone) zone.classList.remove("dragover");
+    }));
+    el.addEventListener("drop", e => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleNlmFile(file);
+    });
+    el.addEventListener("paste", e => {
+      const cd = e.clipboardData;
+      if (!cd) return;
+      let file = cd.files && cd.files[0];
+      if (!file && cd.items) {
+        for (const it of cd.items) {
+          if (it.kind === "file") { file = it.getAsFile(); break; }
+        }
+      }
+      if (file && (file.type === "application/pdf" || /\.(pdf|txt|md)$/i.test(file.name || ""))) {
+        e.preventDefault();
+        handleNlmFile(file);
+      }
+    });
+  });
 }
 
 function bootWorkspace() {
@@ -1466,6 +1683,7 @@ function bootWorkspace() {
       document.getElementById("qAutoSeal").checked = (savedSeal === "1");
     }
   } catch (_) {}
+  bindNlmPdfEvents();
   setNowInputs();
   generateCertificate();
 }
