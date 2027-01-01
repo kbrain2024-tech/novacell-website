@@ -241,18 +241,18 @@
     }
     .cert-sig-wrap {
       display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-end;
-      min-width:108px; padding:0 6px; position:relative;
+      min-width:128px; padding:0 6px; position:relative;
     }
     .cert-sig-hand {
       font-family:"Nanum Brush Script","Nanum Pen Script",cursive;
-      font-size:25pt; line-height:1.0; color:#142236; letter-spacing:.06em;
-      transform:rotate(-2.5deg); white-space:nowrap;
+      font-size:23pt; line-height:1.0; color:#142236; letter-spacing:.04em;
+      transform:rotate(-2.2deg); white-space:nowrap;
     }
     .cert-sig-swoosh {
-      width:96px; height:8px; margin-top:-2px; display:block;
+      width:118px; height:8px; margin-top:-2px; display:block;
     }
     .cert-seal-svg {
-      width:44px; height:44px; flex:0 0 44px; display:block;
+      width:46px; height:46px; flex:0 0 46px; display:block;
       transform:rotate(-3deg);
       -webkit-print-color-adjust:exact; print-color-adjust:exact;
     }
@@ -410,7 +410,7 @@
           </div>
           <div>
             <label class="fld-lbl" for="qPractitioner">감정인 성명 (서명·도장 자동 생성)</label>
-            <input id="qPractitioner" class="fld" value="박창혁" placeholder="예: 박창혁" oninput="savePractitionerName(this.value)" />
+            <input id="qPractitioner" class="fld" value="박창혁 박사" placeholder="예: 박창혁 박사" oninput="savePractitionerName(this.value)" />
             <label class="seal-opt-row">
               <input id="qAutoSeal" type="checkbox" checked onchange="savePractitionerName()" />
               <span>필기체 서명 · 사각 도장 자동 표시</span>
@@ -940,19 +940,19 @@ function buildSquareSealSvg(rawName) {
       { ch: chars[3], x: 20, y: 47, sz: 18 }
     ];
   } else {
-    // 5~6글자 이상: 2열 세로 배치 (우열→좌열)
-    const take = chars.slice(0, 6);
+    // 5글자(예: 박창혁 박사) → '印' 자동 추가해 전통 2열×3행 6칸 대칭 배치 (우열: 박/창/혁, 좌열: 박/사/印)
+    const take = (chars.length === 5 && chars[4] !== "印") ? [...chars, "印"] : chars.slice(0, 6);
     const half = Math.ceil(take.length / 2);
     const rightCol = take.slice(0, half);
     const leftCol = take.slice(half);
-    const sz = half >= 3 ? 13 : 16;
+    const sz = half >= 3 ? 13.5 : 16;
     rightCol.forEach((ch, idx) => {
-      const y = half === 3 ? (19 + idx * 16) : (24 + idx * 22);
-      cells.push({ ch, x: 44, y, sz });
+      const y = half === 3 ? (17.5 + idx * 14.5) : (24 + idx * 22);
+      cells.push({ ch, x: 43.5, y, sz });
     });
     leftCol.forEach((ch, idx) => {
-      const y = leftCol.length === 3 ? (19 + idx * 16) : (leftCol.length === 2 ? (24 + idx * 22) : 36);
-      cells.push({ ch, x: 20, y, sz });
+      const y = leftCol.length === 3 ? (17.5 + idx * 14.5) : (leftCol.length === 2 ? (24 + idx * 22) : 32);
+      cells.push({ ch, x: 20.5, y, sz });
     });
   }
   const texts = cells.map(c =>
@@ -1240,7 +1240,7 @@ function renderCertificate(res, d) {
       </div>
       <div class="memo-preset-row" style="margin-top:8px;">
         <span style="font-size:12px;font-weight:800;color:#162538;">🖋️ 서명·사각 도장 성명:</span>
-        <input id="qPractitionerInline" class="fld" style="width:150px;padding:5px 9px;font-size:12.5px;" value="${escHtml(practitioner)}" placeholder="예: 박창혁" oninput="savePractitionerName(this.value)" />
+        <input id="qPractitionerInline" class="fld" style="width:160px;padding:5px 9px;font-size:12.5px;" value="${escHtml(practitioner)}" placeholder="예: 박창혁 박사" oninput="savePractitionerName(this.value)" />
         <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#334155;font-weight:700;cursor:pointer;">
           <input id="qAutoSealInline" type="checkbox" ${useAutoSeal?'checked':''} style="width:15px;height:15px;accent-color:#8b3d1e;" onchange="toggleAutoSealSync(this.checked)" />
           <span>필기체 서명 · 사각 도장 표시</span>
@@ -1459,7 +1459,8 @@ function applyNlmResponse() {
 function bootWorkspace() {
   try {
     const saved = localStorage.getItem("novacell_daeyukim_practitioner");
-    document.getElementById("qPractitioner").value = (saved && saved.trim()) ? saved.trim() : "박창혁";
+    const initName = (!saved || !saved.trim() || saved.trim() === "박창혁") ? "박창혁 박사" : saved.trim();
+    document.getElementById("qPractitioner").value = initName;
     const savedSeal = localStorage.getItem("novacell_daeyukim_autoseal");
     if (savedSeal !== null && document.getElementById("qAutoSeal")) {
       document.getElementById("qAutoSeal").checked = (savedSeal === "1");
