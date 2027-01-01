@@ -8,7 +8,7 @@
   <title>大六壬 감정서 · NovaCell 관리자 전용</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet" />
   <script src="js/novacell-auth-config.js"></script>
   <script src="js/novacell-auth.js"></script>
   <style>
@@ -206,34 +206,93 @@
       padding-top:10px; margin-top:auto; font-size:8.5pt; color:#8a94a0;
     }
     .cert-p2-h2 { margin:0 0 14px; font-size:14.5pt; font-weight:700; color:#162538; }
-    .cert-interp-block { margin-bottom:16px; }
-    .cert-interp-title { margin:0 0 5px; font-size:10.6pt; font-weight:700; color:#8b3d1e; }
-    .cert-interp-body { margin:0; font-size:10pt; color:#263240; line-height:1.72; white-space:pre-line; }
-    .cert-timing-box { background:#f4efe6; padding:16px 20px; margin:20px 0 22px; }
-    .cert-timing-title { margin:0 0 6px; font-size:11.5pt; font-weight:700; color:#8b3d1e; }
-    .cert-timing-body { margin:0; font-size:10pt; color:#263240; line-height:1.68; white-space:pre-line; }
-    .cert-action-item { margin:0 0 10px; font-size:10pt; color:#263240; line-height:1.68; }
+    .cert-interp-block { margin-bottom:13px; }
+    .cert-interp-title { margin:0 0 4px; font-size:10.6pt; font-weight:700; color:#8b3d1e; }
+    .cert-interp-body { margin:0; font-size:10pt; color:#263240; line-height:1.68; white-space:pre-line; }
+    .cert-timing-box { background:#f4efe6; padding:14px 18px; margin:15px 0 16px; }
+    .cert-timing-title { margin:0 0 5px; font-size:11.5pt; font-weight:700; color:#8b3d1e; }
+    .cert-timing-body { margin:0; font-size:10pt; color:#263240; line-height:1.65; white-space:pre-line; }
+    .cert-action-item { margin:0 0 8px; font-size:10pt; color:#263240; line-height:1.64; }
     .cert-action-item strong { color:#162538; }
-    .cert-note-area { margin-top:20px; }
-    .cert-note-title { margin:0 0 10px; font-size:12pt; font-weight:700; color:#162538; }
+    .cert-note-area { margin-top:14px; }
+    .cert-note-title { margin:0 0 6px; font-size:12pt; font-weight:700; color:#162538; display:flex; align-items:center; justify-content:space-between; }
     .cert-note-editable {
-      min-height:84px; padding:4px 2px; font-size:10pt; color:#263240; line-height:28px;
-      background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #cbd5e1 27px, #cbd5e1 28px);
+      min-height:81px; padding:1px 6px 2px;
+      font-family:"Nanum Pen Script","Gowun Batang","Batang",cursive;
+      font-size:15.5pt; color:#1b2c44; line-height:27px; letter-spacing:.015em;
+      background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 26px, #cfd8e3 26px, #cfd8e3 27px);
       white-space:pre-line;
     }
     .cert-note-editable:empty::before {
-      content:"(클릭해 감정인의 말을 입력하거나, 비워 두면 자필 필기줄로 인쇄됩니다)";
-      color:#a0aab5; font-size:9pt;
+      content:"(위 기초 자료 버튼으로 초안을 넣거나, 여기를 클릭해 필기체로 입력하세요 — 비워 두면 자필 필기줄로 인쇄됩니다)";
+      color:#9aa5b1; font-family:"Malgun Gothic","Pretendard",sans-serif; font-size:9pt; letter-spacing:0;
     }
     .cert-sign-bar {
-      display:flex; justify-content:space-between; align-items:flex-end;
-      border-top:1.5px solid #162538; padding-top:12px; margin-top:22px;
+      display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+      border-top:1.5px solid #162538; padding-top:10px; margin-top:16px;
       font-size:9.8pt; color:#162538;
     }
-    .cert-sign-line {
-      display:inline-block; min-width:130px; border-bottom:1px solid #475569;
-      text-align:center; padding:0 8px 2px; margin:0 4px; font-weight:600;
+    .cert-sign-right {
+      display:flex; align-items:center; gap:8px;
     }
+    .cert-sign-line {
+      display:inline-block; min-width:118px; border-bottom:1px solid #475569;
+      text-align:center; padding:0 8px 2px; margin:0 2px; font-weight:600;
+    }
+    .cert-sig-wrap {
+      display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-end;
+      min-width:108px; padding:0 6px; position:relative;
+    }
+    .cert-sig-hand {
+      font-family:"Nanum Brush Script","Nanum Pen Script",cursive;
+      font-size:25pt; line-height:1.0; color:#142236; letter-spacing:.06em;
+      transform:rotate(-2.5deg); white-space:nowrap;
+    }
+    .cert-sig-swoosh {
+      width:96px; height:8px; margin-top:-2px; display:block;
+    }
+    .cert-seal-svg {
+      width:44px; height:44px; flex:0 0 44px; display:block;
+      transform:rotate(-3deg);
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+
+    /* 감정인의 말 기초 자료 & 추천 문구 도우미 (화면 전용, 인쇄 시 숨김) */
+    .memo-assist-card {
+      width:210mm; max-width:100%;
+      background:#fffdf8; border:1px solid #dfd3bd; border-left:4px solid #8b3d1e;
+      border-radius:14px; padding:16px 18px;
+      box-shadow:0 6px 18px rgba(14,32,56,.06);
+    }
+    .memo-assist-head {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;
+      margin-bottom:10px;
+    }
+    .memo-assist-title { font-size:13.5px; font-weight:800; color:#162538; }
+    .memo-assist-sub { font-size:11.5px; color:#6b5c43; }
+    .memo-facts-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:8px; margin-bottom:12px;
+    }
+    .memo-fact-item {
+      background:#f7f3eb; border:1px solid #e6dccb; border-radius:9px;
+      padding:8px 10px; font-size:12px; color:#263240; line-height:1.45;
+    }
+    .memo-fact-item strong { display:block; font-size:11px; color:#8b3d1e; margin-bottom:2px; }
+    .memo-preset-row {
+      display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+      padding-top:10px; border-top:1px dashed #e3d7c3;
+    }
+    .btn-preset {
+      background:#fff; color:#162538; border:1px solid #cbbba0; border-radius:999px;
+      padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .btn-preset:hover { background:#162538; color:#f3d284; border-color:#162538; }
+    .btn-preset.active { background:#8b3d1e; color:#fff; border-color:#8b3d1e; }
+    .seal-opt-row {
+      display:flex; align-items:center; gap:8px; margin-top:6px; font-size:11.5px; color:#475569;
+    }
+    .seal-opt-row input[type="checkbox"] { width:15px; height:15px; accent-color:#8b3d1e; cursor:pointer; }
 
     @media (max-width:720px) {
       .form-row { grid-template-columns:1fr; }
@@ -244,7 +303,7 @@
     @page { size: A4 portrait; margin: 0; }
     @media print {
       body { background:#fff !important; margin:0 !important; padding:0 !important; }
-      .no-print, .top-bar, .quick-card, .edit-hint, .warn-banner, .expert-drawer, .gate-wrap { display:none !important; }
+      .no-print, .top-bar, .quick-card, .edit-hint, .warn-banner, .expert-drawer, .gate-wrap, .memo-assist-card { display:none !important; }
       .wrap { max-width:none !important; margin:0 !important; padding:0 !important; }
       .cert-pages-wrap { gap:0 !important; display:block !important; }
       .cert-page {
@@ -350,8 +409,12 @@
             </select>
           </div>
           <div>
-            <label class="fld-lbl" for="qPractitioner">감정인 성명 (자동 기억)</label>
-            <input id="qPractitioner" class="fld" placeholder="비워 두면 자필 서명란" oninput="savePractitionerName()" />
+            <label class="fld-lbl" for="qPractitioner">감정인 성명 (서명·도장 자동 생성)</label>
+            <input id="qPractitioner" class="fld" placeholder="예: 박창혁 (입력 시 서명·도장 자동)" oninput="savePractitionerName()" />
+            <label class="seal-opt-row">
+              <input id="qAutoSeal" type="checkbox" checked onchange="savePractitionerName()" />
+              <span>필기체 서명 · 사각 도장 자동 표시</span>
+            </label>
           </div>
         </div>
       </section>
@@ -838,6 +901,134 @@ const GWACHE_EDITORIAL = {
 
 let currentTopic = "직장";
 let currentRes = null;
+let currentMemoPresets = { warm:"", strategy:"", caution:"" };
+let currentMemoPresetKey = "warm";
+
+function buildSquareSealSvg(rawName) {
+  const cleaned = String(rawName || "").replace(/\s+/g, "");
+  if (!cleaned) return "";
+  const chars = Array.from(cleaned);
+  let cells = [];
+  if (chars.length === 1) {
+    // 1글자: 세로 2칸 [성, 印]
+    cells = [
+      { ch: chars[0], x: 32, y: 24, sz: 19 },
+      { ch: "印", x: 32, y: 47, sz: 18 }
+    ];
+  } else if (chars.length === 2) {
+    // 2글자: 전통 2x2 [우상 c0, 우하 c1, 좌상 之, 좌하 印]
+    cells = [
+      { ch: chars[0], x: 44, y: 24, sz: 18 },
+      { ch: chars[1], x: 44, y: 47, sz: 18 },
+      { ch: "之", x: 20, y: 24, sz: 17 },
+      { ch: "印", x: 20, y: 47, sz: 18 }
+    ];
+  } else if (chars.length === 3) {
+    // 3글자(예: 박창혁): 전통 2x2 [우상 박, 우하 창, 좌상 혁, 좌하 印]
+    cells = [
+      { ch: chars[0], x: 44, y: 24, sz: 18 },
+      { ch: chars[1], x: 44, y: 47, sz: 18 },
+      { ch: chars[2], x: 20, y: 24, sz: 18 },
+      { ch: "印", x: 20, y: 47, sz: 18 }
+    ];
+  } else if (chars.length === 4) {
+    // 4글자: 전통 2x2 [우상 c0, 우하 c1, 좌상 c2, 좌하 c3]
+    cells = [
+      { ch: chars[0], x: 44, y: 24, sz: 18 },
+      { ch: chars[1], x: 44, y: 47, sz: 18 },
+      { ch: chars[2], x: 20, y: 24, sz: 18 },
+      { ch: chars[3], x: 20, y: 47, sz: 18 }
+    ];
+  } else {
+    // 5~6글자 이상: 2열 세로 배치 (우열→좌열)
+    const take = chars.slice(0, 6);
+    const half = Math.ceil(take.length / 2);
+    const rightCol = take.slice(0, half);
+    const leftCol = take.slice(half);
+    const sz = half >= 3 ? 13 : 16;
+    rightCol.forEach((ch, idx) => {
+      const y = half === 3 ? (19 + idx * 16) : (24 + idx * 22);
+      cells.push({ ch, x: 44, y, sz });
+    });
+    leftCol.forEach((ch, idx) => {
+      const y = leftCol.length === 3 ? (19 + idx * 16) : (leftCol.length === 2 ? (24 + idx * 22) : 36);
+      cells.push({ ch, x: 20, y, sz });
+    });
+  }
+  const texts = cells.map(c =>
+    `<text x="${c.x}" y="${c.y}" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif KR','Batang','Gungsuh',serif" font-weight="900" font-size="${c.sz}" fill="#b82822" stroke="#b82822" stroke-width="0.35">${escHtml(c.ch)}</text>`
+  ).join("");
+  return `<svg class="cert-seal-svg" viewBox="0 0 64 64" role="img" aria-label="${escHtml(cleaned)} 사각 도장">
+    <rect x="2.5" y="2.5" width="59" height="59" rx="3" fill="rgba(184,40,34,0.035)" stroke="#b82822" stroke-width="3.2" />
+    <rect x="6.5" y="6.5" width="51" height="51" rx="1.2" fill="none" stroke="#b82822" stroke-width="0.7" stroke-opacity="0.55" />
+    ${texts}
+  </svg>`;
+}
+
+function buildSignatureBlockHtml(rawName, useAutoSeal) {
+  const name = String(rawName || "").trim();
+  if (!name || !useAutoSeal) {
+    return `<div>감정인 <span id="livePractitioner" class="cert-sign-line" contenteditable="true">${escHtml(name)}</span> (인)</div>`;
+  }
+  return `<div class="cert-sign-right">
+    <span style="font-size:9.6pt;color:#475569;">감정인</span>
+    <span class="cert-sig-wrap">
+      <span id="livePractitioner" class="cert-sig-hand" contenteditable="true">${escHtml(name)}</span>
+      <svg class="cert-sig-swoosh" viewBox="0 0 100 10" aria-hidden="true">
+        <path d="M4 7 Q 42 2, 95 5" fill="none" stroke="#162538" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+      </svg>
+    </span>
+    ${buildSquareSealSvg(name)}
+  </div>`;
+}
+
+function buildMemoBriefing(res, d) {
+  const client = document.getElementById("qClient").value.trim() || "의뢰인";
+  const [m3] = TOPIC_MAP[currentTopic] || ["상대", "상대의 뒤편"];
+  const a1 = res.sike[0], a3 = res.sike[2];
+  const sc1 = res.sanchuan[0], sc2 = res.sanchuan[1], sc3 = res.sanchuan[2];
+  const lokH = bH(res.lok), lokDir = BRANCH_DIR[res.lok] || "좋은 방향";
+  const horseH = bH(res.horse), horseDir = BRANCH_DIR[res.horse] || "";
+  const vw = computeVoidWindowInfo(res);
+  const voidList = res.sanchuan.filter(r => r.isVoid).map(r => `${r.phase.split("(")[0]} ${r.bH}(${r.b})`).join(", ");
+  const gw = GWACHE_EDITORIAL[res.gwache] || { title: res.gwache, desc: res.reason };
+
+  const cautionNotes = [];
+  if (voidList) cautionNotes.push(`삼전 공망: ${voidList} (서두른 확정 주의)`);
+  if (res.astro && res.astro.boundaryWarn) cautionNotes.push("일진 경계 전후 10분 (시각 재확인)");
+  if (res.shehaiSchoolWarn) cautionNotes.push("섭해 학파 차이 존재 (3-A/3-D 참고)");
+  if (!cautionNotes.length) cautionNotes.push("특이 경계·학파 충돌 없음 (정규 과식)");
+
+  const facts = [
+    { k: "① 과체 핵심 · 근거", v: `${res.gwache} — ${res.reason}` },
+    { k: "② 삼전 흐름 (초→중→말)", v: `${sc1.bH}(${sc1.gen}) → ${sc2.bH}(${sc2.gen}) → ${sc3.bH}(${sc3.gen})${sc3.isVoid ? " · 말전 공망" : ""}` },
+    { k: "③ 1과(나) · 3과(" + m3 + ")", v: `1과 ${a1.hH}/${a1.bHj}(${a1.gen}) · 3과 ${a3.hH}/${a3.bHj}(${sikePlainRel(a3)})` },
+    { k: "④ 공망 · 해공 · 채움 시기", v: `공망 ${bH(res.v1)+bH(res.v2)} · 단기 해공 ${res.exitStr || "다음 순 첫날"} · 본격 채움 ${vw.rangeLabel}` },
+    { k: "⑤ 길방위 (정록 · 역마)", v: `정록 ${lokH} (${lokDir} · 안정/결실) · 역마 ${horseH} (${horseDir} · 이동/변화)` },
+    { k: "⑥ 감정인 유의 메모", v: cautionNotes.join(" / ") }
+  ];
+
+  const warm = `${client}님, 이번 과식은 ${res.gwache.split("(")[0]}의 흐름 속에 ${sc1.gen}(${sc1.genH})으로 실마리가 열립니다. 마음이 분주하시더라도 내 자리의 기반(${a1.gen})을 믿고 차분히 숨을 고르시길 바랍니다. ${vw.rangeLabel} 무렵이면 비어 있던 자리가 채워지니, 평온한 준비로 좋은 때를 맞이하시길 응원합니다.`;
+
+  const strategy = `${m3} 사안은 ${sc1.bH}(${sc1.gen})에서 시작해 ${sc2.bH}(${sc2.gen})의 조율을 거쳐 ${sc3.bH}(${sc3.gen})로 이어집니다. 당장 결론짓기보다 핵심 조건을 문서로 정리하고, 정록(${lokH}·${lokDir}) 방위에서 조력자와 해법을 먼저 모색하십시오. 단기 해공(${res.exitStr || "다음 순"}) 이후 단계적으로 움직이시길 권합니다.`;
+
+  const caution = `${voidList ? voidList + "에 공망이 들어 있어 " : ""}지금 성급히 기존 기반을 내려놓거나 확정하면 기대만큼 손에 쥐기 어렵습니다. ${res.gwache.split("(")[0]}의 뜻대로 조건과 상대 의중을 거듭 살피시고, 공망이 채워지는 ${vw.rangeLabel}에 기준을 다시 점검한 뒤 최종 결정하시길 권합니다.`;
+
+  return { facts, presets: { warm, strategy, caution } };
+}
+
+function applyMemoPreset(key) {
+  const el = document.getElementById("liveMemo");
+  if (!el) return;
+  currentMemoPresetKey = key;
+  if (key === "clear") {
+    el.textContent = "";
+  } else if (currentMemoPresets[key]) {
+    el.textContent = currentMemoPresets[key];
+  }
+  document.querySelectorAll(".btn-preset").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+  el.focus();
+}
 
 function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -945,6 +1136,16 @@ function renderCertificate(res, d) {
   const client = document.getElementById("qClient").value.trim() || "의뢰인 A";
   const question = document.getElementById("qQuestion").value.trim() || "질문을 입력하세요";
   const practitioner = document.getElementById("qPractitioner").value.trim();
+  const useAutoSeal = document.getElementById("qAutoSeal") ? document.getElementById("qAutoSeal").checked : true;
+  const briefing = buildMemoBriefing(res, d);
+  currentMemoPresets = briefing.presets;
+  const initialMemo = currentMemoPresetKey === "clear" ? "" : (briefing.presets[currentMemoPresetKey] || briefing.presets.warm);
+  const factsHtml = briefing.facts.map(f => `
+    <div class="memo-fact-item">
+      <strong>${escHtml(f.k)}</strong>
+      <span>${escHtml(f.v)}</span>
+    </div>
+  `).join("");
   const [m3, m4] = TOPIC_MAP[currentTopic] || ["상대", "상대의 뒤편"];
 
   const phaseMeta = [
@@ -1021,6 +1222,24 @@ function renderCertificate(res, d) {
       </div>
     </article>
 
+    <!-- 감정인의 말 기초 자료 & 추천 초안 도우미 (화면 전용, PDF 인쇄 시 자동 숨김) -->
+    <section class="memo-assist-card no-print" aria-label="감정인의 말 기초 자료">
+      <div class="memo-assist-head">
+        <div>
+          <div class="memo-assist-title">✍️ 감정인의 말 작성용 보충 기초 자료 (PDF 인쇄 시 자동 숨김)</div>
+          <div class="memo-assist-sub">아래 과식 핵심 팩트를 참고하거나, 추천 초안 단추를 누르면 2쪽 ‘감정인의 말’에 필기체로 바로 채워집니다.</div>
+        </div>
+      </div>
+      <div class="memo-facts-grid">${factsHtml}</div>
+      <div class="memo-preset-row">
+        <span style="font-size:12px;font-weight:800;color:#6b4e1e;margin-right:2px;">추천 문구 바로 넣기:</span>
+        <button type="button" class="btn-preset ${currentMemoPresetKey==='warm'?'active':''}" data-preset="warm" onclick="applyMemoPreset('warm')">① 따뜻한 격려 초안</button>
+        <button type="button" class="btn-preset ${currentMemoPresetKey==='strategy'?'active':''}" data-preset="strategy" onclick="applyMemoPreset('strategy')">② 현실 전략 초안</button>
+        <button type="button" class="btn-preset ${currentMemoPresetKey==='caution'?'active':''}" data-preset="caution" onclick="applyMemoPreset('caution')">③ 신중 보류·준비 초안</button>
+        <button type="button" class="btn-preset ${currentMemoPresetKey==='clear'?'active':''}" data-preset="clear" onclick="applyMemoPreset('clear')">④ 비우기 (자필 필기줄)</button>
+      </div>
+    </section>
+
     <article class="cert-page" id="certPage2">
       <div>
         <h2 class="cert-p2-h2 cert-serif">풀이</h2>
@@ -1051,15 +1270,18 @@ function renderCertificate(res, d) {
         <p class="cert-action-item"><strong>하지 말 일.</strong> <span id="liveDont" contenteditable="true">${escHtml(d.dont)}</span></p>
 
         <div class="cert-note-area">
-          <h3 class="cert-note-title cert-serif">감정인의 말</h3>
-          <div id="liveMemo" class="cert-note-editable" contenteditable="true"></div>
+          <h3 class="cert-note-title cert-serif">
+            <span>감정인의 말</span>
+            <span class="no-print" style="font-size:10px;font-family:'Malgun Gothic',sans-serif;font-weight:600;color:#8b6f47;">필기체 출력 · 클릭해 직접 수정 가능</span>
+          </h3>
+          <div id="liveMemo" class="cert-note-editable" contenteditable="true">${escHtml(initialMemo)}</div>
         </div>
       </div>
 
       <div>
         <div class="cert-sign-bar">
           <div>다시 살펴볼 날 · <span id="liveRevisit" contenteditable="true">${escHtml(d.revisit)}</span></div>
-          <div>감정인 <span id="livePractitioner" class="cert-sign-line" contenteditable="true">${escHtml(practitioner)}</span> (인)</div>
+          <div id="liveSignBox">${buildSignatureBlockHtml(practitioner, useAutoSeal)}</div>
         </div>
         <div class="cert-footer" style="padding-top:8px;">
           <span>전통 육임에 따른 참고 의견이며, 최종 결정은 의뢰인께서 하십시오.</span>
@@ -1083,9 +1305,13 @@ function syncQuickFields() {
 
 function savePractitionerName() {
   const v = document.getElementById("qPractitioner").value.trim();
-  try { localStorage.setItem("novacell_daeyukim_practitioner", v); } catch (_) {}
-  const el = document.getElementById("livePractitioner");
-  if (el) el.textContent = v;
+  const autoSeal = document.getElementById("qAutoSeal") ? document.getElementById("qAutoSeal").checked : true;
+  try {
+    localStorage.setItem("novacell_daeyukim_practitioner", v);
+    localStorage.setItem("novacell_daeyukim_autoseal", autoSeal ? "1" : "0");
+  } catch (_) {}
+  const signBox = document.getElementById("liveSignBox");
+  if (signBox) signBox.innerHTML = buildSignatureBlockHtml(v, autoSeal);
 }
 
 function selectTopic(topic, btn) {
@@ -1214,6 +1440,10 @@ function bootWorkspace() {
   try {
     const saved = localStorage.getItem("novacell_daeyukim_practitioner") || "";
     if (saved) document.getElementById("qPractitioner").value = saved;
+    const savedSeal = localStorage.getItem("novacell_daeyukim_autoseal");
+    if (savedSeal !== null && document.getElementById("qAutoSeal")) {
+      document.getElementById("qAutoSeal").checked = (savedSeal === "1");
+    }
   } catch (_) {}
   setNowInputs();
   generateCertificate();
