@@ -124,6 +124,20 @@
       background:#fef3c7; border:1px solid #f59e0b; color:#92400e;
       border-radius:11px; padding:10px 14px; font-size:12.5px; font-weight:700; margin-bottom:14px;
     }
+    .info-guard-banner {
+      background:#eff6ff; border:1px solid #93c5fd; color:#1e3a8a;
+      border-radius:11px; padding:9px 14px; font-size:12.2px; font-weight:700; margin-bottom:14px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .overflow-warn-bar {
+      margin:0 0 8px; padding:7px 11px; border-radius:8px; font-size:11.8px; font-weight:700;
+      background:#fef2f2; color:#991b1b; border:1px solid #fca5a5;
+    }
+    .pdf-date-alert {
+      margin-top:8px; padding:9px 12px; border-radius:9px; font-size:12px; font-weight:700;
+      background:#fffbeb; color:#92400e; border:1px solid #f59e0b;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+    }
 
     /* 전문가 도구 (기본 접힘) */
     .expert-drawer {
@@ -322,7 +336,7 @@
     @page { size: A4 portrait; margin: 0; }
     @media print {
       body { background:#fff !important; margin:0 !important; padding:0 !important; }
-      .no-print, .top-bar, .quick-card, .edit-hint, .warn-banner, .expert-drawer, .gate-wrap, .memo-assist-card { display:none !important; }
+      .no-print, .top-bar, .quick-card, .edit-hint, .warn-banner, .info-guard-banner, .overflow-warn-bar, .pdf-date-alert, .expert-drawer, .gate-wrap, .memo-assist-card { display:none !important; }
       .wrap { max-width:none !important; margin:0 !important; padding:0 !important; }
       .cert-pages-wrap { gap:0 !important; display:block !important; }
       .cert-page {
@@ -434,11 +448,16 @@
               <input id="qAutoSeal" type="checkbox" checked onchange="savePractitionerName()" />
               <span>필기체 서명 · 사각 도장 자동 표시</span>
             </label>
+            <label class="seal-opt-row">
+              <input id="qShowDir" type="checkbox" checked onchange="generateCertificate()" />
+              <span>길방위 문구 표시 (목적지 질문·록공 시 자동 보호)</span>
+            </label>
           </div>
         </div>
       </section>
 
       <div id="warnBanner" class="warn-banner hidden no-print"></div>
+      <div id="dirGuardBanner" class="info-guard-banner hidden no-print"></div>
 
       <!-- 전문가 과식표 & 노트북LM 연동 (평소엔 숨김) -->
       <section id="expertDrawer" class="expert-drawer hidden no-print">
@@ -458,6 +477,7 @@
           </div>
           <div id="nlmPdfStatus" class="pdf-drop-status hidden"></div>
         </div>
+        <div id="nlmPdfDateAlert" class="pdf-date-alert hidden"></div>
         <div style="margin-top:8px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
           <textarea id="nlmPasteBox" rows="3" style="flex:1;min-width:260px;" placeholder="노트북LM 답변 글이나 PDF 파일(Ctrl+V 또는 드래그)을 넣으면 자동으로 텍스트를 추출해 아래 감정서에 반영합니다."></textarea>
           <div style="display:flex;flex-direction:column;gap:6px;">
@@ -983,8 +1003,36 @@ function buildSignatureBlockHtml(rawName, useAutoSeal) {
   </div>`;
 }
 
+const DEST_KEYWORDS = [
+  "미국","알래스카","캐나다","북미","남미","유럽","영국","프랑스","독일","스위스","이탈리아","스페인",
+  "일본","도쿄","오사카","중국","베이징","상하이","대만","홍콩","싱가포르","베트남","태국","동남아",
+  "호주","시드니","뉴질랜드","중동","두바이","인도","러시아","해외","외국","글로벌",
+  "서울","부산","대구","인천","광주","대전","울산","세종","제주","강남","강북","판교","수원","용인",
+  "진출","이민","유학","주재원","지사","출장","파견"
+];
+
+function analyzeDirectionContext(question, res) {
+  const q = String(question || "");
+  const matchedDest = DEST_KEYWORDS.filter(k => q.includes(k));
+  const hasFixedDest = matchedDest.length > 0;
+  const isLokVoid = (res.lok === res.v1 || res.lok === res.v2);
+  const showDirOpt = document.getElementById("qShowDir") ? document.getElementById("qShowDir").checked : true;
+  const allowCompassDir = showDirOpt && !hasFixedDest && !isLokVoid;
+  const destLabel = matchedDest.slice(0, 2).join("·");
+  let guardReason = "";
+  if (hasFixedDest && isLokVoid) {
+    guardReason = `질문 목적지(${destLabel}) 및 정록 ${bH(res.lok)} 공망(祿空)을 감지해 ‘${BRANCH_DIR[res.lok]} 방위 권유’ 대신 ‘실속·기반 점검’ 조언으로 자동 전환했습니다.`;
+  } else if (hasFixedDest) {
+    guardReason = `질문에 특정 지역·진출 목적지(${destLabel})가 있어 다른 나침반 방위(‘${BRANCH_DIR[res.lok]}’) 권유를 자동으로 숨기고 ‘현지 실속·기반 점검’ 조언으로 전환했습니다.`;
+  } else if (isLokVoid) {
+    guardReason = `정록 ${bH(res.lok)}이 공망(祿空)에 걸려 있어 ‘${BRANCH_DIR[res.lok]} 방위 권유’ 대신 ‘수익·보장 조건 보강’ 조언으로 자동 전환했습니다.`;
+  }
+  return { matchedDest, hasFixedDest, isLokVoid, showDirOpt, allowCompassDir, destLabel, guardReason };
+}
+
 function buildMemoBriefing(res, d) {
   const client = document.getElementById("qClient").value.trim() || "의뢰인";
+  const question = document.getElementById("qQuestion").value.trim() || "";
   const [m3] = TOPIC_MAP[currentTopic] || ["상대", "상대의 뒤편"];
   const a1 = res.sike[0], a3 = res.sike[2];
   const sc1 = res.sanchuan[0], sc2 = res.sanchuan[1], sc3 = res.sanchuan[2];
@@ -992,30 +1040,39 @@ function buildMemoBriefing(res, d) {
   const horseH = bH(res.horse), horseDir = BRANCH_DIR[res.horse] || "";
   const vw = computeVoidWindowInfo(res);
   const voidList = res.sanchuan.filter(r => r.isVoid).map(r => `${r.phase.split("(")[0]} ${r.bH}(${r.b})`).join(", ");
-  const gw = GWACHE_EDITORIAL[res.gwache] || { title: res.gwache, desc: res.reason };
+  const dirCtx = analyzeDirectionContext(question, res);
 
   const cautionNotes = [];
   if (voidList) cautionNotes.push(`삼전 공망: ${voidList} (서두른 확정 주의)`);
+  if (dirCtx.isLokVoid) cautionNotes.push(`정록 ${lokH} 공망(祿空): 방위 권유 제외·수익 기반 점검`);
+  if (dirCtx.hasFixedDest) cautionNotes.push(`목적지 지정(${dirCtx.destLabel}): 방위 충돌 차단 적용`);
   if (res.astro && res.astro.boundaryWarn) cautionNotes.push("일진 경계 전후 10분 (시각 재확인)");
   if (res.shehaiSchoolWarn) cautionNotes.push("섭해 학파 차이 존재 (3-A/3-D 참고)");
   if (!cautionNotes.length) cautionNotes.push("특이 경계·학파 충돌 없음 (정규 과식)");
+
+  const lokFactText = dirCtx.allowCompassDir
+    ? `정록 ${lokH} (${lokDir} · 안정/결실) · 역마 ${horseH} (${horseDir} · 이동/변화)`
+    : `정록 ${lokH} (${dirCtx.isLokVoid ? "공망·祿空 — 방위 권유 제외, 실속·계약 보강 우선" : "목적지 지정 — 방위 대신 현지 실속·수익 기반 해석"}) · 역마 ${horseH}`;
 
   const facts = [
     { k: "① 과체 핵심 · 근거", v: `${res.gwache} — ${res.reason}` },
     { k: "② 삼전 흐름 (초→중→말)", v: `${sc1.bH}(${sc1.gen}) → ${sc2.bH}(${sc2.gen}) → ${sc3.bH}(${sc3.gen})${sc3.isVoid ? " · 말전 공망" : ""}` },
     { k: "③ 1과(나) · 3과(" + m3 + ")", v: `1과 ${a1.hH}/${a1.bHj}(${a1.gen}) · 3과 ${a3.hH}/${a3.bHj}(${sikePlainRel(a3)})` },
     { k: "④ 공망 · 해공 · 채움 시기", v: `공망 ${bH(res.v1)+bH(res.v2)} · 단기 해공 ${res.exitStr || "다음 순 첫날"} · 본격 채움 ${vw.rangeLabel}` },
-    { k: "⑤ 길방위 (정록 · 역마)", v: `정록 ${lokH} (${lokDir} · 안정/결실) · 역마 ${horseH} (${horseDir} · 이동/변화)` },
+    { k: "⑤ 정록 · 역마 (기반·변동)", v: lokFactText },
     { k: "⑥ 감정인 유의 메모", v: cautionNotes.join(" / ") }
   ];
 
   const warm = `${client}님, 이번 과식은 ${res.gwache.split("(")[0]}의 흐름 속에 ${sc1.gen}(${sc1.genH})으로 실마리가 열립니다. 마음이 분주하시더라도 내 자리의 기반(${a1.gen})을 믿고 차분히 숨을 고르시길 바랍니다. ${vw.rangeLabel} 무렵이면 비어 있던 자리가 채워지니, 평온한 준비로 좋은 때를 맞이하시길 응원합니다.`;
 
-  const strategy = `${m3} 사안은 ${sc1.bH}(${sc1.gen})에서 시작해 ${sc2.bH}(${sc2.gen})의 조율을 거쳐 ${sc3.bH}(${sc3.gen})로 이어집니다. 당장 결론짓기보다 핵심 조건을 문서로 정리하고, 정록(${lokH}·${lokDir}) 방위에서 조력자와 해법을 먼저 모색하십시오. 단기 해공(${res.exitStr || "다음 순"}) 이후 단계적으로 움직이시길 권합니다.`;
+  const lokStrategyClause = dirCtx.allowCompassDir
+    ? `정록(${lokH}·${lokDir}) 방위에서 조력자와 해법을 먼저 모색하십시오.`
+    : `정록(${lokH}${dirCtx.isLokVoid ? "·공망" : ""})의 뜻대로 현지 수익 구조와 계약 보장 조건부터 먼저 단단히 채우십시오.`;
+  const strategy = `${m3} 사안은 ${sc1.bH}(${sc1.gen})에서 시작해 ${sc2.bH}(${sc2.gen})의 조율을 거쳐 ${sc3.bH}(${sc3.gen})로 이어집니다. 당장 결론짓기보다 핵심 조건을 문서로 정리하고, ${lokStrategyClause} 단기 해공(${res.exitStr || "다음 순"}) 이후 단계적으로 움직이시길 권합니다.`;
 
   const caution = `${voidList ? voidList + "에 공망이 들어 있어 " : ""}지금 성급히 기존 기반을 내려놓거나 확정하면 기대만큼 손에 쥐기 어렵습니다. ${res.gwache.split("(")[0]}의 뜻대로 조건과 상대 의중을 거듭 살피시고, 공망이 채워지는 ${vw.rangeLabel}에 기준을 다시 점검한 뒤 최종 결정하시길 권합니다.`;
 
-  return { facts, presets: { warm, strategy, caution } };
+  return { facts, presets: { warm, strategy, caution }, dirCtx };
 }
 
 function applyMemoPreset(key) {
@@ -1125,12 +1182,25 @@ function buildDraft(res) {
   const act1 = res.gwache.startsWith("중심과")
     ? "혼자 결정을 내리기 전에, 조건과 역할을 조정할 수 있는지 윗사람 또는 핵심 관계자와 먼저 의논하십시오."
     : "결정의 핵심 기준 1~2가지를 먼저 문서로 정리한 뒤, 관련 당사자와 차분히 조건을 확인하십시오.";
-  const act2 = `중요한 만남이나 새로운 기회를 찾을 때는 ${lokDir}을 먼저 살피십시오. 안정된 자리를 뜻하는 정록(正祿) ${lokH}의 방향입니다.`;
+  const qText = (document.getElementById("qQuestion") && document.getElementById("qQuestion").value.trim()) || "";
+  const dirCtx = analyzeDirectionContext(qText, res);
+  let act2;
+  if (dirCtx.isLokVoid && dirCtx.hasFixedDest) {
+    act2 = `안정된 수익과 기반을 뜻하는 정록(正祿) ${lokH}이 현재 공망(祿空)에 들어 있습니다. ${dirCtx.destLabel} 진출을 서두르기보다 수익 구조·계약 보장 조건·현지 조력자 확보 등 실속 기반부터 먼저 채우십시오.`;
+  } else if (dirCtx.isLokVoid) {
+    act2 = `안정된 자리와 수익을 뜻하는 정록(正祿) ${lokH}이 현재 공망(祿空)에 들어 있습니다. 겉으로 보이는 방향이나 명분보다 실질 수익성·자금 여력·문서상 보장 조건을 먼저 단단히 채우십시오.`;
+  } else if (dirCtx.hasFixedDest) {
+    act2 = `목적지 방향을 바꾸기보다 안정된 실속과 기반을 뜻하는 정록(正祿) ${lokH}의 결에 맞춰, ${dirCtx.destLabel} 현지의 파트너 검증·법률·수익 조건을 먼저 구체화하십시오.`;
+  } else if (!dirCtx.showDirOpt) {
+    act2 = `안정된 자리와 실속을 뜻하는 정록(正祿) ${lokH}의 결에 맞춰, 이번 사안의 실질적인 수익 구조와 장기적으로 기댈 수 있는 핵심 기반을 먼저 점검하십시오.`;
+  } else {
+    act2 = `중요한 만남이나 새로운 거점을 찾을 때는 ${lokDir}을 먼저 살피십시오. 안정된 자리와 실속을 뜻하는 정록(正祿) ${lokH}의 방향입니다.`;
+  }
   const dont = hasVoidInSc
     ? "조급한 마음에 먼저 기존 자리를 내려놓지 마십시오. 다음 단계의 조건을 문서로 확인하기 전에는 최종 결정을 미루는 편이 좋습니다."
     : "감정이 앞선 즉흥적 대응은 피하십시오. 세부 조건과 일정의 빈틈을 한 번 더 점검한 뒤에 확정하시기 바랍니다.";
 
-  return { certDate, revisit: vw.revisitLabel, conclusion, p1Title, p1Body, p2Title, p2Body, p3Title, p3Body, timingTitle, timingBody, act1, act2, dont };
+  return { certDate, revisit: vw.revisitLabel, conclusion, p1Title, p1Body, p2Title, p2Body, p3Title, p3Body, timingTitle, timingBody, act1, act2, dont, dirCtx };
 }
 
 function renderCertificate(res, d) {
@@ -1279,11 +1349,12 @@ function renderCertificate(res, d) {
         <p class="cert-action-item"><strong>하지 말 일.</strong> <span id="liveDont" contenteditable="true">${escHtml(d.dont)}</span></p>
 
         <div class="cert-note-area">
+          <div id="page2OverflowWarn" class="overflow-warn-bar hidden no-print">⚠️ 2쪽 내용이 A4 1장을 넘어 인쇄 시 3쪽으로 밀릴 수 있습니다. ‘감정인의 말’이나 풀이를 1~2줄 줄여 주세요.</div>
           <h3 class="cert-note-title cert-serif">
             <span>감정인의 말</span>
             <span class="no-print" style="font-size:10px;font-family:'Malgun Gothic',sans-serif;font-weight:600;color:#8b6f47;">필기체 출력 · 클릭해 직접 수정 가능</span>
           </h3>
-          <div id="liveMemo" class="cert-note-editable" contenteditable="true">${escHtml(initialMemo)}</div>
+          <div id="liveMemo" class="cert-note-editable" contenteditable="true" oninput="checkPage2Overflow()">${escHtml(initialMemo)}</div>
         </div>
       </div>
 
@@ -1299,6 +1370,33 @@ function renderCertificate(res, d) {
       </div>
     </article>
   `;
+  updateDirectionGuardBanner(d.dirCtx);
+  setTimeout(checkPage2Overflow, 60);
+}
+
+function updateDirectionGuardBanner(dirCtx) {
+  const el = document.getElementById("dirGuardBanner");
+  if (!el) return;
+  if (dirCtx && dirCtx.guardReason) {
+    el.textContent = "🛡️ 방위 충돌 자동 방어: " + dirCtx.guardReason;
+    el.classList.remove("hidden");
+  } else {
+    el.classList.add("hidden");
+    el.textContent = "";
+  }
+}
+
+function checkPage2Overflow() {
+  const p2 = document.getElementById("certPage2");
+  const warn = document.getElementById("page2OverflowWarn");
+  if (!p2 || !warn) return;
+  // A4 297mm ≈ 1122.5px at 96dpi; warn if page2 stretches beyond 1134px
+  const h = p2.getBoundingClientRect().height;
+  if (h > 1134) {
+    warn.classList.remove("hidden");
+  } else {
+    warn.classList.add("hidden");
+  }
 }
 
 function syncQuickFields() {
@@ -1310,6 +1408,12 @@ function syncQuickFields() {
   if (top) top.textContent = c;
   if (foot) foot.textContent = `대육임 감정서 · ${c}`;
   if (qEl) qEl.textContent = `“${q}”`;
+  if (currentRes) {
+    const d = buildDraft(currentRes);
+    const act2El = document.getElementById("liveAct2");
+    if (act2El) act2El.textContent = d.act2;
+    updateDirectionGuardBanner(d.dirCtx);
+  }
 }
 
 function savePractitionerName(overrideVal) {
@@ -1537,11 +1641,12 @@ async function handleNlmFile(file) {
       return;
     }
     document.getElementById("nlmPasteBox").value = extracted.trim();
+    checkPdfDateMismatch(extracted.trim());
     const applied = applyNlmResponse(true);
     if (applied.mode === "tags") {
       setNlmPdfStatus(`✅ "${name}" (${pageInfo}${extracted.trim().length.toLocaleString()}자)에서 ${applied.count}개 항목을 감정서에 자동 반영했습니다.`, false);
     } else if (applied.mode === "fallback") {
-      setNlmPdfStatus(`✅ "${name}" (${pageInfo}${extracted.trim().length.toLocaleString()}자)의 문단을 [결론]·[풀이]에 자동 배치했습니다. 위 텍스트를 다듬어 다시 적용할 수 있습니다.`, false);
+      setNlmPdfStatus(`✅ "${name}" (${pageInfo}${extracted.trim().length.toLocaleString()}자)의 핵심 문단을 [결론]·[풀이]에 자동 배치했습니다. 위 텍스트를 다듬어 다시 적용할 수 있습니다.`, false);
     } else {
       setNlmPdfStatus(`📄 "${name}" 텍스트를 불러왔습니다. [감정서에 적용] 또는 [감정인의 말에 넣기]를 눌러 주세요.`, false);
     }
@@ -1556,9 +1661,63 @@ function handleNlmFileInput(inputEl) {
   if (inputEl) inputEl.value = "";
 }
 
+function extractPdfDateTime(raw) {
+  const s = String(raw || "");
+  let m = s.match(/(?:점시[^0-9\n]{0,30})?(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일[^0-9\n]{0,12}(\d{1,2})\s*시\s*(\d{1,2})\s*분/);
+  if (!m) m = s.match(/(20\d{2})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  if (!m) return null;
+  const dateStr = `${m[1]}-${String(m[2]).padStart(2,"0")}-${String(m[3]).padStart(2,"0")}`;
+  const timeStr = `${String(m[4]).padStart(2,"0")}:${String(m[5]).padStart(2,"0")}`;
+  return { dateStr, timeStr };
+}
+
+function checkPdfDateMismatch(raw) {
+  const alertEl = document.getElementById("nlmPdfDateAlert");
+  if (!alertEl) return;
+  const dt = extractPdfDateTime(raw);
+  const curDate = document.getElementById("qDate").value;
+  const curTime = document.getElementById("qTime").value;
+  if (dt && (dt.dateStr !== curDate || dt.timeStr !== curTime)) {
+    alertEl.innerHTML = `
+      <span>⚠️ 불러온 PDF의 점시(<strong>${dt.dateStr} ${dt.timeStr}</strong>)와 현재 1쪽 과식 시각(${curDate} ${curTime})이 다릅니다!</span>
+      <button type="button" class="btn btn-primary" style="padding:5px 11px;font-size:11.5px;" onclick="syncToPdfDateTime('${dt.dateStr}','${dt.timeStr}')">🕒 PDF 점시로 1쪽 과식 맞추기</button>
+    `;
+    alertEl.classList.remove("hidden");
+  } else {
+    alertEl.classList.add("hidden");
+    alertEl.innerHTML = "";
+  }
+}
+
+function syncToPdfDateTime(dateStr, timeStr) {
+  document.getElementById("qDate").value = dateStr;
+  document.getElementById("qTime").value = timeStr;
+  generateCertificate();
+  applyNlmResponse(true);
+  const alertEl = document.getElementById("nlmPdfDateAlert");
+  if (alertEl) { alertEl.classList.add("hidden"); alertEl.innerHTML = ""; }
+  setNlmPdfStatus(`✅ 1쪽 과식을 PDF 점시(${dateStr} ${timeStr})에 맞추고 내용을 다시 반영했습니다.`, false);
+}
+
+function stripPdfBoilerplate(raw) {
+  const lines = String(raw || "").replace(/\r\n?/g, "\n").split("\n");
+  const keep = lines.filter(line => {
+    const t = line.trim();
+    if (!t) return true;
+    if (/^대육임(?:\(大六壬\))?\s*감정서/.test(t)) return false;
+    if (/^大六壬\s*감정서/.test(t)) return false;
+    if (/^시공간\s*의사결정\s*정단서/.test(t)) return false;
+    if (/^의뢰인\s+\S+\s*[·|].*감정일/.test(t)) return false;
+    if (/^대육임\s*·\s*질문한\s*순간의/.test(t)) return false;
+    if (/^Page\s*\d+\b/i.test(t) || /^\d+\s*\/\s*\d+$/.test(t)) return false;
+    if (/^전통\s*육임에\s*따른\s*참고\s*의견/.test(t)) return false;
+    return true;
+  });
+  return keep.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 function normalizeNlmText(raw) {
-  return String(raw || "")
-    .replace(/\r\n?/g, "\n")
+  return stripPdfBoilerplate(raw)
     .replace(/\*\*\s*([\[【][^\]】]+[\]】])\s*\*\*/g, "$1")
     .replace(/【\s*([^】]+?)\s*】/g, "[$1]")
     .replace(/\[\s*핵심\s*결론\s*\]/g, "[결론]")
@@ -1573,15 +1732,16 @@ function normalizeNlmText(raw) {
     .replace(/\[\s*할\s*일\s*(?:2|둘)\s*\]/g, "[할일2]")
     .replace(/\[\s*하지\s*말\s*일\s*\]/g, "[하지말일]")
     .replace(/\[\s*감정인의\s*말\s*\]/g, "[감정인의말]")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(핵심\s*결론|결론)(?:\*\*)?\s*[:\-]/g, "\n[결론] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*1(?:\*\*)?\s*[:\-]/g, "\n[풀이1] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*2(?:\*\*)?\s*[:\-]/g, "\n[풀이2] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*3(?:\*\*)?\s*[:\-]/g, "\n[풀이3] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:때|시기)(?:\*\*)?\s*[:\-]/g, "\n[때] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:1|하나)(?:\*\*)?\s*[:.\-]/g, "\n[할일1] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:2|둘)(?:\*\*)?\s*[:.\-]/g, "\n[할일2] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:하지\s*말\s*일|피해야\s*할\s*일)(?:\*\*)?\s*[:.\-]/g, "\n[하지말일] ")
-    .replace(/(?:^|\n)\s*(?:#+\s*|\d+[.)]\s*)?(?:\*\*)?감정인의\s*말(?:\*\*)?\s*[:.\-]/g, "\n[감정인의말] ");
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:결론\s*한\s*문장|핵심\s*결론|결론)(?:\*\*)?\s*(?:[:\-]|\n)/g, "\n[결론] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*1(?:\*\*)?\s*[:\-]/g, "\n[풀이1] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*2(?:\*\*)?\s*[:\-]/g, "\n[풀이2] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?풀이\s*3(?:\*\*)?\s*[:\-]/g, "\n[풀이3] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:때|시기)(?:\*\*)?\s*[:\-·]/g, "\n[때] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:1|하나)(?:\*\*)?\s*[:.\-]/g, "\n[할일1] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?할\s*일\s*(?:2|둘)(?:\*\*)?\s*[:.\-]/g, "\n[할일2] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?(?:하지\s*말\s*일|피해야\s*할\s*일)(?:\*\*)?\s*[:.\-]/g, "\n[하지말일] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*|#+\s*|\d+[.)]\s*)?(?:\*\*)?감정인의\s*말(?:\*\*)?\s*(?:[:.\-]|\n)/g, "\n[감정인의말] ")
+    .replace(/(?:^|\n)\s*(?:\(\d+\)\s*)?(?:다시\s*살펴볼\s*날|감정인\s+|간지\(干支\)|질문\s*원문과\s*점시)/g, "\n[__STOP__] ");
 }
 
 function applyNlmResponse(silent) {
@@ -1590,6 +1750,7 @@ function applyNlmResponse(silent) {
     if (!silent) alert("노트북LM 답변 글이나 PDF 파일을 먼저 넣어 주세요.");
     return { mode: "empty", count: 0 };
   }
+  checkPdfDateMismatch(raw);
   const norm = normalizeNlmText(raw);
   const pairs = [
     ["결론","liveConclusion"],["풀이1제목","liveP1Title"],["풀이1","liveP1Body"],
@@ -1601,7 +1762,7 @@ function applyNlmResponse(silent) {
   ];
   let matched = 0;
   for (const [tag, id] of pairs) {
-    const re = new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\[(?:결론|풀이1제목|풀이1|풀이2제목|풀이2|풀이3제목|풀이3|때제목|때|할일1|할일2|하지말일|감정인의말)\\]|$)`);
+    const re = new RegExp(`\\[${tag}\\]\\s*([\\s\\S]*?)(?=\\[(?:결론|풀이1제목|풀이1|풀이2제목|풀이2|풀이3제목|풀이3|때제목|때|할일1|할일2|하지말일|감정인의말|__STOP__)\\]|$)`);
     const m = norm.match(re);
     if (m && m[1].trim()) {
       const el = document.getElementById(id);
@@ -1609,11 +1770,15 @@ function applyNlmResponse(silent) {
     }
   }
   if (matched > 0) {
+    setTimeout(checkPage2Overflow, 60);
     if (!silent) setNlmPdfStatus(`✅ ${matched}개 항목이 감정서에 반영되었습니다.`, false);
     return { mode: "tags", count: matched };
   }
-  // 태그 없는 일반 노트북LM 요약 PDF/텍스트 자동 문단 배치
-  const paras = raw.split(/\n{2,}/).map(s => s.replace(/\s+/g, " ").trim()).filter(s => s.length >= 10 && !/^\d+\s*\/\s*\d+$/.test(s));
+  // 태그 없는 일반 노트북LM 요약 PDF/텍스트: 표지·점시 메타 제외 후 의미 문단만 자동 배치
+  const cleaned = stripPdfBoilerplate(raw);
+  const paras = cleaned.split(/\n{2,}/)
+    .map(s => s.replace(/\s+/g, " ").trim())
+    .filter(s => s.length >= 18 && !/^(?:\(\d+\)|질문\s*원문|점시\(|간지\(|다시\s*살펴볼\s*날)/.test(s));
   if (paras.length > 0) {
     const targets = ["liveConclusion", "liveP1Body", "liveP2Body", "liveP3Body"];
     let placed = 0;
@@ -1621,20 +1786,44 @@ function applyNlmResponse(silent) {
       const el = document.getElementById(targets[i]);
       if (el) { el.textContent = paras[i]; placed++; }
     }
-    if (!silent) setNlmPdfStatus(`✅ 태그 없는 일반 글로 인식해 주요 문단 ${placed}개를 [결론]·[풀이]에 배치했습니다.`, false);
+    setTimeout(checkPage2Overflow, 60);
+    if (!silent) setNlmPdfStatus(`✅ 표지·머리말을 제외하고 핵심 문단 ${placed}개를 [결론]·[풀이]에 배치했습니다.`, false);
     return { mode: "fallback", count: placed };
   }
-  if (!silent) setNlmPdfStatus("⚠️ 반영할 문장을 찾지 못했습니다. [감정인의 말에 넣기]를 사용해 보세요.", true);
+  if (!silent) setNlmPdfStatus("⚠️ 반영할 본문 문장을 찾지 못했습니다. [감정인의 말에 넣기]를 사용해 보세요.", true);
   return { mode: "none", count: 0 };
 }
 
 function applyNlmToMemoOnly() {
   const raw = document.getElementById("nlmPasteBox").value.trim();
   if (!raw) { setNlmPdfStatus("⚠️ 먼저 노트북LM 글이나 PDF 파일을 넣어 주세요.", true); return; }
+  const norm = normalizeNlmText(raw);
+  // [감정인의말] 또는 [결론]이 있으면 그 핵심만, 없으면 머리말·점시 줄을 제외한 본문을 3줄(약 180자) 이내로 깔끔히 정리
+  let pick = "";
+  const mMemo = norm.match(/\[감정인의말\]\s*([\s\S]*?)(?=\[(?:결론|풀이1|풀이2|풀이3|때|할일1|할일2|하지말일|__STOP__)\]|$)/);
+  const mConc = norm.match(/\[결론\]\s*([\s\S]*?)(?=\[(?:풀이1|풀이2|풀이3|때|할일1|할일2|하지말일|__STOP__)\]|$)/);
+  if (mMemo && mMemo[1].trim()) {
+    pick = mMemo[1].trim();
+  } else if (mConc && mConc[1].trim()) {
+    pick = mConc[1].trim();
+  } else {
+    const cleaned = stripPdfBoilerplate(raw);
+    const bodyParas = cleaned.split(/\n{2,}/)
+      .map(s => s.replace(/\s+/g, " ").trim())
+      .filter(s => s.length >= 18 && !/^(?:\(\d+\)|질문\s*원문|점시\(|간지\(|다시\s*살펴볼\s*날)/.test(s));
+    pick = (bodyParas.length ? bodyParas.join(" ") : cleaned.replace(/\s+/g, " ").trim());
+  }
+  pick = pick.replace(/\s+/g, " ").trim();
+  if (pick.length > 185) {
+    const cut = pick.slice(0, 185);
+    const lastDot = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("다"), cut.lastIndexOf("요"));
+    pick = (lastDot > 90 ? cut.slice(0, lastDot + 1) : cut) + (lastDot > 90 && cut[lastDot] === "." ? "" : "…");
+  }
   const el = document.getElementById("liveMemo");
   if (el) {
-    el.textContent = raw.replace(/\n{3,}/g, "\n\n").slice(0, 420);
-    setNlmPdfStatus("✅ 추출된 내용을 2쪽 ‘감정인의 말’(필기체)에 반영했습니다.", false);
+    el.textContent = pick;
+    setNlmPdfStatus("✅ 표지·메타 문구를 정리하고 2쪽 A4 3줄 규격에 맞춰 ‘감정인의 말’(필기체)에 반영했습니다.", false);
+    setTimeout(checkPage2Overflow, 60);
     el.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
