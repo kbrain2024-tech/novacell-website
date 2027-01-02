@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUNGI Official Cinema Lounge | K-Destiny &amp; 8-Oracle AI — NovaCell</title>
+  <meta name="description" content="After K-Pop & K-Beauty, Meet K-Destiny. Explore CHUNGI by Dr. Chang-Hyuk Park — 8 classical & astronomical destiny engines in one unified AI platform." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="CHUNGI Official Cinema Lounge — K-Destiny & 8-Oracle AI" />
+  <meta property="og:description" content="After K-Pop & K-Beauty, Meet K-Destiny. 720/720 verified Daeyukim, KARI Saju, Myeongri, Tojeong, NASA Astrology, 478 3D Face, Haewon Soul & Daily Hub." />
+  <meta property="og:image" content="https://novacell.kr/images/chungi-og.jpg" />
+  <meta property="og:url" content="https://novacell.kr/en/chungi.html" />
+  <link rel="icon" href="../images/chungi-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #040b16;
+      --navy-900: #08152c;
+      --navy-850: #0d2040;
+      --gold-300: #fde68a;
+      --gold-400: #f0be6b;
+      --gold-500: #c9923a;
+      --emerald-500: #10b981;
+      --bg-page: #f8fafc;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .nc-top-bar { background: linear-gradient(90deg, #040812 0%, #0a162b 100%); color: rgba(255,255,255,0.82); font-size: 12px; border-bottom: 1px solid rgba(240,190,107,0.18); }
+    .nc-top-inner { max-width: 1240px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .nc-top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .nc-top-links a:hover { color: var(--gold-300); }
+    .nc-top-cta { padding: 5px 14px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); font-weight: 800; font-size: 11.5px; }
+    .header-main { position: sticky; top: 0; z-index: 50; background: rgba(6, 16, 35, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(245, 204, 102, 0.25); }
+    .header-inner { max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand-box { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 17px; font-weight: 800; color: #fff; }
+    .brand-sub { font-size: 11px; color: var(--gold-400); font-weight: 700; }
+    .nav-capsule { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+    .nav-item { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.82); transition: all 0.2s; }
+    .nav-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-item.active { background: linear-gradient(135deg, rgba(201,146,58,0.32), rgba(240,190,107,0.2)); color: var(--gold-300); border: 1px solid rgba(240,190,107,0.6); }
+    .lang-pill { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid rgba(240,190,107,0.45); font-size: 11.5px; font-weight: 800; }
+    .lang-pill a { padding: 6px 11px; color: rgba(255,255,255,0.78); }
+    .lang-pill a.cur { background: var(--gold-400); color: var(--navy-900); }
+
+    .hero-sec {
+      background:
+        linear-gradient(180deg, rgba(4,11,22,0.80) 0%, rgba(8,21,44,0.88) 60%, #040b16 100%),
+        url('../images/chungi-hero.jpg') center top / cover no-repeat;
+      color: #fff;
+      padding: 42px 20px 60px;
+    }
+    .hero-inner { max-width: 1160px; margin: 0 auto; }
+    .hero-head { text-align: center; margin-bottom: 28px; display: flex; flex-direction: column; align-items: center; }
+    .hero-emblem-wrap { margin-bottom: 14px; }
+    .ip-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(240,190,107,0.14); border: 1px solid rgba(240,190,107,0.48); color: var(--gold-300); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+    .hero-head h1 { margin-top: 14px; font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+    .hero-head h1 span { color: var(--gold-400); }
+    .hero-head p { margin: 10px auto 0; max-width: 760px; font-size: 15px; color: rgba(255,255,255,0.84); }
+    .trust-strip { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .trust-chip { padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); font-size: 11.5px; font-weight: 700; color: #e2e8f0; }
+    .trust-chip strong { color: var(--gold-300); }
+
+    .theater-card { background: rgba(9, 20, 42, 0.92); border: 1.5px solid rgba(240, 190, 107, 0.42); border-radius: 22px; overflow: hidden; box-shadow: 0 28px 65px rgba(0,0,0,0.52); }
+    .theater-top { padding: 14px 20px; background: rgba(4, 11, 22, 0.72); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .theater-title { font-size: 15px; font-weight: 800; color: var(--gold-300); }
+    .fmt-tabs { display: inline-flex; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 12px; }
+    .fmt-btn { border: 0; background: transparent; color: rgba(255,255,255,0.75); padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .fmt-btn.active { background: var(--gold-500); color: var(--navy-950); }
+    .stage-wrap { padding: 20px; background: #040914; display: flex; justify-content: center; align-items: center; min-height: 380px; }
+    .video-stage { width: 100%; position: relative; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #0d2040 0%, #152f59 100%); transition: all 0.3s ease; }
+    .video-stage.mode-16x9 { aspect-ratio: 16 / 9; max-width: 960px; }
+    .video-stage.mode-9x16 { max-width: 325px; aspect-ratio: 9 / 16; border: 4px solid #334155; border-radius: 26px; }
+    .video-stage video, .video-stage iframe { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+    .stage-preview { width: 100%; height: 100%; padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at 75% 30%, rgba(240,190,107,0.22), transparent 52%), linear-gradient(145deg, rgba(8,21,44,0.90) 0%, rgba(18,43,82,0.88) 100%), url('../images/chungi-hero.jpg') center / cover no-repeat; }
+    .preview-badge { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.52); color: #6ee7b7; font-size: 11px; font-weight: 800; }
+    .preview-hook { margin-top: 14px; max-width: 660px; font-size: clamp(16px, 2.2vw, 23px); font-weight: 800; color: #fff; line-height: 1.38; }
+    .preview-desc { margin-top: 10px; max-width: 600px; font-size: 13.5px; color: rgba(255,255,255,0.84); }
+    .preview-cta-row { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 6px; padding: 11px 22px; border-radius: 12px; background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); font-size: 13px; font-weight: 800; box-shadow: 0 6px 16px rgba(201,146,58,0.36); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.08); color: #fff; font-size: 12.5px; font-weight: 700; }
+    .theater-caption { padding: 13px 20px; background: rgba(4, 11, 22, 0.78); border-top: 1px solid rgba(255,255,255,0.09); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: rgba(255,255,255,0.82); }
+    .caption-tag { color: var(--gold-300); font-weight: 800; }
+
+    .oracles-sec { background: #fff; border-bottom: 1px solid var(--border-light); padding: 52px 20px; }
+    .oracles-inner { max-width: 1200px; margin: 0 auto; }
+    .oracle-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 1024px) { .oracle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px)  { .oracle-grid { grid-template-columns: 1fr; } }
+    .oracle-card { background: linear-gradient(180deg, #0b1933 0%, #071226 100%); color: #fff; border: 1px solid rgba(240,190,107,0.34); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+    .oracle-card:hover { transform: translateY(-3px); border-color: var(--gold-400); }
+    .oracle-num { font-size: 11px; font-weight: 800; color: var(--gold-400); letter-spacing: 0.06em; }
+    .oracle-card h3 { margin-top: 6px; font-size: 16.5px; font-weight: 900; }
+    .oracle-card p { margin-top: 6px; font-size: 12.5px; color: rgba(255,255,255,0.78); }
+    .oracle-go { margin-top: 14px; display: inline-flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: rgba(240,190,107,0.14); border: 1px solid rgba(240,190,107,0.38); color: var(--gold-300); font-size: 12px; font-weight: 800; }
+
+    .lib-sec { max-width: 1200px; margin: 0 auto; padding: 54px 20px 64px; }
+    .sec-head { text-align: center; margin-bottom: 26px; }
+    .sec-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; }
+    .sec-head h2 { margin-top: 10px; font-size: clamp(21px, 3vw, 30px); font-weight: 900; color: var(--navy-900); }
+    .sec-head p { margin-top: 6px; font-size: 14px; color: var(--text-sub); }
+    .filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; }
+    .filter-btn { border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .filter-btn.active { background: var(--navy-900); border-color: var(--navy-900); color: var(--gold-300); }
+
+    .ep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 980px) { .ep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .ep-grid { grid-template-columns: 1fr; } }
+    .ep-card { background: #fff; border: 1.5px solid var(--border-light); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .ep-card.playing { border: 2.5px solid var(--gold-500); }
+    .ep-thumb { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, rgba(8,21,44,0.88), rgba(20,45,86,0.82)), url('../images/chungi-hero.jpg') center / cover no-repeat; cursor: pointer; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ep-num-pill { align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: rgba(4,11,22,0.85); border: 1px solid rgba(240,190,107,0.68); color: var(--gold-300); font-size: 11px; font-weight: 800; }
+    .ep-thumb-hook { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+    .ep-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .ep-cat-tag { font-size: 11px; font-weight: 800; color: #b45309; }
+    .ep-body h4 { margin-top: 5px; font-size: 15.5px; font-weight: 800; color: var(--navy-900); }
+    .ep-body p { margin-top: 6px; font-size: 12.5px; color: var(--text-sub); flex: 1; }
+    .ep-btn-row { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-navy, .btn-emerald { border: 0; padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; color: #fff; }
+    .btn-navy { background: var(--navy-900); }
+    .btn-emerald { background: #0f766e; }
+    .ep-try-link { margin-top: 8px; display: block; text-align: center; padding: 8px 10px; border-radius: 10px; border: 1px solid #e2d5bc; background: #fdfaf3; color: #7c5210; font-size: 12px; font-weight: 800; }
+
+    .cta-banner { max-width: 1160px; margin: 0 auto 64px; padding: 34px; border-radius: 24px; background: radial-gradient(circle at 85% 20%, rgba(240,190,107,0.22), transparent 50%), linear-gradient(135deg, #0b1933 0%, #163360 100%); color: #fff; border: 1px solid rgba(240,190,107,0.52); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .cta-banner h3 { font-size: 22px; font-weight: 900; }
+    .cta-banner p { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,0.84); max-width: 640px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    footer { background: var(--navy-950); color: rgba(255,255,255,0.74); padding: 38px 20px; font-size: 12px; border-top: 1px solid rgba(240,190,107,0.2); }
+    .footer-inner { max-width: 1160px; margin: 0 auto; }
+    .footer-note { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); line-height: 1.65; }
+  </style>
+  <link rel="canonical" href="https://novacell.kr/en/chungi.html" />
+  <link rel="alternate" hreflang="ko" href="https://novacell.kr/ko/chungi.html" />
+  <link rel="alternate" hreflang="en" href="https://novacell.kr/en/chungi.html" />
+  <link rel="alternate" hreflang="x-default" href="https://novacell.kr/ko/chungi.html" />
+</head>
+<body>
+  <div class="nc-top-bar">
+    <div class="nc-top-inner">
+      <div class="nc-top-links">
+        <span>NovaCell Global Ecosystem</span>
+        <a href="/en/">NovaCell Home</a>
+        <a href="https://novavolt.novacell.kr/archive?lang=en" target="_blank" rel="noopener">NovaVolt Archive</a>
+        <a href="cue.html">Cue Cinema</a>
+        <a href="https://www.youtube.com/@lifestyletv365" target="_blank" rel="noopener">YouTube @lifestyletv365</a>
+      </div>
+      <a class="nc-top-cta" href="https://chungi.novacell.kr" target="_blank" rel="noopener">Launch CHUNGI Free →</a>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="header-inner">
+      <a href="chungi.html" class="brand-box">
+        <div class="chungi-kinetic" data-size="header" data-logo="../images/chungi-logo.png"></div>
+        <div>
+          <div class="brand-title">CHUNGI Official Cinema Lounge</div>
+          <div class="brand-sub">K-Destiny &amp; 8-Oracle AI · By Dr. Chang-Hyuk Park</div>
+        </div>
+      </a>
+      <nav class="nav-capsule" aria-label="CHUNGI Cinema Lounge Navigation">
+        <a href="/en/" class="nav-item">NovaCell Home</a>
+        <a href="cue.html" class="nav-item">Cue Cinema</a>
+        <a href="chungi.html" class="nav-item active">CHUNGI Lounge</a>
+        <a href="#oracles" class="nav-item">8 Oracle Apps</a>
+        <a href="https://chungi.novacell.kr" target="_blank" rel="noopener" class="nav-item">Open CHUNGI App</a>
+      </nav>
+      <div class="lang-pill">
+        <a href="../ko/chungi.html">한글</a>
+        <a href="chungi.html" class="cur">ENG</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-sec">
+    <div class="hero-inner">
+      <div class="hero-head">
+        <div class="hero-emblem-wrap">
+          <a href="https://chungi.novacell.kr" target="_blank" rel="noopener" title="Open CHUNGI 8-Oracle AI">
+            <div class="chungi-kinetic" data-size="md" data-logo="../images/chungi-logo.png"></div>
+          </a>
+        </div>
+        <div class="ip-pill">OFFICIAL CHUNGI K-DESTINY HUB · 16 WIDESCREEN + 16 SHORTS LINEUP</div>
+        <h1><span>CHUNGI</span> Cinema Lounge — After K-Pop &amp; K-Beauty, Meet K-Destiny</h1>
+        <p>
+          Eight deterministic Eastern &amp; Western oracle engines unified by Dr. Chang-Hyuk Park —
+          from <strong>720/720 verified Daeyukim</strong> and <strong>KARI Saju</strong> to <strong>NASA Astrology</strong> and <strong>478 3D Physiognomy</strong>.
+        </p>
+        <div class="trust-strip">
+          <span class="trust-chip"><strong>720/720</strong> Classical Daeyukim Parity</span>
+          <span class="trust-chip"><strong>KARI</strong> Korean Astronomical Lunar Standard</span>
+          <span class="trust-chip"><strong>NASA JPL</strong> Ephemeris &amp; Whole Sign Chart</span>
+          <span class="trust-chip"><strong>478 3D</strong> Privacy-First On-Device Face Ratio</span>
+        </div>
+      </div>
+
+      <div class="theater-card" id="chungiTheater">
+        <div class="theater-top">
+          <div class="theater-title" id="theaterTitle">EP.01 · CHUNGI Official Global Launch Film — K-Destiny &amp; 8-Oracle AI</div>
+          <div class="fmt-tabs">
+            <button type="button" class="fmt-btn active" id="btnFmt16" onclick="switchFormat('16x9')">16:9 Widescreen</button>
+            <button type="button" class="fmt-btn" id="btnFmt9" onclick="switchFormat('9x16')">9:16 Mobile Shorts</button>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <div class="video-stage mode-16x9" id="videoStage"></div>
+        </div>
+        <div class="theater-caption">
+          <span>Connected with <a href="https://www.youtube.com/@lifestyletv365" target="_blank" rel="noopener" style="color:#fde68a;font-weight:800;text-decoration:underline;">@lifestyletv365</a> &amp; Live CHUNGI Web App</span>
+          <span class="caption-tag" id="theaterTag">CHUNGI · K-Destiny 8-Oracle AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oracles-sec" id="oracles">
+    <div class="oracles-inner">
+      <div class="sec-head">
+        <span class="sec-badge">8-ORACLE IMPERIAL SUITE</span>
+        <h2>Launch Any of the 8 CHUNGI Oracle Engines</h2>
+        <p>Every calculation is deterministic first — zero hallucination, transparent formulas, global life guidance.</p>
+      </div>
+      <div class="oracle-grid">
+        <a class="oracle-card" href="https://chungi.novacell.kr/liuren" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 01 · FLAGSHIP</div><h3>CHUNGI Liuren (Daeyukim)</h3><p>720/720 verified classical timing oracle, 100 Baekbeop rule detection &amp; printable A4 master report.</p></div>
+          <div class="oracle-go"><span>Open Liuren</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/saju" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 02 · KARI LUNAR</div><h3>CHUNGI Saju (Four Pillars)</h3><p>KARI lunar/leap-month &amp; DST precision, Five-Element balance, and actionable 2027 yearly strategy.</p></div>
+          <div class="oracle-go"><span>Open Saju</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/myeongri" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 03 · MASTER</div><h3>CHUNGI Myeongri</h3><p>Deep Ten-Gods, Hidden Stems, 12 Life Stages, Yongsin balance &amp; 80-year Luck Cycles.</p></div>
+          <div class="oracle-go"><span>Open Myeongri</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/tojeong" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 04 · 144 HEXAGRAMS</div><h3>CHUNGI Tojeong</h3><p>Authentic Korean 144-hexagram yearly almanac with KARI big/small lunar month verification.</p></div>
+          <div class="oracle-go"><span>Open Tojeong</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/astro" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 05 · NASA JPL</div><h3>CHUNGI Astrology</h3><p>10 celestial bodies, ASC/MC, 360° interactive natal wheel, transits &amp; East-West synthesis.</p></div>
+          <div class="oracle-go"><span>Open Astrology</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/face" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 06 · 478 3D</div><h3>CHUNGI Face (Physiognomy)</h3><p>On-device 478 3D landmark ratio engine with selfie un-mirror correction &amp; 12-Palace insights.</p></div>
+          <div class="oracle-go"><span>Open Face</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/soul" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 07 · K-HEALING</div><h3>CHUNGI Soul (Haewon)</h3><p>Five-Color Korean intuitive storytelling &amp; free 3-minute mental reset ritual. Zero fear tactics.</p></div>
+          <div class="oracle-go"><span>Open Soul</span><span>→</span></div>
+        </a>
+        <a class="oracle-card" href="https://chungi.novacell.kr/hub" target="_blank" rel="noopener">
+          <div><div class="oracle-num">APP 08 · ALL-IN-ONE</div><h3>CHUNGI Daily Hub</h3><p>All 8 engines distilled into one 30-second daily score, lucky direction &amp; adaptive learning loop.</p></div>
+          <div class="oracle-go"><span>Open Daily Hub</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="lib-sec">
+    <div class="sec-head">
+      <span class="sec-badge">SEASON 01 · EPISODE 01 ~ 16</span>
+      <h2>CHUNGI 16-Episode Official Story &amp; Demo Library</h2>
+      <p>Choose any episode below to preview in 16:9 or 9:16 and jump straight into the live oracle engine.</p>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="filter-btn active" data-cat="all">All Episodes (16)</button>
+      <button type="button" class="filter-btn" data-cat="guide">Launch &amp; Quickstart (2)</button>
+      <button type="button" class="filter-btn" data-cat="demo">8-Oracle Live Demos (8)</button>
+      <button type="button" class="filter-btn" data-cat="drama">Real-Life Decisions (3)</button>
+      <button type="button" class="filter-btn" data-cat="master">Master Verification &amp; FAQ (3)</button>
+    </div>
+    <div class="ep-grid" id="epGrid"></div>
+  </main>
+
+  <section style="padding: 0 20px;">
+    <div class="cta-banner">
+      <div>
+        <h3>Experience All 8 K-Destiny Engines Free in Your Browser</h3>
+        <p>No app install required — verify your timing across Daeyukim, Saju, Tojeong, Western Astrology, 478 Face &amp; Haewon in seconds.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://chungi.novacell.kr" target="_blank" rel="noopener" class="btn-gold">Launch CHUNGI Free →</a>
+        <a href="https://chungi.novacell.kr/hub" target="_blank" rel="noopener" class="btn-ghost">Open 8-Oracle Hub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>NovaCell</strong> · CEO: Hyun-Ok Kim · Founder &amp; Chief Architect: Dr. Chang-Hyuk Park · Official Site: novacell.kr · CHUNGI App: chungi.novacell.kr</div>
+      <div class="footer-note">
+        CHUNGI is a cultural, astronomical, and self-reflection life-coaching platform designed for personal insight and decision clarity. It does not replace licensed medical, legal, or financial advice.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/chungi-kinetic-logo.js"></script>
+  <script>
+    const CHUNGI_EPISODES = [
+      { id: "ep01", num: "EP.01", cat: "guide", catLabel: "Global Launch Film", title: "CHUNGI Official Launch — After K-Pop & K-Beauty, Meet K-Destiny", hook: "\"Eight centuries-old Eastern & Western timing systems unified into one modern AI compass.\"", desc: "Meet Dr. Chang-Hyuk Park's flagship K-Destiny platform combining 720/720 verified Daeyukim with astronomical precision.", tag: "Brand Film", tryUrl: "https://chungi.novacell.kr", tryLabel: "Launch CHUNGI Free →", video16x9: "", video9x16: "" },
+      { id: "ep02", num: "EP.02", cat: "guide", catLabel: "1-Min Quickstart", title: "One Birth Profile, All 8 Oracles Cross-Checked in 10 Seconds", hook: "\"Switch seamlessly between zero-jargon Global Life Mode and classical Master Mode.\"", desc: "How to enter solar/lunar birth data once and unlock your full East-West cross-verified daily briefing.", tag: "Quickstart", tryUrl: "https://chungi.novacell.kr/hub", tryLabel: "Open Daily Hub →", video16x9: "", video9x16: "" },
+      { id: "ep03", num: "EP.03", cat: "demo", catLabel: "APP 01 · Daeyukim", title: "CHUNGI Liuren: 720/720 Verified Timing Charts & A4 Master Report", hook: "\"Deterministic classical calculation with zero hallucination and instant A4 executive report.\"", desc: "Explore 720 golden lessons, 100 Baekbeop rule detection, and transparent school-difference alerts.", tag: "Liuren 720", tryUrl: "https://chungi.novacell.kr/liuren", tryLabel: "Open Liuren →", video16x9: "", video9x16: "" },
+      { id: "ep04", num: "EP.04", cat: "demo", catLabel: "APP 02 · Saju", title: "CHUNGI Saju: KARI Astronomical Lunar & Daylight Saving Precision", hook: "\"True solar time, leap months, and DST corrected down to the minute.\"", desc: "Discover your innate element balance and 2027 annual momentum in clear modern language.", tag: "KARI Saju", tryUrl: "https://chungi.novacell.kr/saju", tryLabel: "Open Saju →", video16x9: "", video9x16: "" },
+      { id: "ep05", num: "EP.05", cat: "demo", catLabel: "APP 03 · Myeongri", title: "CHUNGI Myeongri: Scholar-Grade Ten Gods, Hidden Stems & 80-Year Cycles", hook: "\"Full classical depth — Yongsin selection and 10-year Luck Pillars mapped transparently.\"", desc: "Built for serious learners and practitioners seeking full classical structure.", tag: "Myeongri", tryUrl: "https://chungi.novacell.kr/myeongri", tryLabel: "Open Myeongri →", video16x9: "", video9x16: "" },
+      { id: "ep06", num: "EP.06", cat: "demo", catLabel: "APP 04 · Tojeong", title: "CHUNGI Tojeong: Korea's Iconic 144-Hexagram Annual Almanac", hook: "\"Know which months to accelerate and which months to protect your gains.\"", desc: "Authentic Korean Taehyeonsu math paired with a 12-month practical action calendar.", tag: "Tojeong 144", tryUrl: "https://chungi.novacell.kr/tojeong", tryLabel: "Open Tojeong →", video16x9: "", video9x16: "" },
+      { id: "ep07", num: "EP.07", cat: "demo", catLabel: "APP 05 · Astrology", title: "CHUNGI Astrology: NASA JPL Ephemeris & 360° Interactive Natal Wheel", hook: "\"When your Western natal transits align with your Eastern pillars, clarity clicks.\"", desc: "10 celestial bodies, ASC/MC, Whole Sign houses, aspects, and 4-way East-West synthesis.", tag: "Astrology", tryUrl: "https://chungi.novacell.kr/astro", tryLabel: "Open Astrology →", video16x9: "", video9x16: "" },
+      { id: "ep08", num: "EP.08", cat: "demo", catLabel: "APP 06 · Face", title: "CHUNGI Face: Privacy-First 478 3D Landmarks & Selfie Un-Mirror", hook: "\"Your face photo never leaves your device — pure 3D geometric ratio insights.\"", desc: "Scientific Three-Zone, Five-Feature, and 12-Palace facial harmony analysis.", tag: "478 3D Face", tryUrl: "https://chungi.novacell.kr/face", tryLabel: "Open Face →", video16x9: "", video9x16: "" },
+      { id: "ep09", num: "EP.09", cat: "demo", catLabel: "APP 07 · Soul", title: "CHUNGI Soul (Haewon): Five-Color Storytelling & 3-Min Mind Reset", hook: "\"Zero fear-mongering. Pure Korean cultural warmth and a 3-minute grounding ritual.\"", desc: "Transform stress into calm focus with Obangsek color symbolism and actionable reflection.", tag: "K-Haewon", tryUrl: "https://chungi.novacell.kr/soul", tryLabel: "Open Soul →", video16x9: "", video9x16: "" },
+      { id: "ep10", num: "EP.10", cat: "demo", catLabel: "APP 08 · Daily Hub", title: "CHUNGI Daily Hub: Your 30-Second 8-Oracle Morning Briefing", hook: "\"One composite score, one lucky direction, one clear strategy every morning.\"", desc: "Synthesizes all 8 engines and learns from your real-world accuracy feedback.", tag: "Daily Hub", tryUrl: "https://chungi.novacell.kr/hub", tryLabel: "Open Daily Hub →", video16x9: "", video9x16: "" },
+      { id: "ep11", num: "EP.11", cat: "drama", catLabel: "Real-Life Decision · Career", title: "Job Offer vs. Startup Launch — Cross-Checking Timing in 30 Seconds", hook: "\"When Saju shows an annual shift, Daeyukim pinpoints the exact week to move.\"", desc: "How 2030 professionals pair annual destiny trends with precision short-term timing.", tag: "Career", tryUrl: "https://chungi.novacell.kr/liuren", tryLabel: "Check Your Timing →", video16x9: "", video9x16: "" },
+      { id: "ep12", num: "EP.12", cat: "drama", catLabel: "Real-Life Decision · Relationships", title: "East Meets West Compatibility — Saju Elements + Venus & Moon Aspects", hook: "\"See the rhythm of your relationship through two independent classical lenses.\"", desc: "Practical conversation timing and emotional harmony insights.", tag: "Relationships", tryUrl: "https://chungi.novacell.kr/astro", tryLabel: "Explore Synergy →", video16x9: "", video9x16: "" },
+      { id: "ep13", num: "EP.13", cat: "drama", catLabel: "Real-Life Decision · Executive", title: "High-Stakes Contracts & Expansion — The Executive A4 Master Report", hook: "\"Spot hidden variables before signing with classical 100-Rule Baekbeop alerts.\"", desc: "Built for founders and executives preparing major deals, moves, or partnerships.", tag: "Executive", tryUrl: "https://chungi.novacell.kr/liuren", tryLabel: "Preview A4 Report →", video16x9: "", video9x16: "" },
+      { id: "ep14", num: "EP.14", cat: "master", catLabel: "Founder Story", title: "Inside Dr. Chang-Hyuk Park's 720/720 Classical Verification Standard", hook: "\"Calculate first with deterministic code; never let AI guess a single chart.\"", desc: "Why CHUNGI sets a new engineering benchmark for traditional destiny sciences.", tag: "720/720 Parity", tryUrl: "https://chungi.novacell.kr/liuren", tryLabel: "Inspect 720 Table →", video16x9: "", video9x16: "" },
+      { id: "ep15", num: "EP.15", cat: "master", catLabel: "User Stories", title: "How Founders & Creators Plan Their Year with the 8-Oracle Hub", hook: "\"No more juggling five different fortune apps — one coherent strategy.\"", desc: "Real stories of combining Eastern pillars, Western transits, and daily clarity.", tag: "Case Studies", tryUrl: "https://chungi.novacell.kr/hub", tryLabel: "Try Daily Hub →", video16x9: "", video9x16: "" },
+      { id: "ep16", num: "EP.16", cat: "master", catLabel: "FAQ TOP 5", title: "\"How Is CHUNGI Different From Cue?\" — Top 5 Questions Answered", hook: "\"Cue is your 1-second daily touch coach; CHUNGI is the full 8-Oracle flagship suite.\"", desc: "Everything about free access, privacy, global cities, and K-Destiny.", tag: "FAQ", tryUrl: "https://chungi.novacell.kr", tryLabel: "Launch CHUNGI Free →", video16x9: "", video9x16: "" }
+    ];
+
+    let currentEpId = "ep01";
+    let currentFormat = "16x9";
+    let currentFilter = "all";
+
+    function toYouTubeEmbed(url) {
+      if (!url) return "";
+      const s = url.trim();
+      if (s.includes("/embed/")) return s;
+      const mShort = s.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/);
+      if (mShort) return "https://www.youtube.com/embed/" + mShort[1] + "?rel=0&modestbranding=1";
+      const mWatch = s.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (mWatch) return "https://www.youtube.com/embed/" + mWatch[1] + "?rel=0&modestbranding=1";
+      const mBe = s.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      if (mBe) return "https://www.youtube.com/embed/" + mBe[1] + "?rel=0&modestbranding=1";
+      return s;
+    }
+
+    function renderTheater() {
+      const ep = CHUNGI_EPISODES.find(e => e.id === currentEpId) || CHUNGI_EPISODES[0];
+      const stage = document.getElementById("videoStage");
+      stage.className = "video-stage " + (currentFormat === "9x16" ? "mode-9x16" : "mode-16x9");
+      document.getElementById("theaterTitle").textContent = ep.num + " · " + ep.title;
+      document.getElementById("theaterTag").textContent = ep.tag + " · " + (currentFormat === "9x16" ? "9:16 Shorts" : "16:9 Widescreen");
+      document.getElementById("btnFmt16").classList.toggle("active", currentFormat === "16x9");
+      document.getElementById("btnFmt9").classList.toggle("active", currentFormat === "9x16");
+
+      const src = currentFormat === "9x16" ? ep.video9x16 : ep.video16x9;
+      if (src && (src.includes("youtube.com") || src.includes("youtu.be"))) {
+        stage.innerHTML = '<iframe src="' + toYouTubeEmbed(src) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border:0;"></iframe>';
+      } else if (src) {
+        stage.innerHTML = '<video controls playsinline preload="metadata" poster="../images/chungi-hero.jpg"><source src="' + src + '" type="video/mp4" /></video>';
+      } else {
+        stage.innerHTML =
+          '<div class="stage-preview">' +
+            '<span class="preview-badge">' + ep.num + ' · ' + (currentFormat === "9x16" ? "9:16 Shorts" : "16:9 Widescreen") + ' · CHUNGI Official Lineup</span>' +
+            '<div class="preview-hook">' + ep.hook + '</div>' +
+            '<div class="preview-desc">' + ep.desc + '</div>' +
+            '<div class="preview-cta-row">' +
+              '<a class="btn-gold" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a>' +
+              '<a class="btn-ghost" href="#oracles">View All 8 Oracles</a>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    function playEpisode(epId, fmt) {
+      currentEpId = epId;
+      currentFormat = fmt;
+      renderTheater();
+      renderGrid();
+      document.getElementById("chungiTheater").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function switchFormat(fmt) { currentFormat = fmt; renderTheater(); }
+
+    function renderGrid() {
+      const grid = document.getElementById("epGrid");
+      const list = currentFilter === "all" ? CHUNGI_EPISODES : CHUNGI_EPISODES.filter(e => e.cat === currentFilter);
+      grid.innerHTML = list.map(ep => {
+        const active = ep.id === currentEpId ? " playing" : "";
+        return (
+          '<article class="ep-card' + active + '">' +
+            '<div class="ep-thumb" onclick="playEpisode(\'' + ep.id + '\', \'16x9\')">' +
+              '<span class="ep-num-pill">' + ep.num + ' · ' + ep.tag + '</span>' +
+              '<div class="ep-thumb-hook">' + ep.hook + '</div>' +
+            '</div>' +
+            '<div class="ep-body">' +
+              '<div class="ep-cat-tag">' + ep.catLabel + '</div>' +
+              '<h4>' + ep.title + '</h4>' +
+              '<p>' + ep.desc + '</p>' +
+              '<div class="ep-btn-row">' +
+                '<button type="button" class="btn-navy" onclick="playEpisode(\'' + ep.id + '\', \'16x9\')">▶ 16:9 Main</button>' +
+                '<button type="button" class="btn-emerald" onclick="playEpisode(\'' + ep.id + '\', \'9x16\')">📱 9:16 Shorts</button>' +
+              '</div>' +
+              '<a class="ep-try-link" href="' + ep.tryUrl + '" target="_blank" rel="noopener">' + ep.tryLabel + '</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    document.getElementById("filterPills").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".filter-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderGrid();
+    });
+
+    renderTheater();
+    renderGrid();
+  </script>
+</body>
+</html>
